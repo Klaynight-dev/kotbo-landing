@@ -142,6 +142,19 @@ export const GROUPS = {
     stat: [L('Nouveautés', 'Changes'), '149', C.accent],
   },
 
+  release101: {
+    type: 'list',
+    title: L('Nouveautés', 'What’s new'),
+    count: L('Version 10.1', 'Version 10.1'),
+    rows: [
+      { n: 'Dashboard', s: L('Accueil et planning repensés', 'Redesigned home and planning'), chip: L('Amélioré', 'Improved'), color: C.blue },
+      { n: 'Tickets', s: L('Formulaire web et e-mail', 'Web form and email'), chip: L('Nouveau', 'New'), color: C.green },
+      { n: 'Giveaways', s: L('Conditions de participation', 'Entry conditions'), chip: L('Nouveau', 'New'), color: C.green },
+      { n: 'Staff', s: L('Cellule confidentielle', 'Confidential team'), chip: L('Bêta', 'Beta'), color: C.accent },
+    ],
+    stat: [L('Nouveautés', 'Changes'), '229', C.accent],
+  },
+
   automod: {
     type: 'toggles',
     title: L('AutoMod', 'AutoMod'),
@@ -483,6 +496,7 @@ export const SCENE_OF = {
   'annonces-actualites-rss-discord': 'news',
   'aegisai-espace-developpeur-discord-organisations': 'aegisKeys',
   'kotbo-10-0': 'release',
+  'kotbo-10-1': 'release101',
   'organigramme-staff': 'org',
   'automatisations-tester-et-corriger': 'flow',
   'roles-a-boutons-refaits': 'roles',

@@ -39,6 +39,267 @@ export function blogSlug(post, locale) {
 export const BLOG = [
   ...GUIDES,
   {
+    slug: 'kotbo-10-1',
+    date: '2026-11-28',
+    author: 'Klaynight',
+    modules: [
+      'tickets',
+      'giveaways',
+      'quests',
+      'automod',
+    ],
+    text: {
+      fr: {
+        h1: 'Kotbo 10.1 : un dashboard repensé, des tickets sans Discord et des giveaways à conditions',
+        description: 'Kotbo 10.1 : nouvel accueil du dashboard, tickets par formulaire web ou e-mail, giveaways à conditions, quêtes sur mesure, suivi confidentiel et modération plus précise.',
+        teaser: 'Kotbo 10.1 : dashboard repensé, tickets sans Discord et giveaways à conditions',
+        lead: 'Kotbo 10.1 rend ton quotidien plus simple : le dashboard est repensé et ton serveur accueille des demandes depuis le web. Tu choisis aussi qui peut participer à tes giveaways, tu composes tes propres quêtes et tu donnes à ton équipe un espace confidentiel',
+        sections: [
+          {
+            h2: 'Un dashboard repensé',
+            body: 'L’accueil commence par ce qui attend ton staff : tickets sans prise en charge, sanctions sans rapport, absences à valider. En dessous, tu composes ta page avec des widgets ou tu pars d’un modèle',
+            points: [
+              'Le planning et le calendrier sont refaits',
+              'Ton espace personnel, les profils et les préférences sont réorganisés',
+              'Les thèmes clair et sombre changent de couleurs, avec une nouvelle police',
+              'Ajouter Kotbo tient en un clic depuis « Mes serveurs », avec une installation express en trois écrans sur un serveur neuf',
+            ],
+          },
+          {
+            h2: 'Kotbo sort de Discord',
+            body: 'Une personne bannie, un partenaire ou un visiteur peut te contacter sans passer par Discord',
+            items: [
+              {
+                title: 'Formulaire web',
+                body: 'Tu l’actives dans les réglages des tickets et tu partages le lien. La personne suit sa demande depuis un lien privé, et ton staff répond depuis le dashboard',
+              },
+              {
+                title: 'E-mail',
+                body: 'Des tickets peuvent aussi s’ouvrir à partir d’e-mails reçus, une fois ta messagerie reliée',
+              },
+              {
+                title: 'Boutique',
+                body: 'Avec l’offre Plus, ta boutique a sa page publique',
+              },
+              {
+                title: 'Pages à ton image',
+                body: 'Dans Pages publiques, tu règles les couleurs et la police de tes classements et giveaways, avec un aperçu en direct',
+              },
+            ],
+          },
+          {
+            h2: 'Des giveaways avec tes conditions',
+            body: 'Pour chaque giveaway, tu décides qui peut gagner : rôle, ancienneté, boost, messages ou temps en vocal, invitations, niveau, vote Top.gg ou présence sur un autre serveur',
+            points: [
+              'Toutes les conditions sont exigées, ou une seule parmi un groupe',
+              'Le bouton « Vérifier mes conditions » montre au membre ce qui lui manque',
+              'Kotbo revérifie avant le tirage, et peut créer un événement Discord à l’heure du résultat',
+            ],
+          },
+          {
+            h2: 'Des quêtes sur mesure',
+            body: 'Les quêtes de communauté et du jeu de rôle sont réunies sur une seule page. Elles font partie de l’offre Plus',
+            items: [
+              {
+                title: 'L’objectif',
+                body: 'Messages, vocal, réactions, invitations, niveau, série de jours, tickets',
+              },
+              {
+                title: 'Les conditions',
+                body: 'Salons, rôles, mots-clés, jours, heures ou quête à finir avant',
+              },
+              {
+                title: 'Les récompenses',
+                body: 'XP, rôle, objet, concours ou message, au choix et cumulables',
+              },
+            ],
+          },
+          {
+            h2: 'Suivi confidentiel, en bêta',
+            body: 'Certaines situations ne doivent pas circuler dans un salon staff. Ce module de l’offre Plus donne à une petite cellule un endroit à part pour le soutien et la médiation',
+            points: [
+              'Seul le propriétaire du serveur choisit qui en fait partie',
+              'Les dossiers et les fiches sont chiffrés, et les consultations sont tracées',
+              'Personne n’accède au dossier qui le concerne',
+              'Les membres signalent avec /confidentiel, anonymement s’ils le souhaitent',
+            ],
+          },
+          {
+            h2: 'Une modération plus précise',
+            body: 'La sécurité reste gratuite, et elle gagne en finesse',
+            items: [
+              {
+                title: 'AutoMod de Discord',
+                body: 'Ses déclenchements apparaissent dans les sanctions et les journaux, et peuvent donner un avertissement automatique',
+              },
+              {
+                title: 'Filtres',
+                body: 'Symboles haineux, listes de tags prêtes à bloquer, sévérité des liens et exemption d’une catégorie entière',
+              },
+              {
+                title: 'Lien et captcha',
+                body: 'Un nouveau niveau vérifie un membre sans connexion Discord. En contrepartie, il ne détecte pas un lien transmis à quelqu’un d’autre',
+              },
+              {
+                title: 'Sanctions',
+                body: 'Poids par palier, rappels sans poids, bans jusqu’à un an et infractions supprimées restaurables',
+              },
+            ],
+          },
+          {
+            h2: 'Et aussi',
+            body: 'Le reste de la version',
+            points: [
+              'Chaque type de journal s’active à part, avec son salon',
+              'Organigramme du staff en dessin libre et rôles de pôle synchronisés',
+              'Réseau de serveurs, chacun avec l’offre Plus, et serveur staff inclus dans l’offre du principal',
+              'Nouveaux déclencheurs, conditions et actions dans les automatisations',
+              'Un gros lot de correctifs de sécurité, de paiement et de fiabilité',
+            ],
+          },
+        ],
+        faq: [
+          {
+            q: 'Les tickets sans Discord sont-ils gratuits ?',
+            a: 'Oui, le module Tickets fait partie de l’offre gratuite',
+          },
+          {
+            q: 'Les giveaways à conditions sont-ils gratuits ?',
+            a: 'Oui, le module Giveaways fait partie de l’offre gratuite',
+          },
+          {
+            q: 'Qu’est-ce qui demande l’offre Plus ?',
+            a: 'La page publique de boutique, les quêtes, le suivi confidentiel et le réseau de serveurs',
+          },
+        ],
+      },
+      en: {
+        h1: 'Kotbo 10.1: a redesigned dashboard, tickets without Discord and giveaway entry conditions',
+        description: 'Kotbo 10.1: new dashboard home, tickets by web form or email, giveaway entry conditions, custom quests, confidential follow-up and finer moderation.',
+        teaser: 'Kotbo 10.1: redesigned dashboard, tickets without Discord and giveaway conditions',
+        lead: 'Kotbo 10.1 makes daily work simpler: the dashboard is redesigned and your server takes requests from the web. You also choose who can enter your giveaways, build your own quests and give your team a confidential space',
+        sections: [
+          {
+            h2: 'A redesigned dashboard',
+            body: 'The home page starts with what your staff has to handle: unclaimed tickets, sanctions without a report, absences to approve. Below it, you arrange widgets or start from a template',
+            points: [
+              'Planning and calendar are rebuilt',
+              'Your personal space, profiles and preferences are reorganised',
+              'Light and dark themes get new colours and a new font',
+              'Adding Kotbo takes one click from “My servers”, with a three-screen express setup on a new server',
+            ],
+          },
+          {
+            h2: 'Kotbo steps outside Discord',
+            body: 'A banned person, a partner or a visitor can reach you without going through Discord',
+            items: [
+              {
+                title: 'Web form',
+                body: 'You turn it on in the ticket settings and share the link. The person follows their request from a private link, and your staff replies from the dashboard',
+              },
+              {
+                title: 'Email',
+                body: 'Tickets can also open from incoming emails, once your mailbox is connected',
+              },
+              {
+                title: 'Shop',
+                body: 'With the Plus plan, your shop gets its own public page',
+              },
+              {
+                title: 'Pages in your colours',
+                body: 'In Public pages, you set the colours and font of your leaderboards and giveaways, with a live preview',
+              },
+            ],
+          },
+          {
+            h2: 'Giveaways with your conditions',
+            body: 'For each giveaway, you decide who can win: role, seniority, boost, messages or voice time, invites, level, Top.gg vote or membership of another server',
+            points: [
+              'Require every condition, or just one from a group',
+              'A button shows members what they are missing',
+              'Kotbo checks again before the draw, and can create a Discord event at draw time',
+            ],
+          },
+          {
+            h2: 'Custom quests',
+            body: 'Community and role-playing quests now live on a single page. They are part of the Plus plan',
+            items: [
+              {
+                title: 'Goal',
+                body: 'Messages, voice, reactions, invites, level, daily streak, tickets',
+              },
+              {
+                title: 'Conditions',
+                body: 'Channels, roles, keywords, days, hours or a quest to finish first',
+              },
+              {
+                title: 'Rewards',
+                body: 'XP, role, item, giveaway or message, and you can combine them',
+              },
+            ],
+          },
+          {
+            h2: 'Confidential follow-up, in beta',
+            body: 'Some situations should not circulate in a staff channel. This Plus module gives a small team a separate place for support and mediation',
+            points: [
+              'Only the server owner chooses who is in it',
+              'Cases and records are encrypted, and every access is logged',
+              'Nobody can open the case that concerns them',
+              'Members report with /confidential, anonymously if they want',
+            ],
+          },
+          {
+            h2: 'Finer moderation',
+            body: 'Security stays free, and gets more precise',
+            items: [
+              {
+                title: 'Discord AutoMod',
+                body: 'Its triggers show up in sanctions and logs, and can add an automatic warning',
+              },
+              {
+                title: 'Filters',
+                body: 'Hate symbols, ready-made server tag blocklists, link strictness and whole-category exemptions',
+              },
+              {
+                title: 'Link and captcha',
+                body: 'A new level verifies a member without a Discord login. The trade-off: it cannot tell when the link was passed to someone else',
+              },
+              {
+                title: 'Sanctions',
+                body: 'A weight per tier, weightless reminders, bans up to a year and restorable deleted infractions',
+              },
+            ],
+          },
+          {
+            h2: 'Also new',
+            body: 'The rest of the release',
+            points: [
+              'Each log type can be switched on separately, with its own channel',
+              'Free-form staff org chart and synced department roles',
+              'Server networks, each server on the Plus plan, and a linked staff server covered by the main plan',
+              'New triggers, conditions and actions in automations',
+              'A large batch of security, billing and reliability fixes',
+            ],
+          },
+        ],
+        faq: [
+          {
+            q: 'Are tickets without Discord free?',
+            a: 'Yes, the Tickets module is part of the free plan',
+          },
+          {
+            q: 'Are giveaway conditions free?',
+            a: 'Yes, the Giveaways module is part of the free plan',
+          },
+          {
+            q: 'What needs the Plus plan?',
+            a: 'The public shop page, quests, confidential follow-up and server networks',
+          },
+        ],
+      },
+    },
+  },
+  {
     slug: 'aegisai-espace-developpeur-discord-organisations',
     date: '2026-11-25',
     author: 'Klaynight',
