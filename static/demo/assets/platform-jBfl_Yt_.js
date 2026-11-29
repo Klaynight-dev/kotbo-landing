@@ -1,0 +1,1 @@
+function e(e=globalThis.navigator){return/Mac|iPhone|iPad|iPod/.test(e?.platform||e?.userAgent||``)}var t=e(),n=t?`⌘`:`Ctrl`;export{n,t};

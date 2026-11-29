@@ -1,0 +1,1 @@
+function e(e){return(e||``).toLowerCase().normalize(`NFD`).replace(/\p{Diacritic}/gu,``)}function t(t,n,r){let i=r!==null&&n===r?``:n,a=e(i);return(t||[]).filter(t=>e(t.name).includes(a)||(t.id??``).includes(i)).filter((e,t,n)=>n.findIndex(t=>t.id===e.id)===t)}function n(e,t){return e?t.find(t=>t.id===e)?.name??null:``}export{t as n,e as r,n as t};
