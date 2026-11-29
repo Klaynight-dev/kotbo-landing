@@ -477,6 +477,16 @@ export const GROUPS = {
 
 /** Le groupe de chaque billet, par son adresse française ; les pages de la console, par leur clé. */
 export const SCENE_OF = {
+  'messages-discord-sur-google': 'site',
+  'compte-discord-pirate-faux-concours': 'scam',
+  'giveaway-discord-sans-triche': 'giveaway',
+  'anti-nuke-discord-compte-staff-pirate': 'raid',
+  'quitter-mee6-sans-perdre-niveaux': 'leveling',
+  'bilan-annuel-serveur-discord': 'stats',
+  'garder-ses-membres-discord': 'welcome',
+  'eviter-epuisement-staff-discord': 'org',
+  'verification-age-discord-admins': 'verification',
+  'un-seul-bot-discord-tout-en-un': 'free',
   'faire-un-giveaway-discord': 'giveaway',
   'bot-ticket-discord': 'tickets',
   'systeme-niveaux-xp-discord': 'leveling',

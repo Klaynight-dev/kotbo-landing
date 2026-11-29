@@ -48,8 +48,29 @@ import securiserServeurDiscordChecklist from './securiser-serveur-discord-checkl
 import moderationIaDiscordAegisai from './moderation-ia-discord-aegisai.js';
 import apiModerationIaBotDiscord from './api-moderation-ia-bot-discord.js';
 
+import unSeulBotDiscordToutEnUn from './un-seul-bot-discord-tout-en-un.js';
+import verificationAgeDiscordAdmins from './verification-age-discord-admins.js';
+import eviterEpuisementStaffDiscord from './eviter-epuisement-staff-discord.js';
+import garderSesMembresDiscord from './garder-ses-membres-discord.js';
+import bilanAnnuelServeurDiscord from './bilan-annuel-serveur-discord.js';
+import quitterMee6SansPerdreNiveaux from './quitter-mee6-sans-perdre-niveaux.js';
+import antiNukeDiscordCompteStaffPirate from './anti-nuke-discord-compte-staff-pirate.js';
+import giveawayDiscordSansTriche from './giveaway-discord-sans-triche.js';
+import compteDiscordPirateFauxConcours from './compte-discord-pirate-faux-concours.js';
+import messagesDiscordSurGoogle from './messages-discord-sur-google.js';
+
 /** @type {import('../blog.js').BlogPost[]} */
 export const GUIDES = [
+  unSeulBotDiscordToutEnUn,
+  verificationAgeDiscordAdmins,
+  eviterEpuisementStaffDiscord,
+  garderSesMembresDiscord,
+  bilanAnnuelServeurDiscord,
+  quitterMee6SansPerdreNiveaux,
+  antiNukeDiscordCompteStaffPirate,
+  giveawayDiscordSansTriche,
+  compteDiscordPirateFauxConcours,
+  messagesDiscordSurGoogle,
   faireUnGiveawayDiscord,
   botTicketDiscord,
   systemeNiveauxXpDiscord,
