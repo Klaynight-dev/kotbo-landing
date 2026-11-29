@@ -39,6 +39,64 @@ export function blogSlug(post, locale) {
 export const BLOG = [
   ...GUIDES,
   {
+    slug: 'kotbo-10-1-2',
+    date: '2026-11-30',
+    author: 'Klaynight',
+    modules: [
+      'tickets',
+    ],
+    text: {
+      fr: {
+        h1: 'Kotbo 10.1.2 : la connexion sur domaine perso rétablie et des tickets de nouveau lisibles',
+        description: 'Kotbo 10.1.2 : connexion sur domaine personnalisé rétablie, tickets web et e-mail de nouveau lisibles et dashboard plus solide quand Discord tarde.',
+        teaser: 'Kotbo 10.1.2 : domaine perso et tickets réparés',
+        lead: 'Cette mise à jour corrige trois problèmes du dashboard. Tu peux à nouveau te connecter sur ton domaine personnalisé et répondre aux tickets reçus par le web ou par e-mail',
+        sections: [
+          {
+            h2: 'La connexion sur ton domaine perso',
+            body: 'La connexion au dashboard depuis un domaine personnalisé affichait une erreur 404. Elle fonctionne à nouveau. Une fois connecté, ce domaine n’affiche que le serveur auquel il est relié. Le domaine se règle sur la page Identité du dashboard',
+          },
+          {
+            h2: 'Les tickets web et e-mail',
+            body: 'Une demande envoyée par le formulaire web ou par e-mail apparaissait comme fermée dans le dashboard. Elle s’ouvre désormais normalement et tu peux y répondre',
+            points: [
+              'Si un ticket ne se charge pas, un message te le dit',
+              'Le ticket précédent ne reste plus à l’écran',
+            ],
+          },
+          {
+            h2: 'Un dashboard plus solide quand Discord tarde',
+            body: 'Au démarrage du bot, ou pendant une panne de Discord, certains serveurs ne sont pas encore disponibles. Le dashboard pouvait alors planter. Un serveur indisponible est maintenant mis de côté le temps que Discord le renvoie, sans bloquer la liste de tes autres serveurs',
+          },
+        ],
+      },
+      en: {
+        h1: 'Kotbo 10.1.2: custom domain sign-in restored and tickets readable again',
+        description: 'Kotbo 10.1.2: custom domain sign-in restored, web and email tickets readable again and a sturdier dashboard when Discord is slow.',
+        teaser: 'Kotbo 10.1.2: custom domain and tickets fixed',
+        lead: 'This update fixes three dashboard issues. You can sign in on your custom domain again and reply to tickets received from the web or by email',
+        sections: [
+          {
+            h2: 'Signing in on your custom domain',
+            body: 'Signing in to the dashboard from a custom domain returned a 404 error. It works again. Once signed in, that domain only shows the server it is linked to. The domain is set on the Identity page of the dashboard',
+          },
+          {
+            h2: 'Web and email tickets',
+            body: 'A request sent through the web form or by email showed as closed in the dashboard. It now opens normally and you can reply to it',
+            points: [
+              'If a ticket fails to load, a message tells you',
+              'The previous ticket no longer stays on screen',
+            ],
+          },
+          {
+            h2: 'A sturdier dashboard when Discord is slow',
+            body: 'While the bot starts, or during a Discord outage, some servers are not available yet. The dashboard could then crash. An unavailable server is now set aside until Discord sends it back, without blocking the list of your other servers',
+          },
+        ],
+      },
+    },
+  },
+  {
     slug: 'kotbo-10-1-1',
     date: '2026-11-29',
     author: 'Klaynight',
