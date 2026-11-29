@@ -39,6 +39,102 @@ export function blogSlug(post, locale) {
 export const BLOG = [
   ...GUIDES,
   {
+    slug: 'kotbo-10-1-1',
+    date: '2026-11-29',
+    author: 'Klaynight',
+    modules: [
+      'tickets',
+    ],
+    text: {
+      fr: {
+        h1: 'Kotbo 10.1.1 : choisis le salon des nouveautés, des tickets plus fiables et un RPG mieux traduit',
+        description: 'Kotbo 10.1.1 : salon des notes de mise à jour au choix, quotas de tickets par type, refus du RPG et de l’économie traduits et dashboard peaufiné.',
+        teaser: 'Kotbo 10.1.1 : salon des nouveautés au choix et tickets plus fiables',
+        lead: 'Cette mise à jour te laisse choisir où Kotbo publie ses notes de mise à jour. Elle corrige aussi les tickets, traduit les refus du RPG et de l’économie, et soigne plusieurs détails du dashboard',
+        sections: [
+          {
+            h2: 'Les notes de mise à jour dans le salon de ton choix',
+            body: 'Sur la page Mises à jour du dashboard, choisis le salon des notes de mise à jour, puis enregistre',
+            points: [
+              'Il faut le droit de gérer les réglages du serveur',
+              'Le bot doit voir ce salon et pouvoir y gérer les webhooks',
+              'Quand Kotbo choisit lui-même un salon, il y poste un message avec un lien pour en changer',
+              'Si tu changes de salon, il retire l’ancien abonnement ou te prévient s’il n’y arrive pas',
+            ],
+          },
+          {
+            h2: 'Des tickets plus fiables',
+            body: 'Dans les réglages des tickets, onglet Types, chaque type peut avoir ses limites : tickets ouverts, délai entre deux demandes, nombre par période et réouvertures. Un champ vide garde la valeur du serveur, et seules les limites activées sur le serveur sont proposées',
+            points: [
+              'La limite de réouvertures d’un type est respectée',
+              'Le bouton « Restaurer » affiche le bon nombre d’essais restants',
+              'Le bouton « Dossier » ne fait plus planter la page',
+              'La page ne signale plus des changements que tu n’as pas faits',
+            ],
+          },
+          {
+            h2: 'Le RPG et l’économie dans ta langue',
+            body: 'Quand une action est refusée au RPG, à l’arène, au village ou sur le marché, l’explication s’affiche dans la langue du joueur. La commande /roulette est entièrement traduite, et le coût de création d’une guilde apparaît avant de valider',
+          },
+          {
+            h2: 'Et aussi',
+            body: 'Le reste de la mise à jour',
+            points: [
+              'Les raccourcis du dashboard affichent ⌘ sur Mac, iPhone et iPad, et Ctrl ailleurs',
+              'Les aperçus de messages Discord suivent le mode clair',
+              'La page Réseau explique clairement quand tu n’y as pas accès',
+              'Les pages publiques sont mieux protégées contre un CSS personnalisé malveillant',
+              'Un grand nettoyage du code corrige plusieurs petits bugs',
+            ],
+          },
+        ],
+      },
+      en: {
+        h1: 'Kotbo 10.1.1: pick your update notes channel, more reliable tickets and a better translated RPG',
+        description: 'Kotbo 10.1.1: choose the update notes channel, per-type ticket limits, translated RPG and economy refusals and a polished dashboard.',
+        teaser: 'Kotbo 10.1.1: pick your update notes channel and get more reliable tickets',
+        lead: 'This update lets you choose where Kotbo posts its update notes. It also fixes tickets, translates RPG and economy refusals and polishes several dashboard details',
+        sections: [
+          {
+            h2: 'Update notes in the channel you choose',
+            body: 'On the Updates page of the dashboard, pick the update notes channel, then save',
+            points: [
+              'You need permission to manage the server settings',
+              'The bot must see the channel and be able to manage its webhooks',
+              'When Kotbo picks a channel itself, it posts a message there with a link to change it',
+              'If you switch channels, it removes the old subscription or tells you when it cannot',
+            ],
+          },
+          {
+            h2: 'More reliable tickets',
+            body: 'In the ticket settings, Types tab, each type can have its own limits: open tickets, delay between requests, number per period and reopenings. An empty field keeps the server value, and only the limits enabled on the server are offered',
+            points: [
+              'The reopening limit of a type is now applied',
+              'The restore button shows the right number of attempts left',
+              'The member file button no longer crashes the page',
+              'The page no longer reports changes you did not make',
+            ],
+          },
+          {
+            h2: 'RPG and economy in your language',
+            body: 'When an action is refused in the RPG, the arena, the village or the marketplace, the explanation shows in the player’s language. The /roulette command is fully translated, and the guild creation cost appears before you confirm',
+          },
+          {
+            h2: 'Also new',
+            body: 'The rest of the update',
+            points: [
+              'Dashboard shortcuts show ⌘ on Mac, iPhone and iPad, and Ctrl elsewhere',
+              'Discord message previews follow light mode',
+              'The Network page clearly says when you have no access',
+              'Public pages are better protected against malicious custom CSS',
+              'A large code cleanup fixes several small bugs',
+            ],
+          },
+        ],
+      },
+    },
+  },
+  {
     slug: 'kotbo-10-1',
     date: '2026-11-28',
     author: 'Klaynight',
