@@ -86,7 +86,12 @@ faire un giveaway sur discord », « discord anti raid bot ») : un fichier par
 guide dans `articles/blog/`, listé par `articles/blog/guides.js`. Ils ont un
 slug par langue (`blogSlug`), signent « Kotbo » (l'organisation dans le
 JSON-LD), et peuvent montrer des commandes slash (`commands`) et un écran du
-dashboard (`figure`). Chaque commande, option ou réglage cité se vérifie dans
+dashboard (`figure`).
+
+Un billet daté dans le futur est programmé : `BLOG` ne le montre qu'à partir de
+sa date, et le build quotidien du workflow le met en ligne sans intervention.
+Ses couvertures se rendent et se committent à l'avance. `BLOG_TODAY=AAAA-MM-JJ`
+sur `bun run build` ou `dev` permet de le relire avant. Chaque commande, option ou réglage cité se vérifie dans
 le dépôt produit avant publication.
 
 ## L'accueil v3

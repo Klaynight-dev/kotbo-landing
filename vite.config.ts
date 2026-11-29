@@ -3,6 +3,7 @@ import path from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { defineConfig, type Plugin, type ProxyOptions } from 'vite';
+import { parisDay } from './src/lib/articles/paris-day.js';
 
 /**
  * Proxy local vers l'API, en développement et en preview seulement.
@@ -58,6 +59,8 @@ function demoSpaPlugin(): Plugin {
 
 export default defineConfig({
 	plugins: [demoSpaPlugin(), tailwindcss(), sveltekit()],
+	// Publication programmée des billets (`lib/articles/blog.js`).
+	define: { __BUILD_DAY__: JSON.stringify(process.env.BLOG_TODAY ?? parisDay()) },
 	// `motion/` est le projet du film (Remotion), hors du site.
 	server: { proxy: apiProxy, watch: { ignored: ['**/motion/**'] } },
 	preview: { proxy: apiProxy }

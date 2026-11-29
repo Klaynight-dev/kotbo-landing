@@ -17,6 +17,7 @@
  */
 
 import { GUIDES } from './blog/guides.js';
+import { parisDay } from './paris-day.js';
 
 /**
  * @typedef {{ title: string, body: string, link?: { feature: string, label: string } }} BlogItem
@@ -35,8 +36,18 @@ export function blogSlug(post, locale) {
   return typeof post.slug === 'string' ? post.slug : post.slug[locale];
 }
 
-/** @type {BlogPost[]} */
-export const BLOG = [
+/**
+ * Le jour du build (AAAA-MM-JJ, heure de Paris) : un billet daté plus tard n'est pas
+ * encore publié. Vite le fige dans le bundle (`vite.config.ts`), pour que le
+ * navigateur et le pré-rendu voient la même liste ; hors de Vite
+ * (`svelte.config.js`) c'est la date du moment. `BLOG_TODAY` le force, pour
+ * relire un billet programmé.
+ */
+const TODAY =
+  typeof __BUILD_DAY__ === 'string' ? __BUILD_DAY__ : (globalThis.process?.env.BLOG_TODAY ?? parisDay());
+
+/** Tous les billets, programmés compris. Le site lit `BLOG`. @type {BlogPost[]} */
+export const ALL_BLOG = [
   ...GUIDES,
   {
     slug: 'kotbo-10-1-2',
@@ -1682,3 +1693,6 @@ export const BLOG = [
     },
   },
 ];
+
+/** Les billets publiés au jour du build. */
+export const BLOG = ALL_BLOG.filter((post) => post.date <= TODAY);

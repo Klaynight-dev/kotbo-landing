@@ -13,7 +13,7 @@ import { mkdirSync, readFileSync, writeFileSync, existsSync, rmSync } from 'node
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { BLOG, blogSlug } from '../src/lib/articles/blog.js';
+import { ALL_BLOG, blogSlug } from '../src/lib/articles/blog.js';
 import { SCENE_OF, renderScene } from './covers/scenes.mjs';
 
 const ROOT = resolve(import.meta.dirname, '..');
@@ -180,7 +180,7 @@ ${motion ? MOTION_CSS : ''}
 /** Tout ce qu'il y a à couvrir : { key, loc → { kicker, title, bullets } }. */
 export function targets() {
   const out = [];
-  for (const post of BLOG) {
+  for (const post of ALL_BLOG) {
     const key = blogSlug(post, 'fr');
     const isNews = !post.modules?.length || /^kotbo-|^organigramme|^automatisations|^roles-a-boutons|^documentation|^aegisai/.test(key);
     const byLoc = {};
