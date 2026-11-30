@@ -50,6 +50,94 @@ const TODAY =
 export const ALL_BLOG = [
   ...GUIDES,
   {
+    slug: 'kotbo-10-1-3',
+    date: '2026-11-30',
+    author: 'Klaynight',
+    modules: [
+      'tickets',
+    ],
+    text: {
+      fr: {
+        h1: 'Kotbo 10.1.3 : domaine perso réparé, ticket web refait et anniversaires',
+        description: 'Patch Kotbo 10.1.3 : domaine personnalisé réparé, formulaire de ticket web refait, liens du dashboard corrigés et module Anniversaires en bêta.',
+        teaser: 'Kotbo 10.1.3 : domaine perso, tickets et anniversaires',
+        lead: 'Ce patch répare ce qui bloquait sur les domaines personnalisés, soigne le formulaire de ticket web et supprime des liens cassés. Il ajoute aussi les anniversaires, en bêta',
+        sections: [
+          {
+            h2: 'Le domaine personnalisé',
+            body: 'Sur ton propre domaine, les membres, les salons et les rôles étaient bloqués. Les retours, le rapport d’erreur, le ticket web et des pages publiques l’étaient aussi. Tout fonctionne à nouveau',
+          },
+          {
+            h2: 'Le formulaire de ticket web',
+            body: 'La description de ton panneau de tickets s’affiche avec sa mise en forme Discord, et la page reprend la présentation des autres pages publiques. Dans le dashboard, le badge « Avec formulaire » accorde le nombre de questions',
+          },
+          {
+            h2: 'Les notes de mise à jour',
+            body: 'Si tu retires sur Discord l’abonnement aux notes de mise à jour, Kotbo ne te réabonne plus. Pour les recevoir à nouveau, choisis un salon depuis le dashboard',
+          },
+          {
+            h2: 'Les anniversaires, en bêta',
+            body: 'Chaque membre enregistre sa date avec /anniversaire definir : le jour et le mois, jamais l’année. Le jour J, à minuit dans le fuseau de ton serveur, le bot publie une annonce et donne un rôle pendant 24 heures. Ce module fait partie de l’offre payante',
+            points: [
+              'Personne d’autre que le membre ne peut saisir sa date',
+              'Le salon, le rôle et le message se règlent sur la page Anniversaires du dashboard',
+              'La date est effacée si le membre la retire ou quitte le serveur',
+            ],
+          },
+          {
+            h2: 'Et aussi',
+            body: 'Quelques correctifs du dashboard et du site de ton serveur',
+            points: [
+              'Les boutons Configurer et Détails ne mènent plus à une page introuvable',
+              'Un seul avatar par membre dans les classements Analytics',
+              'Dans les quêtes, Partir d’un modèle t’amène à la galerie',
+              'Les pages suivantes du forum de ton site peuvent être trouvées par les moteurs de recherche',
+            ],
+          },
+        ],
+      },
+      en: {
+        h1: 'Kotbo 10.1.3: custom domains fixed, new web ticket form and birthdays',
+        description: 'Kotbo 10.1.3 patch: custom domains fixed, reworked web ticket form, repaired dashboard links and a Birthdays module in beta.',
+        teaser: 'Kotbo 10.1.3: custom domains, tickets and birthdays',
+        lead: 'This patch fixes what was blocked on custom domains, tidies up the web ticket form and removes broken links. It also adds birthdays, in beta',
+        sections: [
+          {
+            h2: 'Custom domains',
+            body: 'On your own domain, members, channels and roles were blocked. So were feedback, error reports, the web ticket form and some public pages. Everything works again',
+          },
+          {
+            h2: 'The web ticket form',
+            body: 'The description of your ticket panel now shows with its Discord formatting, and the page matches the other public pages. In the dashboard, the form badge now gets the question count right',
+          },
+          {
+            h2: 'Update notes',
+            body: 'If you remove the update notes subscription on Discord, Kotbo no longer subscribes you again. To get them back, pick a channel from the dashboard',
+          },
+          {
+            h2: 'Birthdays, in beta',
+            body: 'Members save their own date with /birthday set: day and month, never the year. On the day, at midnight in your server’s time zone, the bot posts an announcement and gives a role for 24 hours. This module is part of the paid plan',
+            points: [
+              'Only the member can enter their date',
+              'The channel, role and message are set on the Birthdays page of the dashboard',
+              'The date is deleted if the member removes it or leaves the server',
+            ],
+          },
+          {
+            h2: 'Also fixed',
+            body: 'A few fixes for the dashboard and your server website',
+            points: [
+              'Configure and Details buttons no longer lead to a missing page',
+              'One avatar per member in Analytics rankings',
+              'In quests, starting from a template takes you to the gallery',
+              'Further pages of your website forum can be found by search engines',
+            ],
+          },
+        ],
+      },
+    },
+  },
+  {
     slug: 'kotbo-10-1-2',
     date: '2026-11-30',
     author: 'Klaynight',

@@ -180,6 +180,18 @@ export const GROUPS = {
     stat: [L('Correctifs', 'Fixes'), '3', C.accent],
   },
 
+  release1013: {
+    type: 'list',
+    title: L('Patch note', 'Patch notes'),
+    count: L('Version 10.1.3', 'Version 10.1.3'),
+    rows: [
+      { n: 'URL', s: L('Domaine perso réparé', 'Custom domain fixed'), chip: L('Corrigé', 'Fixed'), color: C.accent },
+      { n: 'Tickets', s: L('Formulaire web refait', 'Web form reworked'), chip: L('Corrigé', 'Fixed'), color: C.accent },
+      { n: '/anniversaire', s: L('Fête le jour J', 'Celebrated on the day'), chip: L('Bêta', 'Beta'), color: C.accent },
+    ],
+    stat: [L('Correctifs', 'Fixes'), '15', C.accent],
+  },
+
   automod: {
     type: 'toggles',
     title: L('AutoMod', 'AutoMod'),
@@ -534,6 +546,7 @@ export const SCENE_OF = {
   'kotbo-10-1': 'release101',
   'kotbo-10-1-1': 'release1011',
   'kotbo-10-1-2': 'release1012',
+  'kotbo-10-1-3': 'release1013',
   'organigramme-staff': 'org',
   'automatisations-tester-et-corriger': 'flow',
   'roles-a-boutons-refaits': 'roles',
