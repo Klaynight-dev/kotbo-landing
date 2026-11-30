@@ -66,6 +66,7 @@
         <a href="/demo/" class="inline-flex min-h-11 items-center font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">{t.demo}</a>
         <a
           href="{base}{BLOG_RSS_ROUTE[locale]}"
+          data-sveltekit-reload
           class="inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold text-fog transition-colors hover:text-ink"
         >
           <Rss class="h-4 w-4" aria-hidden="true" />
