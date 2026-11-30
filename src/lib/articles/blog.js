@@ -61,8 +61,12 @@ export const ALL_BLOG = [
         h1: 'Kotbo 10.1.3 : domaine perso réparé, ticket web refait et anniversaires',
         description: 'Patch Kotbo 10.1.3 : domaine personnalisé réparé, formulaire de ticket web refait, liens du dashboard corrigés et module Anniversaires en bêta.',
         teaser: 'Kotbo 10.1.3 : domaine perso, tickets et anniversaires',
-        lead: 'Ce patch répare ce qui bloquait sur les domaines personnalisés, soigne le formulaire de ticket web et supprime des liens cassés. Il ajoute aussi les anniversaires, en bêta',
+        lead: 'Ce patch supprime l’écran d’activation, répare ce qui bloquait sur les domaines personnalisés, soigne le formulaire de ticket web et supprime des liens cassés. Il ajoute aussi les anniversaires, en bêta',
         sections: [
+          {
+            h2: 'Plus d’écran d’activation',
+            body: 'Certains serveurs tombaient sur un écran qui réclamait un code, et le bot n’y faisait plus rien. Cet écran n’existe plus : dès que Kotbo est sur ton serveur, il fonctionne. Si on t’a offert un code, saisis-le à la fin du parcours de configuration. La commande /activate disparaît',
+          },
           {
             h2: 'Le domaine personnalisé',
             body: 'Sur ton propre domaine, les membres, les salons et les rôles étaient bloqués. Les retours, le rapport d’erreur, le ticket web et des pages publiques l’étaient aussi. Tout fonctionne à nouveau',
@@ -92,6 +96,7 @@ export const ALL_BLOG = [
               'Un seul avatar par membre dans les classements Analytics',
               'Dans les quêtes, Partir d’un modèle t’amène à la galerie',
               'Les pages suivantes du forum de ton site peuvent être trouvées par les moteurs de recherche',
+              'Santé du serveur, Prestige, Clans, Drops, Déclencheurs et Réseaux sociaux sortent de bêta',
             ],
           },
         ],
@@ -100,8 +105,12 @@ export const ALL_BLOG = [
         h1: 'Kotbo 10.1.3: custom domains fixed, new web ticket form and birthdays',
         description: 'Kotbo 10.1.3 patch: custom domains fixed, reworked web ticket form, repaired dashboard links and a Birthdays module in beta.',
         teaser: 'Kotbo 10.1.3: custom domains, tickets and birthdays',
-        lead: 'This patch fixes what was blocked on custom domains, tidies up the web ticket form and removes broken links. It also adds birthdays, in beta',
+        lead: 'This patch removes the activation screen, fixes what was blocked on custom domains, tidies up the web ticket form and removes broken links. It also adds birthdays, in beta',
         sections: [
+          {
+            h2: 'No more activation screen',
+            body: 'Some servers landed on a screen asking for a code, and the bot did nothing there. That screen is gone: as soon as Kotbo is on your server, it works. If you were given a code, enter it at the end of the setup flow. The /activate command is removed',
+          },
           {
             h2: 'Custom domains',
             body: 'On your own domain, members, channels and roles were blocked. So were feedback, error reports, the web ticket form and some public pages. Everything works again',
@@ -131,6 +140,7 @@ export const ALL_BLOG = [
               'One avatar per member in Analytics rankings',
               'In quests, starting from a template takes you to the gallery',
               'Further pages of your website forum can be found by search engines',
+              'Server health, Prestige, Clans, Drops, Triggers and Social networks are out of beta',
             ],
           },
         ],
