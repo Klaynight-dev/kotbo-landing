@@ -19,6 +19,7 @@
   import { onMount } from 'svelte';
   import { base } from '$app/paths';
   import { getLocale } from '$lib/i18n/state.svelte';
+  import { Button } from '$lib/dash/ui';
 
   const ORIGIN = 'https://player.vimeo.com';
   const SRC = `${ORIGIN}/video/1235376117?background=1&dnt=1&autopause=0&app_id=58479`;
@@ -104,7 +105,7 @@
   });
 </script>
 
-<figure class="group relative overflow-hidden rounded-2xl border border-line-2 bg-night-2 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)]">
+<figure class="group relative overflow-hidden rounded-3xl border border-line-2 bg-night-2 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)]">
   <div class="relative aspect-video">
     <div aria-hidden="true" class="absolute inset-0 transition-opacity duration-500 {ready ? 'opacity-0' : 'opacity-100'}">
       <img
@@ -130,7 +131,7 @@
 
   {#if ready}
     <div class="absolute bottom-2 right-2 flex items-center gap-2 sm:bottom-3 sm:right-3">
-      <label class="flex h-11 items-center rounded-full bg-night/80 px-3 backdrop-blur-md">
+      <label class="flex h-11 items-center rounded-full border border-line-2 bg-night/85 px-3 backdrop-blur-md">
         <span class="sr-only">{t.volume}</span>
         <input
           type="range"
@@ -139,33 +140,25 @@
           step="0.05"
           value={muted ? 0 : volume}
           oninput={(e) => setVolume(Number((e.currentTarget as HTMLInputElement).value))}
-          class="w-20 accent-white sm:w-24"
+          class="kotbo-range w-20 sm:w-24"
         />
       </label>
-      <button
-        type="button"
+      <Button
+        variant="secondary"
+        size="sm"
+        icon={muted ? 'VolumeX' : 'Volume2'}
         onclick={toggleSound}
         aria-label={muted ? t.unmute : t.mute}
-        class="grid h-11 w-11 place-items-center rounded-full bg-night/80 text-ink backdrop-blur-md transition-colors hover:bg-night"
-      >
-        {#if muted}
-          <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M11 5 6 9H3v6h3l5 4V5ZM22 9l-6 6M16 9l6 6" /></svg>
-        {:else}
-          <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M11 5 6 9H3v6h3l5 4V5ZM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" /></svg>
-        {/if}
-      </button>
-      <button
-        type="button"
+        class="!rounded-full !bg-night/85 backdrop-blur-md"
+      />
+      <Button
+        variant="secondary"
+        size="sm"
+        icon={playing ? 'Pause' : 'Play'}
         onclick={togglePlay}
         aria-label={playing ? t.pause : t.play}
-        class="grid h-11 w-11 place-items-center rounded-full bg-night/80 text-ink backdrop-blur-md transition-colors hover:bg-night"
-      >
-        {#if playing}
-          <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5"><path fill="currentColor" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
-        {:else}
-          <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5"><path fill="currentColor" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z" /></svg>
-        {/if}
-      </button>
+        class="!rounded-full !bg-night/85 backdrop-blur-md"
+      />
     </div>
   {/if}
 </figure>

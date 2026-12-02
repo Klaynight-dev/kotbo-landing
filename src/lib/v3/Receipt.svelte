@@ -62,6 +62,7 @@
       same: 'Même prix. Mais un seul bot, et ton staff en plus',
       empty: 'Coche au moins un truc, sinon le ticket est vide',
       thanks: 'Merci de ta visite. Reviens pas',
+      seeReceipt: 'Voir le ticket',
       note: 'Prix premium d’entrée relevés sur la page de chaque bot en septembre 2026, en ordre de grandeur. Kotbo n’est affilié à aucun. Kotbo : Plus à l’année, HT',
       priceFmt: (n: number) => `${n.toLocaleString('fr-FR', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })} €`,
     },
@@ -89,6 +90,7 @@
       same: 'Same price. But one bot, and your staff on top',
       empty: 'Tick at least one thing, or the receipt is empty',
       thanks: 'Thanks for visiting. Don’t come back',
+      seeReceipt: 'See receipt',
       note: 'Entry-level premium prices from each bot’s page in September 2026, order of magnitude. Kotbo isn’t affiliated with any. Kotbo: Plus billed yearly, excl. VAT',
       priceFmt: (n: number) => `€${n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })}`,
     },
@@ -119,7 +121,7 @@
 />
 
 {#snippet check(on: boolean)}
-  <span aria-hidden="true" class="grid h-5 w-5 shrink-0 place-items-center rounded-md border transition-colors {on ? 'border-glow bg-glow text-night' : 'border-[#71717a]'}">
+  <span aria-hidden="true" class="grid h-5 w-5 shrink-0 place-items-center rounded-lg border transition-colors {on ? 'border-glow bg-glow text-night' : 'border-[#71717a]'}">
     {#if on}<svg viewBox="0 0 16 16" class="h-3.5 w-3.5"><path fill="none" stroke="currentColor" stroke-width="2.5" d="m3.5 8.5 3 3 6-7" /></svg>{/if}
   </span>
 {/snippet}
@@ -139,7 +141,7 @@
     <span
       id="tip-{key}"
       role="tooltip"
-      class="absolute bottom-full right-0 z-20 mb-1 w-64 rounded-xl border border-line-2 bg-night-3 p-3.5 text-left shadow-[0_20px_40px_-15px_rgba(0,0,0,0.8)] {tip === key
+      class="absolute bottom-full right-0 z-20 mb-1 w-64 rounded-2xl border border-line-2 bg-night-3 p-3.5 text-left shadow-[0_20px_40px_-15px_rgba(0,0,0,0.8)] {tip === key
         ? 'block'
         : 'hidden group-hover/tip:block group-focus-within/tip:block'}"
     >
@@ -152,22 +154,36 @@
   </span>
 {/snippet}
 
-<section id="addition" aria-labelledby="receipt-title" class="relative overflow-hidden bg-night pb-16 sm:pb-24 lg:pb-32">
-  <div class="bg-night/95 backdrop-blur-sm">
+<section id="addition" aria-labelledby="receipt-title" class="mobile-sheet relative overflow-x-clip bg-night pb-16 sm:pb-24 lg:pb-32">
+  <div class="sticky top-[6.25rem] z-20 rounded-t-[1.5rem] bg-night lg:static lg:rounded-none">
     <div class="mx-auto max-w-7xl px-4 sm:px-6"><ChannelHeader id="addition" /></div>
   </div>
-  <div class="mx-auto pt-14 lg:pt-20 grid max-w-7xl gap-14 px-4 sm:px-6 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:gap-20">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 pt-8 sm:gap-14 sm:px-6 sm:pt-14 lg:grid-cols-[minmax(0,24rem)_minmax(0,1fr)] lg:gap-20 lg:pt-20">
     <div class="min-w-0">
       <h2 id="receipt-title" class="text-balance font-display text-4xl font-black leading-[1.02] tracking-[-0.02em] text-ink sm:text-5xl lg:text-6xl">{t.title}</h2>
-      <p class="mt-6 text-lg text-mist">{t.intro}</p>
+      <p class="mt-5 hidden text-lg text-mist sm:mt-6 sm:block">{t.intro}</p>
 
-      <fieldset class="mt-10">
+      <!-- Résumé aimanté sur mobile : on voit le total bouger en cochant sans descendre jusqu'au ticket. -->
+      <div class="sticky top-[9.5rem] z-10 mt-6 flex items-center justify-between gap-2 rounded-2xl border border-line-2 bg-night-2 px-3 py-2.5 shadow-lg lg:hidden">
+        <div class="flex min-w-0 items-baseline gap-1.5 font-mono text-xs tabular-nums">
+          <span class="shrink-0 text-fog">{t.subtotal}</span>
+          <span class="whitespace-nowrap font-bold text-ink">≈&nbsp;{t.priceFmt(total)}{t.perMonth}</span>
+          {#if saved > 0}
+            <span class="whitespace-nowrap text-ok">(-{t.priceFmt(saved)})</span>
+          {/if}
+        </div>
+        <a href="#receipt-paper" class="btn btn-primary btn-sm shrink-0 !min-h-9 !rounded-full !px-3.5 !text-xs">
+          {t.seeReceipt}
+        </a>
+      </div>
+
+      <fieldset class="mt-6 lg:mt-10">
         <legend class="text-sm font-semibold text-fog">{t.pickLabel}</legend>
-        <ul class="mt-4 divide-y divide-line rounded-2xl border border-line-2 bg-night-2">
+        <ul class="mt-4 divide-y divide-line rounded-3xl border border-line-2 bg-night-2 shadow-[var(--tf-shadow)]">
           {#each LINES as line (line.key)}
             {@const on = picked.includes(line.key)}
-            <li class="flex items-center gap-1 pr-1.5 transition-colors first:rounded-t-2xl {on ? 'bg-[#4f46e5]/12' : ''}">
-              <label class="flex min-h-15 min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-xl py-2 pl-3.5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-glow">
+            <li class="flex items-center gap-1 pr-1.5 transition-colors first:rounded-t-3xl {on ? 'bg-[#4f46e5]/12' : ''}">
+              <label class="flex min-h-15 min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-2xl py-2 pl-3.5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-glow">
                 <input type="checkbox" checked={on} onchange={() => toggle(line.key)} class="sr-only" />
                 {@render check(on)}
                 <img src="{base}/bots/{line.icon}" alt="" width="28" height="28" class="h-7 w-7 shrink-0 rounded-full bg-night-3" />
@@ -180,8 +196,8 @@
               {@render help(line.key, line.need[locale], line.kotbo[locale])}
             </li>
           {/each}
-          <li class="flex items-center gap-1 rounded-b-2xl pr-1.5 transition-colors {sheet ? 'bg-[#4f46e5]/12' : ''}">
-            <label class="flex min-h-15 min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-xl py-2 pl-3.5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-glow">
+          <li class="flex items-center gap-1 rounded-b-3xl pr-1.5 transition-colors {sheet ? 'bg-[#4f46e5]/12' : ''}">
+            <label class="flex min-h-15 min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-2xl py-2 pl-3.5 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-glow">
               <input type="checkbox" bind:checked={sheet} class="sr-only" />
               {@render check(sheet)}
               <span class="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#107c41]" aria-hidden="true">
@@ -202,8 +218,8 @@
     </div>
 
     <!-- Le ticket -->
-    <div class="relative mx-auto w-full max-w-sm lg:order-first lg:mt-2">
-      <div class="receipt relative -rotate-1 bg-[#fbfaf7] px-6 pb-8 pt-7 font-mono text-[13px] text-[#1c1917] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)]">
+    <div id="receipt-paper" class="relative mx-auto w-full max-w-sm lg:order-first lg:mt-2">
+      <div class="receipt relative bg-[#fbfaf7] px-5 pb-8 pt-7 font-mono text-[13px] text-[#1c1917] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.8)] sm:-rotate-1 sm:px-6">
         <p class="text-center font-bold tracking-widest">{t.shop}</p>
         <p class="text-center text-[11px] text-[#57534e]">{t.address}</p>
         <div class="my-4 border-t-2 border-dashed border-[#d6d3d1]" aria-hidden="true"></div>
@@ -237,10 +253,10 @@
           </div>
 
 
-          <div class="stay-dark mt-6 rounded-lg bg-[#1c1917] p-4 font-sans text-white">
+          <div class="stay-dark mt-6 rounded-2xl bg-[#1c1917] p-4 font-sans text-white">
             <div class="flex items-start justify-between gap-3">
               <p class="flex items-center gap-2 font-display text-lg font-extrabold">
-                <img src="{base}/favicon.svg" alt="" width="22" height="22" class="h-5.5 w-5.5 rounded" />{t.kotbo}
+                <img src="{base}/favicon.svg" alt="" width="22" height="22" class="h-5.5 w-5.5 rounded-md" />{t.kotbo}
               </p>
               <p class="shrink-0 text-right font-mono tabular-nums">
                 <span class="block text-[11px] text-[#d6d3d1]">{t.kotboFrom}</span>
@@ -248,7 +264,7 @@
               </p>
             </div>
             <p class="mt-1 text-xs text-[#d6d3d1]">{t.kotboLine}</p>
-            <div class="mt-3 rounded-md bg-[#86efac]/10 px-3 py-2">
+            <div class="mt-3 rounded-xl bg-[#86efac]/10 px-3 py-2">
               <p class="font-semibold text-[#86efac]">{saved > 0 ? t.saved(t.priceFmt(saved)) : t.same}</p>
               {#if saved > 0}<p class="font-mono text-xs tabular-nums text-[#bbf7d0]">{t.perYear(t.priceFmt(saved * 12))}</p>{/if}
             </div>

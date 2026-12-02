@@ -377,60 +377,60 @@
   }
 </script>
 
-<section id="ia" aria-labelledby="ia-title" class="bg-night pb-16 sm:pb-24 lg:pb-32">
-  <div class="bg-night/95 backdrop-blur-sm">
+<section id="ia" aria-labelledby="ia-title" class="mobile-sheet bg-night pb-16 sm:pb-24 lg:pb-32">
+  <div class="sticky top-[6.25rem] z-20 rounded-t-[1.5rem] bg-night lg:static lg:rounded-none">
     <div class="mx-auto max-w-7xl px-4 sm:px-6"><ChannelHeader id="ia" /></div>
   </div>
-  <div class="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:pt-20">
+  <div class="mx-auto max-w-7xl px-4 pt-8 sm:px-6 sm:pt-14 lg:pt-20">
     <div class="max-w-3xl">
       <h2 id="ia-title" class="text-balance font-display text-4xl font-black leading-[1.02] tracking-[-0.02em] text-ink sm:text-5xl lg:text-6xl">{t.title}</h2>
-      <p class="mt-6 text-lg text-mist text-pretty">
+      <p class="mt-6 hidden text-lg text-mist text-pretty sm:block">
         {t.intro}
-        <span class="ml-1 inline-block rounded-md border border-line-2 px-2 py-0.5 align-middle text-xs font-semibold text-fog">{t.beta}</span>
+        <span class="ml-1 inline-block rounded-full border border-line-2 px-2.5 py-0.5 align-middle text-xs font-semibold text-fog">{t.beta}</span>
       </p>
     </div>
 
     <!-- La fenêtre de Claude -->
     <figure class="mt-12">
-      <div bind:this={windowEl} class="claude scroll-mt-24 overflow-hidden rounded-2xl border border-[var(--cl-line)] bg-[var(--cl-bg)] text-[var(--cl-text)]">
-        <div class="flex items-center gap-3 border-b border-[var(--cl-line)] px-3 py-2.5 sm:px-4">
-          <div class="flex items-center gap-1.5 pr-2" aria-hidden="true">
-            <span class="h-3 w-3 rounded-full bg-[var(--cl-line)]"></span>
-            <span class="h-3 w-3 rounded-full bg-[var(--cl-line)]"></span>
-            <span class="h-3 w-3 rounded-full bg-[var(--cl-line)]"></span>
+      <div bind:this={windowEl} class="claude scroll-mt-24 overflow-hidden rounded-3xl border border-[var(--cl-line)] bg-[var(--cl-bg)] text-[var(--cl-text)] shadow-[var(--tf-shadow)]">
+        <div class="flex items-center justify-between gap-2 border-b border-[var(--cl-line)] px-3 py-2.5 sm:px-4">
+          <div class="flex items-center gap-2">
+            <button
+              type="button"
+              onclick={home}
+              disabled={scene === null}
+              class="flex min-h-9 items-center gap-2 rounded-full px-3 text-sm font-medium text-[var(--cl-text-2)] transition-colors enabled:hover:bg-[var(--cl-surface)] enabled:hover:text-[var(--cl-text)] disabled:opacity-45"
+            >
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" /></svg>
+              <span>{t.newChat}</span>
+            </button>
           </div>
-          <button
-            type="button"
-            onclick={home}
-            disabled={scene === null}
-            class="flex min-h-9 items-center gap-2 rounded-lg px-2.5 text-sm text-[var(--cl-text-2)] transition-colors enabled:hover:bg-[var(--cl-surface)] enabled:hover:text-[var(--cl-text)] disabled:opacity-50"
-          >
-            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" /></svg>
-            <span class="hidden sm:inline">{t.newChat}</span>
-          </button>
-          <p class="min-w-0 flex-1 truncate text-center text-sm text-[var(--cl-text-2)]">{scene ? t.scenes[scene].chip : ''}</p>
-          <span class="w-9 sm:w-40" aria-hidden="true"></span>
+          <p class="min-w-0 flex-1 truncate text-center text-xs font-medium text-[var(--cl-muted)] sm:text-sm">
+            {scene ? t.scenes[scene].chip : 'Claude'}
+          </p>
+          <span class="w-9 sm:w-28" aria-hidden="true"></span>
         </div>
 
         {#if scene === null}
           <!-- L'accueil : rien d'écrit, des suggestions -->
-          <div class="msg flex min-h-[36rem] flex-col items-center justify-center px-4 py-12 sm:px-8">
-            <p class="flex items-center gap-3 font-serif text-3xl text-[var(--cl-text)] sm:text-4xl">
-              {@render spark('h-8 w-8 sm:h-9 sm:w-9')}
+          <div class="msg flex min-h-[26rem] flex-col items-center justify-center px-4 py-8 sm:min-h-[34rem] sm:px-8 sm:py-12">
+            <p class="flex items-center gap-3 font-serif text-2xl text-[var(--cl-text)] sm:text-4xl">
+              {@render spark('h-7 w-7 sm:h-9 sm:w-9')}
               {t.hello}
             </p>
-            {@render composer(t.placeholder, 'mt-8')}
-            <div class="mt-5 w-full max-w-2xl">
+            {@render composer(t.placeholder, 'mt-6 sm:mt-8')}
+            <div class="mt-4 w-full max-w-2xl sm:mt-5">
               <p class="sr-only">{t.suggestions}</p>
-              <ul class="flex flex-wrap justify-center gap-2">
+              <ul class="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:justify-center">
                 {#each SCENES as s (s)}
                   <li>
                     <button
                       type="button"
                       onclick={() => play(s)}
-                      class="min-h-10 rounded-lg border border-[var(--cl-line)] px-3 py-1.5 text-sm text-[var(--cl-text-2)] transition-colors hover:border-[var(--cl-line-2)] hover:bg-[var(--cl-surface)] hover:text-[var(--cl-text)]"
+                      class="flex min-h-11 w-full items-center justify-between gap-2 rounded-2xl border border-[var(--cl-line)] bg-[var(--cl-surface)]/50 px-4 py-2 text-left text-sm font-medium text-[var(--cl-text-2)] transition-all hover:border-[#d97757]/50 hover:bg-[var(--cl-surface)] hover:text-[var(--cl-text)] active:scale-[0.99] sm:w-auto sm:rounded-full"
                     >
-                      {t.scenes[s].chip}
+                      <span>{t.scenes[s].chip}</span>
+                      <span aria-hidden="true" class="text-xs text-[#d97757] sm:hidden">↗</span>
                     </button>
                   </li>
                 {/each}
@@ -439,11 +439,11 @@
           </div>
         {:else}
           <!-- La conversation -->
-          <div class="mx-auto flex min-h-[36rem] max-w-3xl flex-col px-4 py-8 sm:px-8">
+          <div class="mx-auto flex min-h-[24rem] max-w-3xl flex-col px-4 py-6 sm:min-h-[36rem] sm:px-8 sm:py-8">
             <div class="flex-1 space-y-6">
               {#key scene}
                 <div class="msg flex justify-end">
-                  <p class="max-w-[85%] rounded-2xl bg-[var(--cl-bubble)] px-4 py-2.5 text-[15px] leading-relaxed">{t.scenes[scene].ask}</p>
+                  <p class="max-w-[85%] rounded-3xl bg-[var(--cl-bubble)] px-4 py-2.5 text-[15px] leading-relaxed">{t.scenes[scene].ask}</p>
                 </div>
               {/key}
 
@@ -452,7 +452,7 @@
                   {#if step >= i + 1}
                     {@const done = step > i + 1}
                     {@const id = `${scene}-${tool.name}`}
-                    <div class="msg rounded-xl border border-[var(--cl-line)] bg-[var(--cl-surface)]/60">
+                    <div class="msg rounded-2xl border border-[var(--cl-line)] bg-[var(--cl-surface)]/60">
                       <button
                         type="button"
                         aria-expanded={open === id}
@@ -494,38 +494,52 @@
                 </div>
               {/if}
             </div>
-            {@render composer(t.reply, 'mt-10')}
+            <div class="mt-8">
+              <div class="no-scrollbar -mx-1 mb-3 flex gap-1.5 overflow-x-auto px-1 pb-1">
+                {#each SCENES as s (s)}
+                  <button
+                    type="button"
+                    onclick={() => play(s)}
+                    class="min-h-9 shrink-0 rounded-full border px-3 text-xs font-medium transition-colors {scene === s
+                      ? 'border-[#d97757] bg-[#d97757]/15 text-[var(--cl-text)]'
+                      : 'border-[var(--cl-line)] text-[var(--cl-muted)] hover:border-[var(--cl-line-2)] hover:text-[var(--cl-text)]'}"
+                  >
+                    {t.scenes[s].chip}
+                  </button>
+                {/each}
+              </div>
+              {@render composer(t.reply, '')}
+            </div>
           </div>
         {/if}
         <p class="sr-only" role="status">{scene ? t.status(t.scenes[scene].chip) : ''}</p>
       </div>
     </figure>
 
-    <!-- Le branchement -->
-    <div class="mt-16 grid grid-cols-[minmax(0,1fr)] gap-10 border-t border-line pt-12 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)] lg:gap-14">
+    <!-- Le branchement (à plat sur le fond, sans carte) -->
+    <div class="mt-12 grid gap-8 border-t border-line pt-10 sm:mt-16 sm:grid-cols-2 sm:gap-12 sm:pt-12">
       <div>
-        <h3 class="font-display text-2xl font-extrabold tracking-tight text-ink">{t.howTitle}</h3>
-        <ol class="mt-6 grid gap-6 sm:grid-cols-3">
-          {#each t.steps as s, i (s.title)}
-            <li>
-              <p class="font-display text-5xl font-black text-line-2" aria-hidden="true">{i + 1}</p>
-              <p class="mt-2 font-semibold text-ink">{s.title}</p>
-              <p class="mt-1 text-sm leading-relaxed text-mist">{s.text}</p>
+        <h3 class="font-display text-xl font-extrabold tracking-tight text-ink sm:text-2xl">{t.howTitle}</h3>
+        <ul class="mt-4 space-y-3">
+          {#each t.steps as s (s.title)}
+            <li class="text-sm leading-relaxed">
+              <span class="font-semibold text-ink">{s.title}</span>
+              <span class="text-fog"> · {s.text}</span>
             </li>
           {/each}
-        </ol>
+        </ul>
+        <div class="mt-6"><AddButton content="mcp" /></div>
       </div>
       <div>
-        <h3 class="font-display text-2xl font-extrabold tracking-tight text-ink">{t.safetyTitle}</h3>
-        <ul class="mt-6 space-y-3">
+        <h3 class="font-display text-xl font-extrabold tracking-tight text-ink sm:text-2xl">{t.safetyTitle}</h3>
+        <ul class="mt-4 space-y-2.5">
           {#each t.safety as line (line)}
-            <li class="flex gap-3 text-sm leading-relaxed text-mist">
+            <li class="flex gap-2.5 text-sm leading-relaxed text-mist">
               <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-ok" aria-hidden="true"></span>
               {line}
             </li>
           {/each}
         </ul>
-        <div class="mt-8"><AddButton content="mcp" /></div>
       </div>
     </div>
   </div>
@@ -545,19 +559,19 @@
 
 {#snippet composer(placeholder: string, cls: string)}
   <!-- La barre de saisie, dessinée : on écrit avec les suggestions -->
-  <div class="w-full max-w-2xl rounded-2xl border border-[var(--cl-line)] bg-[var(--cl-surface)] p-3 {cls}" aria-hidden="true">
+  <div class="w-full max-w-2xl rounded-3xl border border-[var(--cl-line)] bg-[var(--cl-surface)] p-3.5 {cls}" aria-hidden="true">
     <p class="px-1.5 py-1 text-[15px] text-[var(--cl-muted)]">{placeholder}</p>
     <div class="mt-3 flex items-center justify-between">
       <div class="flex items-center gap-2">
-        <span class="flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--cl-line)] text-[var(--cl-muted)]">
+        <span class="flex h-8 w-8 items-center justify-center rounded-full border border-[var(--cl-line)] text-[var(--cl-muted)]">
           <svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 3v10M3 8h10" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" /></svg>
         </span>
-        <span class="flex h-8 items-center gap-1.5 rounded-lg border border-[var(--cl-line)] px-2.5 text-xs text-[var(--cl-text-2)]">
-          <img src="{base}/favicon.svg" alt="" width="14" height="14" class="h-3.5 w-3.5 rounded-sm" />
+        <span class="flex h-8 items-center gap-1.5 rounded-full border border-[var(--cl-line)] px-3 text-xs text-[var(--cl-text-2)]">
+          <img src="{base}/favicon.svg" alt="" width="14" height="14" class="h-3.5 w-3.5 rounded" />
           {t.connected}
         </span>
       </div>
-      <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-[#d97757]/50 text-[var(--cl-bg)]">
+      <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#d97757] text-white shadow-sm">
         <svg viewBox="0 0 16 16" width="14" height="14"><path d="M8 13V3M4 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
       </span>
     </div>
@@ -565,7 +579,7 @@
 {/snippet}
 
 {#snippet table(head: string[], rows: Row[], mono: boolean)}
-  <div class="overflow-x-auto rounded-xl border border-[var(--cl-line)]">
+  <div class="overflow-x-auto rounded-2xl border border-[var(--cl-line)]">
     <table class="w-full min-w-[30rem] text-left text-sm">
       <thead class="bg-[var(--cl-surface)] text-[var(--cl-text-2)]">
         <tr>{#each head as h (h)}<th scope="col" class="px-3.5 py-2.5 font-semibold">{h}</th>{/each}</tr>
@@ -585,7 +599,7 @@
 {/snippet}
 
 {#snippet discordMsg(channel: string, time: string, body: import('svelte').Snippet)}
-  <Surface class="overflow-hidden rounded-xl">
+  <Surface class="overflow-hidden rounded-2xl">
     <DiscordChannelHeader name={channel.replace(/^#\s*/, '')} />
     <Message author="Kotbo" bot avatar={KOTBO_AVATAR} {time}>{@render body()}</Message>
   </Surface>
@@ -607,12 +621,12 @@
     {@render table(t.report.head, t.report.rows, true)}
     <p class="font-serif text-[16.5px] leading-relaxed">{t.report.more}</p>
   {:else if s === 'raid'}
-    <div class="rounded-xl border border-line bg-night-2 p-4">
+    <div class="rounded-2xl border border-line bg-night-2 p-4">
       <p class="font-semibold text-ink">{t.raid.title}</p>
       <ul class="mt-3 space-y-1.5">
         {#each t.raid.rows as who (who)}
-          <li class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-night-3 px-3 py-2 text-sm">
-            <span class="rounded-md bg-alarm/15 px-1.5 text-xs font-semibold leading-5 text-alarm">{t.raid.ban}</span>
+          <li class="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-night-3 px-3 py-2 text-sm">
+            <span class="rounded-full bg-alarm/15 px-2 text-xs font-semibold leading-5 text-alarm">{t.raid.ban}</span>
             <span class="font-mono text-[13px] text-ink">@{who}</span>
             <span class="text-fog">{t.raid.reason}</span>
             <span class="ml-auto text-xs text-fog">{t.raid.by}</span>
@@ -624,7 +638,7 @@
   {:else if s === 'staff'}
     {@render table(t.staff.head, t.staff.rows, false)}
   {:else if s === 'dashboard'}
-    <div class="rounded-xl border border-line bg-night-2 p-4">
+    <div class="rounded-2xl border border-line bg-night-2 p-4">
       <div class="flex items-center justify-between gap-3">
         <p class="font-semibold text-ink">{t.dash.module}</p>
         <p class="flex items-center gap-2 text-sm text-mist">
@@ -633,14 +647,14 @@
         </p>
       </div>
       <p class="mt-4 text-xs font-semibold text-fog">{t.dash.rewards}</p>
-      <p class="mt-2 flex items-center justify-between gap-3 rounded-lg bg-night-3 px-3 py-2.5 text-sm">
+      <p class="mt-2 flex items-center justify-between gap-3 rounded-xl bg-night-3 px-3 py-2.5 text-sm">
         <span class="text-ink">{t.dash.level}</span>
-        <span class="rounded-md bg-[#4f46e5]/20 px-2 py-0.5 font-semibold text-glow">@{t.dash.role}</span>
+        <span class="rounded-full bg-[#4f46e5]/20 px-2.5 py-0.5 font-semibold text-glow">@{t.dash.role}</span>
       </p>
       <p class="mt-4 border-t border-line pt-3 text-xs text-fog">{t.dash.log}</p>
     </div>
   {:else if s === 'tournament'}
-    <div class="stay-dark flex flex-col gap-4 rounded-xl bg-[#2b2d31] p-4 sm:flex-row sm:items-start sm:justify-between">
+    <div class="stay-dark flex flex-col gap-4 rounded-2xl bg-[#2b2d31] p-4 sm:flex-row sm:items-start sm:justify-between">
       <div>
         <p class="text-xs font-semibold uppercase tracking-wide text-[#949ba4]">🏆 {t.tour.category}</p>
         <ul class="mt-2 space-y-0.5 text-[15px] text-[#dbdee1]">
@@ -650,14 +664,14 @@
       </div>
       <ul class="flex flex-wrap gap-2">
         {#each t.tour.roles as r, i (r)}
-          <li class="rounded-md px-2 py-0.5 text-sm font-semibold {i === 0 ? 'bg-[#f0b232]/15 text-[#f0b232]' : 'bg-[#23a55a]/15 text-[#57f287]'}">@{r}</li>
+          <li class="rounded-full px-2.5 py-0.5 text-sm font-semibold {i === 0 ? 'bg-[#f0b232]/15 text-[#f0b232]' : 'bg-[#23a55a]/15 text-[#57f287]'}">@{r}</li>
         {/each}
       </ul>
     </div>
   {:else if s === 'announce'}
     {@render discordMsg(t.announce.channel, t.announce.time, announceBody)}
   {:else}
-    <div class="rounded-xl border border-line bg-night-2 p-5">
+    <div class="rounded-2xl border border-line bg-night-2 p-5">
       <p class="flex items-baseline gap-2">
         <span class="font-display text-5xl font-black tabular-nums text-ink">{t.pulse.score}</span>
         <span class="text-sm text-fog">{t.pulse.of}</span>

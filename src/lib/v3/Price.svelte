@@ -99,7 +99,8 @@
     },
   };
 
-  const t = $derived(TEXT[getLocale()]);
+  const locale = $derived(getLocale());
+  const t = $derived(TEXT[locale]);
 
   let yearly = $state(true);
   let touched = false;
@@ -113,69 +114,73 @@
   }
 </script>
 
-<section id="prix" aria-labelledby="price-title" use:trackOnView={'pricing_viewed'} class="bg-night pb-20 lg:pb-32">
-  <div class="bg-night/95 backdrop-blur-sm">
+<section id="prix" aria-labelledby="price-title" use:trackOnView={'pricing_viewed'} class="mobile-sheet bg-night pb-16 sm:pb-20 lg:pb-32">
+  <div class="sticky top-[6.25rem] z-20 rounded-t-[1.5rem] bg-night lg:static lg:rounded-none">
     <div class="mx-auto max-w-7xl px-4 sm:px-6"><ChannelHeader id="prix" /></div>
   </div>
-  <div class="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:pt-20">
-    <div class="max-w-5xl">
-    <h2 id="price-title" class="text-balance text-lg font-semibold text-mist">{t.title}</h2>
+  <div class="mx-auto max-w-7xl px-4 pt-8 sm:px-6 sm:pt-14 lg:pt-20">
+    <div class="max-w-4xl">
+      <h2 id="price-title" class="text-balance text-base font-semibold text-mist sm:text-lg">{t.title}</h2>
 
-    <p class="mt-6 font-display text-4xl font-extrabold leading-[1.1] tracking-[-0.02em] text-fog sm:text-6xl">
-      {t.sentenceA}
-      <span class="whitespace-nowrap text-ink tabular-nums">{t.euro(monthCents)}</span>
-      {t.sentenceB}
-    </p>
-
-    <div class="mt-10 flex flex-col gap-6 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between">
-      <div role="group" aria-label={t.billing} class="inline-grid grid-cols-2 rounded-xl border border-line-2 p-1 text-sm font-semibold">
-        <button type="button" aria-pressed={!yearly} onclick={() => setYearly(false)} class="min-h-10 rounded-lg px-4 transition-colors {!yearly ? 'bg-ink text-night' : 'text-fog hover:text-ink'}">{t.monthly}</button>
-        <button type="button" aria-pressed={yearly} onclick={() => setYearly(true)} class="min-h-10 rounded-lg px-4 transition-colors {yearly ? 'bg-ink text-night' : 'text-fog hover:text-ink'}">
-          {t.yearly} <span class="ml-1 {yearly ? 'text-[#15803d] in-data-[theme=light]:text-[#4ade80]' : 'text-ok'}">{t.yearlyHint}</span>
-        </button>
-      </div>
-      <p class="text-sm text-fog">
-        {t.plan} <span class="font-semibold text-ink">{PLUS.name}</span> · {yearly ? t.billedYearly(t.euro(PLUS.year)) : t.noCommit} · {t.ht}
+      <p class="mt-4 font-display text-3xl font-extrabold leading-[1.1] tracking-[-0.02em] text-fog sm:mt-6 sm:text-6xl">
+        {t.sentenceA}
+        <span class="whitespace-nowrap text-ink tabular-nums">{t.euro(monthCents)}</span>
+        {t.sentenceB}
       </p>
-    </div>
 
-    <p class="mt-10 max-w-3xl text-lg font-semibold leading-relaxed text-ink">{t.free}</p>
-    <p class="mt-4 max-w-3xl text-lg leading-relaxed text-mist">{t.included}</p>
+      <div class="mt-6 flex flex-col gap-4 border-t border-line pt-6 sm:mt-10 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:pt-8">
+        <div role="group" aria-label={t.billing} class="inline-grid w-fit grid-cols-2 rounded-full border border-line-2 bg-night-2 p-1 text-sm font-semibold">
+          <button type="button" aria-pressed={!yearly} onclick={() => setYearly(false)} class="min-h-10 rounded-full px-4 transition-colors {!yearly ? 'bg-ink text-night' : 'text-fog hover:text-ink'}">{t.monthly}</button>
+          <button type="button" aria-pressed={yearly} onclick={() => setYearly(true)} class="min-h-10 rounded-full px-4 transition-colors {yearly ? 'bg-ink text-night' : 'text-fog hover:text-ink'}">
+            {t.yearly} <span class="ml-1 {yearly ? 'text-[#15803d] in-data-[theme=light]:text-[#4ade80]' : 'text-ok'}">{t.yearlyHint}</span>
+          </button>
+        </div>
+        <p class="text-sm text-fog">
+          {t.plan} <span class="font-semibold text-ink">{PLUS.name}</span> · {yearly ? t.billedYearly(t.euro(PLUS.year)) : t.noCommit} · {t.ht}
+        </p>
+      </div>
 
-    {#snippet cell(value: boolean | string)}
-      {#if typeof value === 'string'}
-        <span class="text-sm text-mist">{value}</span>
-      {:else if value}
-        <svg role="img" aria-label={t.yes} viewBox="0 0 24 24" class="mx-auto h-5 w-5 text-ok"><path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7" /></svg>
-      {:else}
-        <span class="text-fog" aria-label={t.no}>—</span>
-      {/if}
-    {/snippet}
+      <div class="mt-6 grid gap-3 text-sm leading-relaxed sm:mt-8 sm:grid-cols-2 sm:gap-8 sm:text-base">
+        <p class="font-semibold text-ink">{t.free}</p>
+        <p class="text-mist">{t.included}</p>
+      </div>
 
-    <h3 class="mt-14 text-lg font-semibold text-ink">{t.compare}</h3>
-    <table class="mt-4 w-full max-w-3xl border-collapse text-left">
-      <thead>
-        <tr class="border-b border-line-2 text-sm text-fog">
-          <th scope="col" class="py-3 pr-4 font-semibold">{t.feature}</th>
-          <th scope="col" class="w-24 py-3 text-center font-semibold sm:w-40">{t.freeCol}</th>
-          <th scope="col" class="w-24 py-3 text-center font-semibold text-ink sm:w-40">{PLUS.name}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {#each t.rows as [label, free, plus] (label)}
-          <tr class="border-b border-line">
-            <th scope="row" class="py-3 pr-4 text-sm font-normal text-mist sm:text-base">{label}</th>
-            <td class="py-3 text-center">{@render cell(free)}</td>
-            <td class="py-3 text-center">{@render cell(plus)}</td>
+      {#snippet cell(value: boolean | string)}
+        {#if typeof value === 'string'}
+          <span class="text-xs font-medium text-mist sm:text-sm">{value}</span>
+        {:else if value}
+          <span class="mx-auto grid h-6 w-6 place-items-center rounded-full bg-ok/15 text-ok">
+            <svg role="img" aria-label={t.yes} viewBox="0 0 24 24" class="h-3.5 w-3.5"><path fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7" /></svg>
+          </span>
+        {:else}
+          <span class="text-fog/45" aria-label={t.no}>—</span>
+        {/if}
+      {/snippet}
+
+      <h3 class="mt-10 text-base font-bold text-ink sm:mt-14 sm:text-lg">{t.compare}</h3>
+      <table class="mt-3 w-full max-w-3xl border-collapse text-left">
+        <thead>
+          <tr class="border-b border-line-2 text-xs text-fog sm:text-sm">
+            <th scope="col" class="py-3 pr-3 font-semibold sm:pr-4">{t.feature}</th>
+            <th scope="col" class="w-16 py-3 text-center font-semibold sm:w-36">{t.freeCol}</th>
+            <th scope="col" class="w-20 py-3 text-center font-bold text-glow sm:w-36">{PLUS.name}</th>
           </tr>
-        {/each}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {#each t.rows as [label, free, plus] (label)}
+            <tr class="border-b border-line">
+              <th scope="row" class="py-3 pr-3 text-xs font-normal text-mist sm:pr-4 sm:text-sm">{label}</th>
+              <td class="py-3 text-center">{@render cell(free)}</td>
+              <td class="py-3 text-center">{@render cell(plus)}</td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
 
-    <div class="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center">
-      <AddButton content="pricing" size="lg" />
-      <p class="max-w-sm text-sm text-fog">{t.trial}</p>
-    </div>
+      <div class="mt-8 flex flex-col gap-4 sm:mt-10 sm:flex-row sm:items-center">
+        <AddButton content="pricing" size="lg" />
+        <p class="max-w-sm text-xs text-fog sm:text-sm">{t.trial}</p>
+      </div>
     </div>
   </div>
 </section>

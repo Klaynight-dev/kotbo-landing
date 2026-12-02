@@ -22,6 +22,8 @@
   import { onMount } from 'svelte';
   import { base } from '$app/paths';
   import { getLocale } from '$lib/i18n/state.svelte';
+  import { FilterPills } from '$lib/dash/ui';
+  import { swipe } from '$lib/swipe';
   import ChannelHeader from './ChannelHeader.svelte';
   import { ChannelHeader as DiscordChannelHeader, Mention } from '@arcscord/discord-ui-svelte';
   import Surface from '$lib/playground/discord/Surface.svelte';
@@ -43,6 +45,9 @@
       without: 'Sans Kotbo',
       with: 'Avec Kotbo',
       switchLabel: 'Comparer la nuit sans et avec Kotbo',
+      viewPhone: 'Téléphone',
+      viewChat: 'Salon #staff',
+      viewLabel: 'Vue sur mobile',
       staffChannel: 'staff',
       logsChannel: 'staff-logs',
       fonda: '@Fonda',
@@ -100,6 +105,9 @@
       without: 'Without Kotbo',
       with: 'With Kotbo',
       switchLabel: 'Compare the night without and with Kotbo',
+      viewPhone: 'Phone',
+      viewChat: '#staff channel',
+      viewLabel: 'Mobile view',
       staffChannel: 'staff',
       logsChannel: 'staff-logs',
       fonda: '@Owner',
@@ -156,6 +164,7 @@
   const HIDDEN_COUNT = 37;
 
   let calm = $state(false);
+  let mobileView = $state<'phone' | 'chat'>('phone');
   // Combien de notifications de la nuit sont arrivées. Elles arrivent de la
   // plus ancienne à la plus récente, la plus récente en haut.
   let arrived = $state(0);
@@ -225,6 +234,13 @@
     if (!next) arrived = still ? t.chaos.length : target();
   }
 
+  let viewSwitched = $state(false);
+  function setMobileView(next: 'phone' | 'chat') {
+    if (next === mobileView) return;
+    viewSwitched = true;
+    mobileView = next;
+  }
+
   // Le flux ne tourne que de nuit, avec le téléphone à l'écran et l'onglet visible.
   $effect(() => {
     if (!night || !inView || still) return;
@@ -284,18 +300,20 @@
   {/if}
 {/snippet}
 
-<section id="nuit" aria-labelledby="night-title" class="relative overflow-hidden bg-night pb-16 sm:pb-24 lg:pb-32">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6"><ChannelHeader id="nuit" /></div>
+<section id="nuit" aria-labelledby="night-title" class="mobile-sheet relative overflow-x-clip bg-night pb-16 sm:pb-24 lg:pb-32">
+  <div class="sticky top-[6.25rem] z-20 rounded-t-[1.5rem] bg-night lg:static lg:rounded-none">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6"><ChannelHeader id="nuit" /></div>
+  </div>
 
-  <div class="mx-auto grid max-w-7xl gap-10 px-4 pt-14 sm:px-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-x-20 lg:gap-y-8 lg:pt-20">
+  <div class="mx-auto grid max-w-7xl gap-8 px-4 pt-8 sm:gap-10 sm:px-6 sm:pt-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] lg:gap-x-20 lg:gap-y-8 lg:pt-20">
     <div class="lg:col-start-1 lg:row-start-1 lg:self-end">
-      <h2 id="night-title" class="text-balance font-display text-4xl font-black leading-[1.02] tracking-[-0.02em] text-ink sm:text-5xl lg:text-[3.4rem]">
+      <h2 id="night-title" class="text-balance font-display text-[1.75rem] font-black leading-[1.06] tracking-[-0.02em] text-ink sm:text-5xl lg:text-[3.4rem]">
         {t.title}
       </h2>
-      <p class="mt-6 max-w-xl text-lg leading-relaxed text-mist">{t.intro}</p>
+      <p class="mt-4 hidden max-w-xl text-lg leading-relaxed text-mist sm:mt-6 sm:block">{t.intro}</p>
 
       <!-- La bascule : le seul geste de la zone. La pastille glisse d'un côté à l'autre. -->
-      <div role="group" aria-label={t.switchLabel} class="relative mt-10 grid max-w-sm grid-cols-2 rounded-full border border-line-2 bg-night-2 p-1 text-sm font-semibold">
+      <div role="group" aria-label={t.switchLabel} class="relative mt-6 grid max-w-sm grid-cols-2 rounded-full border border-line-2 bg-night-2 p-1 text-sm font-semibold sm:mt-10">
         <span
           aria-hidden="true"
           class="thumb absolute inset-y-1 left-1 w-[calc(50%-0.25rem)] rounded-full {calm ? 'translate-x-full bg-[#4f46e5]' : 'bg-alarm'}"
@@ -303,9 +321,25 @@
         <button type="button" aria-pressed={!calm} onclick={() => choose(false)} class="relative min-h-11 rounded-full transition-colors {!calm ? 'text-night' : 'text-fog hover:text-ink'}">{t.without}</button>
         <button type="button" aria-pressed={calm} onclick={() => choose(true)} class="relative min-h-11 rounded-full transition-colors {calm ? 'text-ink' : 'text-fog hover:text-ink'}">{t.with}</button>
       </div>
+
+      <!-- Sur mobile, un sélecteur compact évite d'empiler téléphone + chat sur deux écrans. -->
+      <div class="mt-4 lg:hidden">
+        <FilterPills
+          label={t.viewLabel}
+          value={mobileView}
+          onchange={setMobileView}
+          options={[
+            { value: 'phone', label: t.viewPhone },
+            { value: 'chat', label: t.viewChat },
+          ]}
+        />
+      </div>
     </div>
 
-    <div class="mx-auto w-full max-w-[20rem] sm:max-w-[22.5rem] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
+    <div
+      use:swipe={{ onNext: () => setMobileView('chat') }}
+      class="touch-pan-y mx-auto w-full max-w-[20rem] sm:max-w-[22.5rem] lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:block lg:self-center {mobileView === 'phone' ? (viewSwitched ? 'block night-slide-prev' : 'block') : 'hidden'}"
+    >
       <!-- Le téléphone : une scène, annoncée comme telle avant son contenu. -->
       <figure bind:this={phone} aria-labelledby="night-scene" class="relative">
         <figcaption id="night-scene" class="sr-only">{calm ? t.sceneCalm : t.sceneChaos}</figcaption>
@@ -400,8 +434,11 @@
     </div>
 
     <!-- Le salon du staff, dans Discord : la même nuit, vue de l'intérieur. -->
-    <div class="lg:col-start-1 lg:row-start-2 lg:self-start">
-      <Surface class="max-w-xl overflow-hidden rounded-lg shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)]">
+    <div
+      use:swipe={{ onPrev: () => setMobileView('phone') }}
+      class="touch-pan-y lg:col-start-1 lg:row-start-2 lg:block lg:self-start {mobileView === 'chat' ? (viewSwitched ? 'block night-slide-next' : 'block') : 'hidden'}"
+    >
+      <Surface class="max-w-xl overflow-hidden rounded-3xl shadow-[0_24px_60px_-30px_rgba(0,0,0,0.9)]">
         <DiscordChannelHeader name={calm ? t.logsChannel : t.staffChannel} />
         {#key calm}
           <div class="chat flex min-h-[22rem] flex-col justify-end py-3">
@@ -444,6 +481,26 @@
   .sleep {
     animation: line-in 500ms ease both 200ms;
   }
+  @media (max-width: 1023px) {
+    .night-slide-next {
+      animation: night-from-right 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .night-slide-prev {
+      animation: night-from-left 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+  }
+  @keyframes night-from-right {
+    from {
+      opacity: 0;
+      transform: translateX(18px);
+    }
+  }
+  @keyframes night-from-left {
+    from {
+      opacity: 0;
+      transform: translateX(-18px);
+    }
+  }
   @keyframes notif-in {
     from {
       opacity: 0;
@@ -461,7 +518,9 @@
     .chat,
     .stack,
     .focus,
-    .sleep {
+    .sleep,
+    .night-slide-next,
+    .night-slide-prev {
       animation: none;
     }
   }

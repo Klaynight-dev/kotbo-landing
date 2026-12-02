@@ -17,11 +17,11 @@
   const items = $derived(HOME_FAQ[getLocale()]);
 </script>
 
-<section id="faq" aria-labelledby="faq-title" class="bg-night-2 pb-16 sm:pb-24 lg:pb-32">
-  <div class="bg-night-2/95 backdrop-blur-sm">
+<section id="faq" aria-labelledby="faq-title" class="mobile-sheet bg-night-2 pb-16 sm:pb-24 lg:pb-32">
+  <div class="sticky top-[6.25rem] z-20 rounded-t-[1.5rem] bg-night-2 lg:static lg:rounded-none">
     <div class="mx-auto max-w-7xl px-4 sm:px-6"><ChannelHeader id="faq" /></div>
   </div>
-  <div class="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:pt-20">
+  <div class="mx-auto max-w-7xl px-4 pt-8 sm:px-6 sm:pt-14 lg:pt-20">
     <div class="max-w-3xl">
     <div>
       <h2 id="faq-title" class="text-balance font-display text-4xl font-black leading-[1.02] tracking-[-0.02em] text-ink sm:text-5xl">{t.title}</h2>

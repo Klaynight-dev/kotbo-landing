@@ -34,6 +34,7 @@
       status: 'État des services',
       discord: 'Serveur d’aide Discord',
       vote: 'Voter sur Top.gg',
+      googleSources: 'Ajouter aux sources Google',
       privacy: 'Confidentialité',
       terms: 'CGU',
       sales: 'CGV',
@@ -68,6 +69,7 @@
       status: 'Service status',
       discord: 'Discord support server',
       vote: 'Vote on Top.gg',
+      googleSources: 'Add to Google Preferred Sources',
       privacy: 'Privacy',
       terms: 'Terms',
       sales: 'Terms of sale',
@@ -107,63 +109,81 @@
 </script>
 
 <footer class="border-t border-line bg-night">
-  <div class="mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
-    <div>
-      <div class="flex items-center gap-2.5">
-        <img src="{base}/favicon.svg" alt="" width="32" height="32" class="h-8 w-8 rounded-lg" />
-        <span class="font-display text-xl font-extrabold text-ink">Kotbo</span>
+  <div class="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14">
+    <div class="grid gap-8 md:grid-cols-[1.4fr_repeat(3,1fr)] md:gap-10">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <img src="{base}/favicon.svg" alt="" width="32" height="32" class="h-8 w-8 rounded-xl" />
+          <span class="font-display text-xl font-extrabold text-ink">Kotbo</span>
+        </div>
+        <p class="mt-3 max-w-xs text-sm leading-relaxed text-mist">{t.tagline}</p>
+        <a href="mailto:{CONTACT_EMAIL}" class="mt-3 inline-flex min-h-10 items-center text-sm font-medium text-ink underline decoration-line-2 underline-offset-4 hover:decoration-ink">{CONTACT_EMAIL}</a>
       </div>
-      <p class="mt-4 max-w-xs text-mist">{t.tagline}</p>
-      <a href="mailto:{CONTACT_EMAIL}" class="mt-4 inline-block text-sm text-ink underline decoration-line-2 underline-offset-4 hover:decoration-ink">{CONTACT_EMAIL}</a>
+
+      <div class="grid grid-cols-2 gap-6 sm:grid-cols-3 md:contents">
+        <nav aria-label={t.product}>
+          <p class="text-xs font-semibold uppercase tracking-wider text-fog">{t.product}</p>
+          <ul class="mt-3 space-y-0.5 text-sm">
+            <li><a class={link} href="/demo/">{t.demo}</a></li>
+            <li><a class={link} href={DOCS_URL} target="_blank" rel="noopener">{t.docs}<span class="sr-only"> {t.newTab}</span></a></li>
+            <li><a class={link} href={STATUS_URL} target="_blank" rel="noopener">{t.status}<span class="sr-only"> {t.newTab}</span></a></li>
+            <li><a class={link} href={DISCORD_URL} target="_blank" rel="noopener">{t.discord}<span class="sr-only"> {t.newTab}</span></a></li>
+            <li><a class={link} href={TOPGG_VOTE_URL} target="_blank" rel="noopener">{t.vote}<span class="sr-only"> {t.newTab}</span></a></li>
+            <li><a class={link} href="https://www.google.com/preferences/source?q=kotbo.fr" target="_blank" rel="noopener noreferrer">{t.googleSources}<span class="sr-only"> {t.newTab}</span></a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label={t.features}>
+          <p class="text-xs font-semibold uppercase tracking-wider text-fog">{t.features}</p>
+          <ul class="mt-3 space-y-0.5 text-sm">
+            <li><a class={link} href="{base}{locale === 'fr' ? '/fonctionnalites' : '/en/features'}">{t.all}</a></li>
+            <li><a class={link} href="{base}{STAFF_ROUTE[locale]}">{t.staff}</a></li>
+            <li><a class={link} href="{base}{COMPARE_ROUTE[locale]}">{t.compare}</a></li>
+            <li><a class={link} href="{base}{TOOLS_ROUTE[locale]}">{t.tools}</a></li>
+            <li><a class={link} href="{base}{UPDATES_ROUTE[locale]}">{t.updates}</a></li>
+            <li><a class={link} href="{base}{BLOG_ROUTE[locale]}">{t.blog}</a></li>
+            <li><a class={link} href="{base}{ABOUT_ROUTE[locale]}">{t.about}</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label={t.legal}>
+          <p class="text-xs font-semibold uppercase tracking-wider text-fog">{t.legal}</p>
+          <ul class="mt-3 space-y-0.5 text-sm">
+            <li><a class={link} href="{base}/privacy">{t.privacy}</a></li>
+            <li><a class={link} href="{base}/terms">{t.terms}</a></li>
+            <li><a class={link} href="{base}/cgv">{t.sales}</a></li>
+            <li><a class={link} href="{base}/cookies">{t.cookies}</a></li>
+            <li><a class={link} href="{base}/dpa">{t.dpa}</a></li>
+            <li><a class={link} href="{base}/mentions-legales">{t.notice}</a></li>
+          </ul>
+        </nav>
+      </div>
     </div>
-    <nav aria-label={t.product}>
-      <p class="text-sm font-semibold text-ink">{t.product}</p>
-      <ul class="mt-3 text-sm">
-        <li><a class={link} href="/demo/">{t.demo}</a></li>
-        <li><a class={link} href={DOCS_URL} target="_blank" rel="noopener">{t.docs}<span class="sr-only"> {t.newTab}</span></a></li>
-        <li><a class={link} href={STATUS_URL} target="_blank" rel="noopener">{t.status}<span class="sr-only"> {t.newTab}</span></a></li>
-        <li><a class={link} href={DISCORD_URL} target="_blank" rel="noopener">{t.discord}<span class="sr-only"> {t.newTab}</span></a></li>
-        <li><a class={link} href={TOPGG_VOTE_URL} target="_blank" rel="noopener">{t.vote}<span class="sr-only"> {t.newTab}</span></a></li>
-      </ul>
-    </nav>
-    <nav aria-label={t.features}>
-      <p class="text-sm font-semibold text-ink">{t.features}</p>
-      <ul class="mt-3 text-sm">
-        <li><a class={link} href="{base}{locale === 'fr' ? '/fonctionnalites' : '/en/features'}">{t.all}</a></li>
-        <li><a class={link} href="{base}{STAFF_ROUTE[locale]}">{t.staff}</a></li>
-        <li><a class={link} href="{base}{COMPARE_ROUTE[locale]}">{t.compare}</a></li>
-        <li><a class={link} href="{base}{TOOLS_ROUTE[locale]}">{t.tools}</a></li>
-        <li><a class={link} href="{base}{UPDATES_ROUTE[locale]}">{t.updates}</a></li>
-        <li><a class={link} href="{base}{BLOG_ROUTE[locale]}">{t.blog}</a></li>
-        <li><a class={link} href="{base}{ABOUT_ROUTE[locale]}">{t.about}</a></li>
+
+    <!-- Maillage interne des pages fonctionnalités, compact en pied de grille comme les footers de marque. -->
+    <details class="group mt-8 border-t border-line pt-4">
+      <summary class="flex min-h-10 cursor-pointer list-none items-center justify-between text-xs font-semibold uppercase tracking-wider text-fog hover:text-ink [&::-webkit-details-marker]:hidden">
+        <span>{t.all} ({FEATURES.length})</span>
+        <span aria-hidden="true" class="transition-transform duration-200 group-open:rotate-180">▾</span>
+      </summary>
+      <ul class="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs">
         {#each FEATURES as p (p.slug.fr)}
           <li><a class={link} href="{base}{featurePath(p.slug, locale)}">{p.text[locale].name}</a></li>
         {/each}
       </ul>
-    </nav>
-    <nav aria-label={t.legal}>
-      <p class="text-sm font-semibold text-ink">{t.legal}</p>
-      <ul class="mt-3 text-sm">
-        <li><a class={link} href="{base}/privacy">{t.privacy}</a></li>
-        <li><a class={link} href="{base}/terms">{t.terms}</a></li>
-        <li><a class={link} href="{base}/cgv">{t.sales}</a></li>
-        <li><a class={link} href="{base}/cookies">{t.cookies}</a></li>
-        <li><a class={link} href="{base}/dpa">{t.dpa}</a></li>
-        <li><a class={link} href="{base}/mentions-legales">{t.notice}</a></li>
-      </ul>
-    </nav>
+    </details>
   </div>
   <!-- Les engagements forts (hébergement, RGPD, paiement). Le DPA et les
        cookies sont déjà dans la colonne Légal juste au-dessus. -->
-  <div class="mx-auto max-w-7xl px-4 pb-12 sm:px-6">
-    <ul class="flex flex-wrap items-stretch gap-3 border-t border-line pt-8" aria-label={t.trust}>
-      <li class="w-full sm:w-auto">
-        <a href="{base}/mentions-legales#hebergeur" class="block h-full overflow-hidden rounded-xl border border-line bg-white">
-          <img src="{base}/badges/{eu.src}" alt={t.euAlt} width={eu.width} height="128" class="block h-auto w-full sm:h-16 sm:w-auto" />
+  <div class="mx-auto max-w-7xl px-4 pb-8 sm:px-6 sm:pb-12">
+    <ul class="flex flex-wrap items-stretch gap-2.5 border-t border-line pt-6 sm:gap-3 sm:pt-8" aria-label={t.trust}>
+      <li class="w-auto">
+        <a href="{base}/mentions-legales#hebergeur" class="block h-12 overflow-hidden rounded-2xl border border-line bg-white sm:h-16">
+          <img src="{base}/badges/{eu.src}" alt={t.euAlt} width={eu.width} height="128" class="block h-full w-auto" />
         </a>
       </li>
       <li class="w-full sm:w-auto">
-        <a href="{base}/privacy" aria-label={t.gdprAlt} class="flex h-full items-center gap-3 rounded-xl bg-[#003399] px-4 py-2 text-white hover:bg-[#002b80] sm:h-16">
+        <a href="{base}/privacy" aria-label={t.gdprAlt} class="flex h-full items-center gap-3 rounded-2xl bg-[#003399] px-4 py-2 text-white hover:bg-[#002b80] sm:h-16">
           <svg viewBox="0 0 48 48" width="44" height="44" class="h-11 w-11 shrink-0" aria-hidden="true">
             {#each STARS as [x, y] (`${x},${y}`)}
               <polygon points={STAR} transform="translate({x} {y})" fill="#FFCC00" />
@@ -177,16 +197,16 @@
         </a>
       </li>
       <li class="w-full sm:w-auto">
-        <a href="{base}/cgv#paiement" aria-label={t.stripeAlt} class="flex h-full flex-col justify-center gap-1.5 rounded-xl border border-line bg-white px-4 py-2 hover:bg-indigo-50 sm:h-16">
+        <a href="{base}/cgv#paiement" aria-label={t.stripeAlt} class="flex h-full flex-col justify-center gap-1.5 rounded-2xl border border-line bg-white px-4 py-2 hover:bg-indigo-50 sm:h-16">
           <span class="flex items-center gap-1.5" aria-hidden="true">
             <span class="text-sm font-bold text-[#111827]">{t.stripe}</span>
             <img src="{base}/badges/stripe.svg" alt="" width="58" height="24" class="h-6 w-auto" />
           </span>
           <span class="flex items-center gap-1.5" aria-hidden="true">
-            <span class="grid h-6 place-items-center rounded border border-gray-200 px-1.5">
+            <span class="grid h-6 place-items-center rounded-md border border-gray-200 px-1.5">
               <img src="{base}/badges/visa.svg" alt="" width="40" height="15" class="h-3 w-auto" />
             </span>
-            <span class="grid h-6 place-items-center rounded border border-gray-200 px-1.5">
+            <span class="grid h-6 place-items-center rounded-md border border-gray-200 px-1.5">
               <img src="{base}/badges/mastercard.svg" alt="" width="32" height="20" class="h-4 w-auto" />
             </span>
           </span>
@@ -195,7 +215,7 @@
     </ul>
   </div>
 
-  <div class="mx-auto max-w-7xl px-4 pb-8 sm:px-6 sm:pb-10">
+  <div class="mx-auto max-w-7xl px-4 pb-24 sm:px-6 sm:pb-10">
     <!-- Décoratif : « Kotbo » est déjà lu plus haut. -->
     <div class="@container overflow-y-clip" aria-hidden="true">
       <p class="wordmark font-display font-black text-glow">Kotbo</p>

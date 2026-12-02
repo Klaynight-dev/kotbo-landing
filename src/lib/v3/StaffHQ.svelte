@@ -11,6 +11,7 @@
    */
   import { base } from '$app/paths';
   import { getLocale } from '$lib/i18n/state.svelte';
+  import { Button, Tabs } from '$lib/dash/ui';
   import { STAFF_ROUTE } from '$lib/i18n/routes';
   import { ktb } from '$lib/playground/discord/theme';
   import MembersScreen from '$lib/dash/screens/members/MembersScreen.svelte';
@@ -19,6 +20,7 @@
   import TicketsScreen from '$lib/dash/screens/tickets/TicketsScreen.svelte';
   import ChannelHeader from './ChannelHeader.svelte';
   import DashStage from './DashStage.svelte';
+  import { swipe } from '$lib/swipe';
 
   type Tab = 'profile' | 'staff' | 'sanctions' | 'tickets';
 
@@ -45,6 +47,29 @@
       ],
       more: 'Tout sur la gestion du staff',
       demo: 'Fouiller le vrai dashboard, sans compte',
+      mobilePreviewLabel: 'Aperçu fictif adapté mobile',
+      mobileCards: {
+        profile: [
+          { k: 'Activité 30 j', v: '412 messages · 14 h vocal' },
+          { k: 'Sanctions', v: '1 avertissement · 0 ban' },
+          { k: 'Score de risque', v: 'Faible (notes staff à jour)' },
+        ],
+        staff: [
+          { k: 'En service', v: 'Lena (Admin), Yanis (Modo)' },
+          { k: 'En absence', v: 'Zoé · validée jusqu’à jeudi' },
+          { k: 'Suivi', v: '1 période d’essai · 0 avertissement' },
+        ],
+        sanctions: [
+          { k: 'Dernier ban', v: '@maxou_2 · double compte' },
+          { k: 'Preuves', v: '2 captures + log message conservés' },
+          { k: 'Appel de ban', v: 'En attente de validation' },
+        ],
+        tickets: [
+          { k: 'Ouverts', v: '3 tickets · 1 assigné à Lena' },
+          { k: 'Temps médian', v: '14 min de première réponse' },
+          { k: 'Transcripts', v: 'Archivés automatiquement' },
+        ],
+      } as Record<Tab, { k: string; v: string }[]>,
     },
     en: {
       title: 'Your staff finally gets an HQ, and it lives in the dashboard',
@@ -68,89 +93,127 @@
       ],
       more: 'Everything about staff management',
       demo: 'Dig through the real dashboard, no account',
+      mobilePreviewLabel: 'Fictional mobile-friendly preview',
+      mobileCards: {
+        profile: [
+          { k: '30d activity', v: '412 messages · 14h voice' },
+          { k: 'Sanctions', v: '1 warning · 0 bans' },
+          { k: 'Risk score', v: 'Low (staff notes up to date)' },
+        ],
+        staff: [
+          { k: 'Active', v: 'Lena (Admin), Yanis (Mod)' },
+          { k: 'Time off', v: 'Zoé · approved until Thursday' },
+          { k: 'Tracking', v: '1 probation · 0 warnings' },
+        ],
+        sanctions: [
+          { k: 'Latest ban', v: '@maxou_2 · alt account' },
+          { k: 'Evidence', v: '2 screenshots + message log saved' },
+          { k: 'Ban appeal', v: 'Pending review' },
+        ],
+        tickets: [
+          { k: 'Open', v: '3 tickets · 1 claimed by Lena' },
+          { k: 'Median reply', v: '14 min first response' },
+          { k: 'Transcripts', v: 'Archived automatically' },
+        ],
+      } as Record<Tab, { k: string; v: string }[]>,
     },
   };
 
   const t = $derived(TEXT[getLocale()]);
   const TABS: Tab[] = ['profile', 'staff', 'sanctions', 'tickets'];
   let active = $state<Tab>('profile');
-  let tabEls: HTMLButtonElement[] = [];
+  let slideDir = $state<1 | -1>(1);
+  let hasSwitched = $state(false);
   // Un écran visité reste monté : revenir sur un onglet retrouve ce qu'on y a fait.
   let seen = $state<Record<Tab, boolean>>({ profile: true, staff: false, sanctions: false, tickets: false });
   $effect(() => {
     seen[active] = true;
   });
 
-  function onKey(e: KeyboardEvent, i: number) {
-    const moves: Record<string, number> = {
-      ArrowRight: (i + 1) % TABS.length,
-      ArrowLeft: (i - 1 + TABS.length) % TABS.length,
-      Home: 0,
-      End: TABS.length - 1,
-    };
-    if (!(e.key in moves)) return;
-    e.preventDefault();
-    const n = moves[e.key];
-    active = TABS[n];
-    tabEls[n]?.focus();
+  function selectTab(next: Tab) {
+    if (next === active) return;
+    slideDir = TABS.indexOf(next) >= TABS.indexOf(active) ? 1 : -1;
+    hasSwitched = true;
+    active = next;
+  }
+
+  function stepTab(delta: -1 | 1) {
+    const next = TABS[TABS.indexOf(active) + delta];
+    if (!next) return;
+    slideDir = delta;
+    hasSwitched = true;
+    active = next;
   }
 </script>
 
-<section id="qg" aria-labelledby="hq-title" class="relative bg-night-2 pb-16 sm:pb-24 lg:pb-32">
-  <div class="bg-night-2/95 backdrop-blur-sm">
+<section id="qg" aria-labelledby="hq-title" class="mobile-sheet relative bg-night-2 pb-16 sm:pb-24 lg:pb-32">
+  <div class="sticky top-[6.25rem] z-20 rounded-t-[1.5rem] bg-night-2 lg:static lg:rounded-none">
     <div class="mx-auto max-w-7xl px-4 sm:px-6"><ChannelHeader id="qg" /></div>
   </div>
-  <div class="mx-auto pt-14 lg:pt-20 max-w-7xl px-4 sm:px-6">
+  <div class="mx-auto max-w-7xl px-4 pt-8 sm:px-6 sm:pt-14 lg:pt-20">
     <div class="max-w-4xl">
       <h2 id="hq-title" class="text-balance font-display text-4xl font-black leading-[1.02] tracking-[-0.02em] text-ink sm:text-5xl lg:text-6xl">{t.title}</h2>
-      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-mist">{t.intro}</p>
+      <p class="mt-5 hidden max-w-2xl text-lg leading-relaxed text-mist sm:mt-6 sm:block">{t.intro}</p>
     </div>
 
-    <div class="mt-14">
-      <div role="tablist" aria-label={t.tabsLabel} class="flex flex-wrap gap-1">
-        {#each TABS as tab, i (tab)}
-          <button
-            bind:this={tabEls[i]}
-            role="tab"
-            type="button"
-            id="hq-tab-{tab}"
-            aria-selected={active === tab}
-            aria-controls="hq-panel"
-            tabindex={active === tab ? 0 : -1}
-            onclick={() => (active = tab)}
-            onkeydown={(e) => onKey(e, i)}
-            class="min-h-11 shrink-0 rounded-t-xl border border-b-0 px-4 text-sm font-semibold transition-colors {active === tab
-              ? 'border-line-2 bg-night-3 text-ink shadow-[inset_0_2px_0_#a5b4fc]'
-              : 'border-transparent text-fog hover:text-ink'}"
-          >
-            {t.tabs[tab].label}
-          </button>
-        {/each}
-      </div>
+    <div class="mt-8 sm:mt-14">
+      <Tabs
+        tabs={TABS.map((id) => ({ id, label: t.tabs[id].label }))}
+        {active}
+        onchange={(id) => selectTab(id as Tab)}
+        label={t.tabsLabel}
+        class="mb-3 w-full sm:w-fit"
+      />
 
-      <div id="hq-panel" role="tabpanel" aria-labelledby="hq-tab-{active}" class="rounded-b-2xl rounded-tr-2xl border border-line-2 bg-night-3 p-2 sm:p-3">
-        <p id="hq-cap" class="px-2 pb-3 pt-1 text-base text-mist sm:px-3">{t.tabs[active].caption}</p>
-        <DashStage>
-          {#each TABS as tab (tab)}
-            {#if seen[tab]}
-              <div class="h-full" hidden={active !== tab}>
-                {#if tab === 'profile'}
-                  <MembersScreen />
-                {:else if tab === 'staff'}
-                  <StaffScreen />
-                {:else if tab === 'sanctions'}
-                  <SanctionsScreen />
-                {:else}
-                  <TicketsScreen />
-                {/if}
-              </div>
-            {/if}
-          {/each}
-        </DashStage>
+      <div
+        id="hq-panel"
+        role="tabpanel"
+        use:swipe={{ onNext: () => stepTab(1), onPrev: () => stepTab(-1) }}
+        class="touch-pan-y rounded-3xl border border-line-2 bg-night-3 p-3 sm:p-3"
+      >
+        <p id="hq-cap" class="hidden px-3 pb-3 pt-1 text-base text-mist sm:block">{t.tabs[active].caption}</p>
+
+        <!-- Version mobile lisible et tactile (évite la miniature illisible à 0,28x). -->
+        <div class="stay-dark overflow-hidden rounded-2xl border border-line bg-night p-4 md:hidden">
+          <p class="text-xs font-semibold text-fog">{t.mobilePreviewLabel}</p>
+          {#key active}
+            <dl class="mt-3 divide-y divide-line {hasSwitched ? (slideDir > 0 ? 'hq-slide-next' : 'hq-slide-prev') : ''}">
+              {#each t.mobileCards[active] as row (row.k)}
+                <div class="flex items-baseline justify-between gap-4 py-2.5">
+                  <dt class="text-xs font-medium text-fog">{row.k}</dt>
+                  <dd class="text-right text-sm font-semibold text-ink">{row.v}</dd>
+                </div>
+              {/each}
+            </dl>
+          {/key}
+          <Button variant="primary" href="/demo/" fullWidth class="mt-4">
+            {t.demo}
+          </Button>
+        </div>
+
+        <div class="hidden md:block">
+          <DashStage>
+            {#each TABS as tab (tab)}
+              {#if seen[tab]}
+                <div class="h-full" hidden={active !== tab}>
+                  {#if tab === 'profile'}
+                    <MembersScreen />
+                  {:else if tab === 'staff'}
+                    <StaffScreen />
+                  {:else if tab === 'sanctions'}
+                    <SanctionsScreen />
+                  {:else}
+                    <TicketsScreen />
+                  {/if}
+                </div>
+              {/if}
+            {/each}
+          </DashStage>
+        </div>
       </div>
     </div>
 
-    <div class="mt-20 grid gap-12 lg:grid-cols-[18rem_1fr]">
+    <div class="mt-12 grid gap-8 sm:mt-20 sm:gap-12 lg:grid-cols-[18rem_1fr]">
       <div>
         <h3 class="font-display text-3xl font-extrabold tracking-tight text-ink">{t.erpTitle}</h3>
         <div class="mt-6 flex flex-col gap-3">
@@ -164,7 +227,7 @@
       </div>
       <ul class="grid gap-x-10 sm:grid-cols-2">
         {#each t.erp as item (item.title)}
-          <li class="flex gap-4 border-t border-line py-5">
+          <li class="flex gap-4 border-t border-line py-3.5 sm:py-5">
             <img src={ktb(item.icon)} alt="" width="22" height="22" class="mt-0.5 h-5.5 w-5.5 shrink-0" />
             <div>
               <p class="font-display text-lg font-bold text-ink">{item.title}</p>
@@ -176,3 +239,30 @@
     </div>
   </div>
 </section>
+
+<style>
+  .hq-slide-next {
+    animation: hq-from-right 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .hq-slide-prev {
+    animation: hq-from-left 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes hq-from-right {
+    from {
+      opacity: 0;
+      transform: translateX(18px);
+    }
+  }
+  @keyframes hq-from-left {
+    from {
+      opacity: 0;
+      transform: translateX(-18px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hq-slide-next,
+    .hq-slide-prev {
+      animation: none;
+    }
+  }
+</style>

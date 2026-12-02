@@ -47,7 +47,7 @@
     <h1 id="error-title" class="mt-4 max-w-3xl text-balance font-display text-5xl font-black leading-[0.98] tracking-[-0.03em] text-ink sm:text-7xl">{text.title}</h1>
     <p class="mt-6 max-w-xl text-lg leading-relaxed text-mist">{text.body}</p>
     <div class="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
-      <a href="{base}{homeOf(getLocale())}" class="inline-flex min-h-12 items-center rounded-xl border border-line-2 px-5 font-bold text-ink transition-colors hover:bg-night-3">{t.home}</a>
+      <a href="{base}{homeOf(getLocale())}" class="inline-flex min-h-12 items-center rounded-full border border-line-2 px-5 font-bold text-ink transition-colors hover:bg-night-3">{t.home}</a>
       <a href="{base}{FEATURES_ROUTE[getLocale()]}" class="inline-flex min-h-11 items-center font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">{t.articles}</a>
     </div>
   </section>

@@ -69,8 +69,8 @@
 
 <Seo title={t.title} description={t.description} path={t.path} jsonLd={homeJsonLd(getLocale())} />
 
-<div id="top" class="v3 relative min-h-screen bg-night font-sans text-ink antialiased">
-  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-night">{t.skip}</a>
+<div id="top" class="v3 tafac-ui relative min-h-screen bg-night font-sans text-ink antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-night">{t.skip}</a>
   <Nav home />
   <main id="main">
     <Hero />

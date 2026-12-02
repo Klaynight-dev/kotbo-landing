@@ -39,7 +39,7 @@
   onclick={toggle}
   aria-label={light ? t.toDark : t.toLight}
   title={light ? t.toDark : t.toLight}
-  class="inline-flex min-h-10 min-w-10 items-center justify-center rounded-lg text-fog transition-colors hover:bg-night-3 hover:text-ink"
+  class="inline-flex min-h-10 min-w-10 items-center justify-center rounded-full text-fog transition-colors hover:bg-night-3 hover:text-ink"
 >
   {#if light}
     <!-- Lune : on repasse à la nuit -->

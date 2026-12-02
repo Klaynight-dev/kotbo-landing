@@ -20,6 +20,8 @@
    */
   import { base } from '$app/paths';
   import { getLocale } from '$lib/i18n/state.svelte';
+  import { Button } from '$lib/dash/ui';
+  import { swipe } from '$lib/swipe';
   import { featurePath, STAFF_ROUTE } from '$lib/i18n/routes';
   import { FEATURES } from '$lib/data/features';
   import { KOTBO_AVATAR, ktb } from '$lib/playground/discord/theme';
@@ -39,6 +41,7 @@
     fr: {
       title: `Les ${MODULE_COUNT} modules sont tous dans l’abonnement, et les prochains aussi`,
       intro: 'Tu actives ce dont ton serveur a besoin depuis le dashboard, et tu coupes le reste. Ouvre un module pour le voir tourner',
+      clickHint: 'Clique sur un module pour l’essayer en direct',
       mod: {
         title: 'Modération & anti-raid',
         text: 'AutoMod, anti-raid, doubles comptes, sanctions graduées. Kotbo réagit en secondes, ton staff lit le rapport au réveil',
@@ -119,6 +122,7 @@
     en: {
       title: `All ${MODULE_COUNT} modules come with the subscription, and so will the next ones`,
       intro: 'Turn on what your server needs from the dashboard and switch off the rest. Open a module to see it run',
+      clickHint: 'Click any module to try it live',
       mod: {
         title: 'Moderation & anti-raid',
         text: 'AutoMod, anti-raid, alt accounts, graduated sanctions. Kotbo reacts in seconds, your staff reads the report in the morning',
@@ -217,19 +221,48 @@
   };
   const nameOf = (key: string) => CATALOG.flatMap((c) => c.modules).find((mod) => mod.key === key)?.name[locale] ?? key;
 
-  // Niveaux
+  // Niveaux : barre animée à chaque clic sur + XP
   let level = $state(7);
   let progress = $state(0.62);
+  let displayProgress = $state(0.62);
   let bump = $state(false);
+  let xpPulse = $state(false);
+  let xpRaf = 0;
+  let bumpTimer: ReturnType<typeof setTimeout> | undefined;
+  let xpPulseTimer: ReturnType<typeof setTimeout> | undefined;
+
+  function animateProgress(target: number, wrapped: boolean) {
+    cancelAnimationFrame(xpRaf);
+    const start = wrapped ? 0 : displayProgress;
+    const from = start;
+    const t0 = performance.now();
+    const duration = 360;
+    const step = (now: number) => {
+      const p = Math.min(1, (now - t0) / duration);
+      const eased = 1 - Math.pow(1 - p, 3);
+      displayProgress = from + (target - from) * eased;
+      if (p < 1) xpRaf = requestAnimationFrame(step);
+      else displayProgress = target;
+    };
+    xpRaf = requestAnimationFrame(step);
+  }
 
   function addXp() {
-    progress += 0.21;
-    if (progress >= 1) {
-      progress -= 1;
+    let next = progress + 0.21;
+    let wrapped = false;
+    if (next >= 1) {
+      next -= 1;
       level += 1;
+      wrapped = true;
       bump = true;
-      setTimeout(() => (bump = false), 700);
+      clearTimeout(bumpTimer);
+      bumpTimer = setTimeout(() => (bump = false), 700);
     }
+    progress = next;
+    xpPulse = true;
+    clearTimeout(xpPulseTimer);
+    xpPulseTimer = setTimeout(() => (xpPulse = false), 260);
+    animateProgress(next, wrapped);
   }
 
   const ticketDemo = $state<TicketPreviewState>({
@@ -240,10 +273,19 @@
 
   // Catalogue : une catégorie à la fois
   let category = $state(CATALOG[0].key);
+  function stepCategory(delta: -1 | 1) {
+    const idx = CATALOG.findIndex((c) => c.key === category);
+    const next = CATALOG[idx + delta];
+    if (next) category = next.key;
+  }
 
   // Logs
   let log = $state<LogKey>('edit');
   const LOG_KEYS: LogKey[] = ['edit', 'delete', 'roles'];
+  function stepLog(delta: -1 | 1) {
+    const next = LOG_KEYS[LOG_KEYS.indexOf(log) + delta];
+    if (next) log = next;
+  }
 
   const TONE: Record<string, string> = { alarm: 'text-alarm', amber: 'text-amber', ok: 'text-ok' };
 
@@ -253,43 +295,54 @@
   let active = $state<Key>('mod');
 </script>
 
-<section id="modules" aria-labelledby="arsenal-title" class="bg-night-2 pb-16 sm:pb-24 lg:pb-32">
-  <div class="bg-night-2/95 backdrop-blur-sm">
+<section id="modules" aria-labelledby="arsenal-title" class="mobile-sheet bg-night-2 pb-16 sm:pb-24 lg:pb-32">
+  <div class="sticky top-[6.25rem] z-20 rounded-t-[1.5rem] bg-night-2 lg:static lg:rounded-none">
     <div class="mx-auto max-w-7xl px-4 sm:px-6"><ChannelHeader id="modules" /></div>
   </div>
-  <div class="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:pt-20">
+  <div class="mx-auto max-w-7xl px-4 pt-8 sm:px-6 sm:pt-14 lg:pt-20">
     <div class="max-w-3xl">
       <h2 id="arsenal-title" class="font-display text-4xl font-black leading-[1.02] tracking-[-0.02em] text-balance text-ink sm:text-5xl lg:text-6xl">{t.title}</h2>
       <p class="mt-6 text-lg text-mist text-pretty">{t.intro}</p>
     </div>
 
-    <div class="mt-14 grid grid-cols-[minmax(0,1fr)] gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
-      <ul class="self-start border-t border-line">
-        {#each KEYS as key (key)}
-          {@const on = active === key}
-          <li class="border-b border-line">
-            <button
-              type="button"
-              aria-expanded={on}
-              aria-controls="mod-{key}"
-              onclick={() => (active = key)}
-              class="group flex w-full items-center justify-between gap-4 py-5 text-left"
-            >
-              <span class="font-display text-2xl font-extrabold tracking-tight transition-colors {on ? 'text-ink' : 'text-mist group-hover:text-ink'}">{t[key].title}</span>
-              <img src={ktb(ICONS[key])} alt="" width="28" height="28" class="h-7 w-7 shrink-0 transition-opacity {on ? 'opacity-100' : 'opacity-40 group-hover:opacity-70'}" />
-            </button>
-            <!-- Le texte et les liens de chaque module restent dans la page,
-                 masqués tant que l'onglet est fermé : les moteurs les lisent
-                 tous. L'aperçu, lui, ne se monte qu'à l'ouverture, sauf le
-                 catalogue, qui n'est que du texte. -->
-            <div id="mod-{key}" class="pb-6" hidden={!on}>
-              <p class="max-w-lg leading-relaxed text-mist">{t[key].text}</p>
-              {#if on || key === 'all'}<div class="mt-5 lg:hidden">{@render preview(key)}</div>{/if}
-              {@render links(key)}
-            </div>
-          </li>
-        {/each}
-      </ul>
+    <div class="mt-10 grid grid-cols-[minmax(0,1fr)] gap-8 sm:mt-14 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-14">
+      <div>
+        <p class="mb-3 text-xs font-semibold uppercase tracking-wider text-glow">{t.clickHint}</p>
+        <ul class="self-start space-y-1.5">
+          {#each KEYS as key (key)}
+            {@const on = active === key}
+            <li class="rounded-3xl border transition-all duration-200 {on ? 'border-line-2 bg-night-3/80 shadow-[var(--tf-shadow)]' : 'border-transparent hover:border-line hover:bg-night-3/40'}">
+              <button
+                type="button"
+                aria-expanded={on}
+                aria-controls="mod-{key}"
+                onclick={() => (active = key)}
+                class="group flex w-full items-center justify-between gap-4 px-4 py-4 text-left"
+              >
+                <span class="flex min-w-0 items-center gap-3">
+                  <img src={ktb(ICONS[key])} alt="" width="24" height="24" class="h-6 w-6 shrink-0 transition-transform duration-200 {on ? 'scale-110 opacity-100' : 'opacity-55 group-hover:opacity-85'}" />
+                  <span class="font-display text-xl font-extrabold tracking-tight transition-colors sm:text-2xl {on ? 'text-ink' : 'text-mist group-hover:text-ink'}">{t[key].title}</span>
+                </span>
+                <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" class="shrink-0 text-fog transition-transform duration-300 {on ? 'rotate-180 text-glow' : 'group-hover:translate-x-0.5 lg:-rotate-90'}">
+                  <path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <!-- Le texte et les liens de chaque module restent dans la page,
+                   masqués tant que l'onglet est fermé : les moteurs les lisent
+                   tous. -->
+              <div id="mod-{key}" class="px-4 pb-5" hidden={!on}>
+                <p class="max-w-lg text-sm leading-relaxed text-mist sm:text-base">{t[key].text}</p>
+                {#if on || key === 'all'}
+                  {#key active}
+                    <div class="arsenal-in mt-5 lg:hidden">{@render preview(key)}</div>
+                  {/key}
+                {/if}
+                {@render links(key)}
+              </div>
+            </li>
+          {/each}
+        </ul>
+      </div>
 
       <div class="hidden lg:block">
         <div class="sticky top-24">
@@ -321,7 +374,7 @@
 
 {#snippet preview(key: Key)}
   {#if key === 'mod'}
-    <div class="stay-dark rounded-2xl bg-black p-5 font-mono text-[12.5px] leading-6 sm:text-sm">
+    <div class="stay-dark rounded-3xl bg-black p-5 font-mono text-[12.5px] leading-6 sm:text-sm">
       {#each t.mod.log as [time, text, tone] (time)}
         <p class="flex gap-3"><span class="shrink-0 text-fog">[{time}]</span><span class="min-w-0 break-words {TONE[tone]}">{text}</span></p>
       {/each}
@@ -330,30 +383,35 @@
     <TicketPreview demo={ticketDemo} />
   {:else if key === 'levels'}
     <div>
-      <div class="stay-dark rounded-2xl bg-[#1e1f22] p-2.5 transition-transform {bump ? 'scale-[1.02]' : ''}">
+      <div class="stay-dark rounded-3xl bg-[#1e1f22] p-2.5 transition-shadow duration-300 {bump ? 'ring-2 ring-ok/60' : xpPulse ? 'ring-2 ring-[#4f46e5]/60' : ''}">
         <RankCanvas
           name={t.levels.cardName}
           tag="@{t.levels.cardName.toLowerCase()}"
           {level}
-          {progress}
+          progress={displayProgress}
           rank={3}
           backgroundId="aurora"
           font="default"
-          avatarSrc={null}
+          avatarSrc="{base}/avatars/you.jpg"
           badges={['quests_50']}
           label={t.levels.cardLabel(level)}
         />
       </div>
       <p class="sr-only" role="status">{t.levels.cardLabel(level)}</p>
-      <button type="button" onclick={addXp} class="mt-4 min-h-11 rounded-lg bg-night-4 px-5 font-mono text-sm font-bold text-ink transition-colors hover:bg-[#4f46e5] hover:text-white">
-        {t.levels.xp}
-      </button>
+      <div class="mt-4 flex items-center gap-3">
+        <Button variant="primary" onclick={addXp} class="font-mono">
+          {t.levels.xp}
+        </Button>
+        <span class="font-mono text-xs font-semibold tabular-nums text-fog transition-opacity duration-200 {xpPulse ? 'text-ok opacity-100' : 'opacity-70'}">
+          Niv. {level} · {Math.round(displayProgress * 100)}%
+        </span>
+      </div>
     </div>
   {:else if key === 'giveaways'}
     <GiveawayPreview demo={giveawayDemo} />
   {:else if key === 'logs'}
     {@const entry = t.logs.entries[log]}
-    <Surface class="overflow-hidden rounded-2xl">
+    <Surface class="overflow-hidden rounded-3xl">
       <DiscordChannelHeader name={t.logs.channel.replace(/^#\s*/, '')} />
       <div role="group" aria-label={t.logs.listLabel} class="flex flex-col gap-1">
         {#each LOG_KEYS as k (k)}
@@ -362,7 +420,7 @@
             type="button"
             aria-pressed={on}
             onclick={() => (log = k)}
-            class="flex min-h-11 items-center gap-3 rounded-md px-3 text-left text-sm transition-colors {on ? 'bg-[var(--discord-ui-row-hover)] text-[var(--discord-ui-strong)]' : 'text-[var(--discord-ui-muted)] hover:bg-[var(--discord-ui-row-hover)] hover:text-[var(--discord-ui-text)]'}"
+            class="flex min-h-11 items-center gap-3 rounded-xl px-3 text-left text-sm transition-colors {on ? 'bg-[var(--discord-ui-row-hover)] text-[var(--discord-ui-strong)]' : 'text-[var(--discord-ui-muted)] hover:bg-[var(--discord-ui-row-hover)] hover:text-[var(--discord-ui-text)]'}"
           >
             <img src={ktb(t.logs.entries[k].icon)} alt="" width="18" height="18" class="h-4.5 w-4.5 shrink-0" />
             <span class="min-w-0 flex-1 truncate">{t.logs.entries[k].row}</span>
@@ -370,7 +428,10 @@
         {/each}
       </div>
       {#key log}
-        <div class="arsenal-in mt-4">
+        <div
+          use:swipe={{ onNext: () => stepLog(1), onPrev: () => stepLog(-1) }}
+          class="arsenal-in touch-pan-y mt-4"
+        >
           <Message author="Kotbo" bot avatar={KOTBO_AVATAR} time="02:31">
             <Embed color={entry.color} title={entry.title} fields={entry.fields} footer={entry.footer} />
           </Message>
@@ -386,7 +447,7 @@
             type="button"
             aria-pressed={on}
             onclick={() => (category = cat.key)}
-            class="min-h-11 rounded-lg px-4 text-sm font-semibold transition-colors {on ? 'bg-ink text-night' : 'bg-night-3 text-mist hover:bg-night-4 hover:text-ink'}"
+            class="min-h-11 rounded-full px-4 text-sm font-semibold transition-colors {on ? 'bg-ink text-night' : 'bg-night-3 text-mist hover:bg-night-4 hover:text-ink'}"
           >
             {cat.label[locale]} <span class="ml-1 font-normal tabular-nums {on ? 'text-night/60' : 'text-fog'}">{cat.modules.length}</span>
           </button>
@@ -395,7 +456,11 @@
       <!-- Les six catégories sont dans la page, une seule affichée : les 58
            noms restent lisibles par les moteurs. -->
       {#each CATALOG as cat (cat.key)}
-        <div class="arsenal-in mt-6 rounded-2xl border border-line p-5" hidden={cat.key !== category}>
+        <div
+          use:swipe={{ onNext: () => stepCategory(1), onPrev: () => stepCategory(-1) }}
+          class="arsenal-in touch-pan-y mt-6 rounded-3xl border border-[var(--tf-edge)] bg-night-3/40 p-5 shadow-[var(--tf-shadow)]"
+          hidden={cat.key !== category}
+        >
           <h3 class="font-display text-lg font-extrabold text-ink">
             {#if cat.key === 'staff'}
               <a href="{base}{STAFF_ROUTE[locale]}" class="underline decoration-ink/30 underline-offset-4 hover:decoration-ink">{cat.label[locale]}</a>
@@ -409,9 +474,9 @@
               {@const href = pageOf(mod.key, mod.name.fr)}
               <li>
                 {#if href}
-                  <a {href} class="block rounded-md border border-glow/40 px-2.5 py-1 text-sm text-glow transition-colors hover:border-glow hover:bg-glow/10">{mod.name[locale]}</a>
+                  <a {href} class="block rounded-full border border-glow/40 px-3 py-1 text-sm text-glow transition-colors hover:border-glow hover:bg-glow/10">{mod.name[locale]}</a>
                 {:else}
-                  <span class="block rounded-md border border-line-2 px-2.5 py-1 text-sm text-mist">{mod.name[locale]}</span>
+                  <span class="block rounded-full border border-line-2 px-3 py-1 text-sm text-mist">{mod.name[locale]}</span>
                 {/if}
               </li>
             {/each}
@@ -424,12 +489,12 @@
 
 <style>
   .arsenal-in {
-    animation: arsenal-in 320ms ease both;
+    animation: arsenal-in 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
   @keyframes arsenal-in {
     from {
       opacity: 0;
-      transform: translateY(8px);
+      transform: translateY(10px) scale(0.985);
     }
   }
   @media (prefers-reduced-motion: reduce) {

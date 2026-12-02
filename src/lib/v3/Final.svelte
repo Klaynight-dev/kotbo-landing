@@ -22,8 +22,8 @@
   const t = $derived(TEXT[getLocale()]);
 </script>
 
-<section aria-labelledby="final-title" class="relative overflow-hidden bg-[#4f46e5]">
-  <div class="relative mx-auto max-w-7xl px-4 py-24 text-center sm:px-6 lg:py-36">
+<section aria-labelledby="final-title" class="mobile-sheet relative overflow-x-clip bg-[#4f46e5]">
+  <div class="relative mx-auto max-w-7xl px-4 py-16 text-center sm:px-6 sm:py-24 lg:py-36">
     <h2 id="final-title" class="mx-auto max-w-5xl font-display text-5xl font-black leading-[0.95] tracking-[-0.03em] text-white sm:text-7xl lg:text-8xl">{t.title}</h2>
     <p class="mx-auto mt-6 max-w-xl text-lg text-indigo-100 sm:text-xl">{t.sub}</p>
     <div class="mt-10 flex flex-col items-center gap-5">

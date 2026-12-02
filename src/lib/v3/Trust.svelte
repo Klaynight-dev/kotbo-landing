@@ -14,10 +14,16 @@
    */
   import { base } from '$app/paths';
   import { getLocale } from '$lib/i18n/state.svelte';
-  import { DiscordUI } from '@arcscord/discord-ui-svelte';
-  import { defineTheme } from '@arcscord/discord-ui-svelte/themes';
-  import Message from '$lib/playground/discord/Message.svelte';
+  import { SITE_URL } from '$lib/product';
+  import {
+    ChannelHeader as DiscordChannelHeader,
+    DiscordUI,
+    MessageList,
+    type MessageAuthor,
+    type MessageView,
+  } from '@arcscord/discord-ui-svelte';
   import ChannelHeader from './ChannelHeader.svelte';
+  import { channelOf } from './channels';
 
   type Line = { who: 'ines' | 'you'; text: string; link?: { href: string; label: string } };
 
@@ -62,70 +68,68 @@
     },
   };
 
-  const t = $derived(TEXT[getLocale()]);
-  const conversationTheme = defineTheme({
-    name: 'kotbo-conversation',
-    extends: 'ash',
-    tokens: {
-      background: 'transparent',
-      focusBackground: 'transparent',
-      text: 'var(--color-mist)',
-      strong: 'var(--color-ink)',
-      muted: 'var(--color-fog)',
-      authorTagBackground: 'var(--color-night-4)',
-      link: 'var(--color-glow)',
-    },
+  const locale = $derived(getLocale());
+  const t = $derived(TEXT[locale]);
+  const meta = $derived(channelOf(locale, 'confiance'));
+
+  const REFERENCE_TIME = '2026-06-13T22:00:00+02:00';
+  const messageTime = (index: number) => {
+    const totalMinutes = 21 * 60 + 14 + Math.floor(index / 2);
+    const hh = String(Math.floor(totalMinutes / 60)).padStart(2, '0');
+    const mm = String(totalMinutes % 60).padStart(2, '0');
+    return `2026-06-13T${hh}:${mm}:00+02:00`;
+  };
+
+  const inesAuthor: MessageAuthor = $derived({
+    id: 'ines',
+    displayName: t.ines,
+    avatarUrl: `${base}/avatars/ines.jpg`,
+    color: '#f9a8d4',
+    tag: { text: t.inesRole },
   });
+
+  const youAuthor: MessageAuthor = $derived({
+    id: 'you',
+    displayName: t.you,
+    avatarUrl: `${base}/avatars/you.jpg`,
+    color: '#a5b4fc',
+  });
+
+  const messages: MessageView[] = $derived(
+    t.lines.map((line, i) => ({
+      id: `trust-${i}`,
+      author: line.who === 'ines' ? inesAuthor : youAuthor,
+      timestamp: messageTime(i),
+      body: line.link
+        ? { kind: 'markdown', content: `${line.text} · [${line.link.label}](${SITE_URL}${line.link.href})` }
+        : { kind: 'text', content: line.text },
+    })),
+  );
 </script>
 
-<section id="confiance" aria-labelledby="trust-title" class="relative bg-night pb-16 sm:pb-24 lg:pb-32">
-  <div class="bg-night/95 backdrop-blur-sm">
+<section id="confiance" aria-labelledby="trust-title" class="mobile-sheet relative bg-night pb-16 sm:pb-24 lg:pb-32">
+  <div class="sticky top-[6.25rem] z-20 rounded-t-[1.5rem] bg-night lg:static lg:rounded-none">
     <div class="mx-auto max-w-7xl px-4 sm:px-6"><ChannelHeader id="confiance" /></div>
   </div>
-  <div class="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:pt-20">
+  <div class="mx-auto max-w-7xl px-4 pt-8 sm:px-6 sm:pt-14 lg:pt-20">
     <h2 id="trust-title" class="max-w-3xl font-display text-4xl font-black leading-[1.02] tracking-[-0.02em] text-balance text-ink sm:text-5xl">{t.title}</h2>
 
     <div class="mt-12 max-w-3xl">
       <figure aria-labelledby="trust-fict">
-      <figcaption id="trust-fict" class="sr-only">{t.fictiveLong}</figcaption>
-      <DiscordUI theme={conversationTheme} class="trust-conversation"
-        locale={getLocale() === 'fr' ? 'fr-FR' : 'en-US'} timeZone="Europe/Zurich">
-        <ol class="space-y-0.5">
-          {#each t.lines as line, i (i)}
-            <li class:cofounder={line.who === 'ines'}>
-              <Message author={line.who === 'ines' ? t.ines : t.you}
-                tag={line.who === 'ines' ? t.inesRole : undefined}
-                time={t.today(Math.floor(i / 2))}>
-                {line.text}
-                {#if line.link}
-                  · <a href="{base}{line.link.href}" class="underline underline-offset-2">{line.link.label}</a>
-                {/if}
-              </Message>
-            </li>
-          {/each}
-        </ol>
-      </DiscordUI>
+        <figcaption id="trust-fict" class="sr-only">{t.fictiveLong}</figcaption>
+        <DiscordUI
+          theme="ash"
+          locale={locale === 'fr' ? 'fr-FR' : 'en-US'}
+          timeZone="Europe/Zurich"
+          referenceTime={REFERENCE_TIME}
+          class="stay-dark overflow-hidden rounded-3xl"
+        >
+          <DiscordChannelHeader name={meta.name} topic={meta.topic} />
+          <div class="pb-3">
+            <MessageList {messages} showDateSeparators={false} />
+          </div>
+        </DiscordUI>
       </figure>
     </div>
   </div>
 </section>
-
-<style>
-  :global(.trust-conversation.arcscord-discord-ui) {
-    font-family: var(--font-sans);
-    color-scheme: inherit;
-    --conversation-cofounder: #f9a8d4;
-  }
-
-  :global([data-theme='light'] .trust-conversation) {
-    --conversation-cofounder: #be185d;
-  }
-
-  :global(.trust-conversation .dui-author-name) {
-    color: var(--color-glow);
-  }
-
-  .cofounder :global(.dui-author-name) {
-    color: var(--conversation-cofounder);
-  }
-</style>

@@ -37,8 +37,8 @@
     aria-labelledby="kotbo-oauth-popup-title"
     class="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
   >
-    <div class="w-full max-w-md rounded-2xl border border-white/10 bg-[#111116] p-6 text-center shadow-2xl">
-      <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-[#4f46e5]/20 text-indigo-400">
+    <div class="w-full max-w-md rounded-3xl border border-white/10 bg-[#111116] p-6 text-center shadow-2xl">
+      <div class="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#4f46e5]/20 text-indigo-400">
         <span class="h-5 w-5 animate-spin rounded-full border-2 border-indigo-400 border-t-transparent"></span>
       </div>
 
@@ -53,14 +53,14 @@
         <button
           type="button"
           onclick={() => invitePopup.focusPopup()}
-          class="inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-[#4f46e5] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#4338ca]"
+          class="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-[#4f46e5] px-4 text-sm font-semibold text-white transition-colors hover:bg-[#4338ca]"
         >
           {t.focus}
         </button>
         <button
           type="button"
           onclick={() => invitePopup.continueInTab()}
-          class="inline-flex min-h-10 w-full items-center justify-center rounded-xl border border-white/10 bg-white/5 px-4 text-sm font-medium text-zinc-200 transition-colors hover:bg-white/10"
+          class="inline-flex min-h-10 w-full items-center justify-center rounded-full border border-white/10 bg-white/5 px-4 text-sm font-medium text-zinc-200 transition-colors hover:bg-white/10"
         >
           {t.fallback}
         </button>

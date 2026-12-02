@@ -32,7 +32,7 @@
   const playable = $derived(scale >= 0.6);
 </script>
 
-<div class="stay-dark overflow-hidden rounded-xl border border-line bg-night" bind:clientWidth={frameWidth} style="height: {STAGE_H * scale}px">
+<div class="stay-dark overflow-hidden rounded-2xl border border-line bg-night" bind:clientWidth={frameWidth} style="height: {STAGE_H * scale}px">
   <div class="origin-top-left" style="width: {STAGE_W}px; height: {STAGE_H}px; transform: scale({scale})" inert={!playable}>
     {@render children()}
   </div>

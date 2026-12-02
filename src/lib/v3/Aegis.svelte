@@ -8,6 +8,7 @@
    * l'administrateur, voir `privacy/+page.svelte`). Le lien mène à leur site.
    */
   import { getLocale } from '$lib/i18n/state.svelte';
+  import { Button } from '$lib/dash/ui';
   import ChannelHeader from './ChannelHeader.svelte';
 
   const AEGIS_URL = 'https://aegisai.kotbo.fr';
@@ -47,20 +48,23 @@
   const docsHref = $derived(locale === 'en' ? '/docs/en/aide/aegisai-api/' : '/docs/aide/aegisai-api/');
 </script>
 
-<section id="aegis" aria-labelledby="aegis-title" class="bg-night-2 pb-16 sm:pb-24 lg:pb-32">
-  <div class="bg-night-2/95 backdrop-blur-sm">
+<section id="aegis" aria-labelledby="aegis-title" class="mobile-sheet bg-night-2 pb-16 sm:pb-24 lg:pb-32">
+  <div class="sticky top-[6.25rem] z-20 rounded-t-[1.5rem] bg-night-2 lg:static lg:rounded-none">
     <div class="mx-auto max-w-7xl px-4 sm:px-6"><ChannelHeader id="aegis" /></div>
   </div>
-  <div class="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:pt-20">
+  <div class="mx-auto max-w-7xl px-4 pt-8 sm:px-6 sm:pt-14 lg:pt-20">
     <div class="max-w-3xl">
       <h2 id="aegis-title" class="text-balance font-display text-4xl font-black leading-[1.02] tracking-[-0.02em] text-ink sm:text-5xl lg:text-6xl">{t.title}</h2>
-      <p class="mt-6 text-lg text-mist text-pretty">{t.intro}</p>
+      <p class="mt-6 hidden text-lg text-mist text-pretty sm:block">{t.intro}</p>
     </div>
 
-    <ul class="mt-12 grid gap-4 md:grid-cols-3">
-      {#each t.models as model (model.name)}
-        <li class="rounded-2xl border border-line bg-night-3 p-6">
-          <h3 class="font-display text-2xl font-black text-ink">{model.name}</h3>
+    <ul class="mt-8 grid gap-4 sm:mt-12 md:grid-cols-3">
+      {#each t.models as model, i (model.name)}
+        <li class="rounded-3xl border border-line bg-night-3 p-6 shadow-[var(--tf-shadow)] transition-transform duration-200 hover:-translate-y-0.5 hover:border-line-2">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-display text-2xl font-black text-ink">{model.name}</h3>
+            <span class="font-mono text-xs font-semibold text-ok">/{i === 0 ? 'analyze' : i === 1 ? 'emotion' : 'scan'}</span>
+          </div>
           <p class="mt-3 text-mist text-pretty">{model.text}</p>
         </li>
       {/each}
@@ -68,16 +72,12 @@
 
     <p class="mt-8 max-w-3xl text-fog text-pretty">{t.note}</p>
     <div class="mt-6 flex flex-wrap items-center gap-3">
-      <a
-        href={AEGIS_URL}
-        target="_blank"
-        rel="noopener"
-        class="inline-flex min-h-11 items-center rounded-xl border border-line-2 px-5 font-bold text-ink transition-colors hover:bg-night-3"
-      >{t.cta}<span class="sr-only"> {t.newTab}</span></a>
-      <a
-        href={docsHref}
-        class="inline-flex min-h-11 items-center rounded-xl border border-line px-5 font-semibold text-mist transition-colors hover:bg-night-3 hover:text-ink"
-      >{t.docs}</a>
+      <Button variant="primary" href={AEGIS_URL} target="_blank">
+        {t.cta}<span class="sr-only"> {t.newTab}</span>
+      </Button>
+      <Button variant="secondary" href={docsHref}>
+        {t.docs}
+      </Button>
     </div>
   </div>
 </section>
