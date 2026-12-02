@@ -16,7 +16,7 @@
   import { replaceState } from '$app/navigation';
   import { getLocale } from '$lib/i18n/state.svelte';
   import { ktb } from '$lib/playground/discord/theme';
-  import { ACCENTS } from './accents.js';
+  import { ACCENTS, THEME_LABELS, themeOf as accentTheme } from './accents.js';
   import type { Post } from './posts';
 
   const { posts }: { posts: Post[] } = $props();
@@ -37,7 +37,7 @@
       none: 'Aucun article ne correspond.',
       noneHint: 'Essaie un mot plus court, ou change de thème.',
       reset: 'Tout afficher',
-      labels: { security: 'Sécurité', community: 'Communauté', welcome: 'Accueil et rôles', staff: 'Staff', tools: 'Outils', news: 'Nouveautés', default: 'Autres' },
+      labels: THEME_LABELS.fr,
     },
     en: {
       minutes: (n: number) => `${n} min read`,
@@ -52,7 +52,7 @@
       none: 'No article matches.',
       noneHint: 'Try a shorter word, or change theme.',
       reset: 'Show everything',
-      labels: { security: 'Security', community: 'Community', welcome: 'Welcome & roles', staff: 'Staff', tools: 'Tools', news: 'News', default: 'Other' },
+      labels: THEME_LABELS.en,
     },
   };
   const locale = $derived(getLocale());
@@ -60,8 +60,7 @@
 
   /** Sans accents ni casse : « Sécurité » se trouve en tapant « securite ». */
   const norm = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-  const THEME_OF = new Map<string, Theme>(Object.entries(ACCENTS).map(([theme, color]) => [color, theme as Theme]));
-  const themeOf = (post: Post): Theme => THEME_OF.get(post.accent) ?? 'default';
+  const themeOf = (post: Post): Theme => accentTheme(post.accent);
 
   let query = $state('');
   let theme = $state<Theme | 'all'>('all');
@@ -204,7 +203,7 @@
               <span class="mt-4 text-balance font-display text-xl font-extrabold leading-snug tracking-tight text-ink sm:text-2xl">{text.h1}</span>
               <span class="mt-3 leading-relaxed text-fog">{text.description}</span>
               <span class="mt-5 flex flex-wrap items-center gap-3">
-                <span class="inline-flex h-6 items-center rounded-full border border-[color-mix(in_srgb,var(--accent)_25%,transparent)] bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] px-2.5 text-xs font-semibold text-[color-mix(in_srgb,var(--accent)_65%,var(--color-ink))]">{t.labels[themeOf(post)]}</span>
+                <span class="inline-flex min-h-6 items-center rounded-full border border-[color-mix(in_srgb,var(--accent)_25%,transparent)] bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] px-2.5 py-0.5 text-xs font-semibold text-[color-mix(in_srgb,var(--accent)_65%,var(--color-ink))]">{t.labels[themeOf(post)]}</span>
                 <span class="ml-auto font-semibold text-[color-mix(in_srgb,var(--accent)_65%,var(--color-ink))] group-hover:underline">{t.more} →</span>
               </span>
             </a>

@@ -16,6 +16,38 @@ export const ACCENTS = {
   default: '#8b8cf8',
 };
 
+export const THEME_LABELS = {
+  fr: {
+    security: 'Sécurité',
+    community: 'Communauté',
+    welcome: 'Accueil et rôles',
+    staff: 'Staff',
+    tools: 'Outils',
+    news: 'Nouveautés',
+    default: 'Autres',
+  },
+  en: {
+    security: 'Security',
+    community: 'Community',
+    welcome: 'Welcome & roles',
+    staff: 'Staff',
+    tools: 'Tools',
+    news: 'News',
+    default: 'Other',
+  },
+};
+
+const THEME_OF = new Map(Object.entries(ACCENTS).map(([theme, color]) => [color, theme]));
+
+/**
+ * Le thème d'un article à partir de sa couleur d'accent.
+ * @param {string} accent
+ * @returns {keyof typeof ACCENTS}
+ */
+export function themeOf(accent) {
+  return /** @type {keyof typeof ACCENTS} */ (THEME_OF.get(accent) ?? 'default');
+}
+
 /** La famille de chaque module du registre. */
 const FAMILY = {
   security: ['automod', 'raid_protection', 'double_accounts', 'security_verification', 'sanctions', 'ban_appeals', 'logs', 'nickname_moderation', 'codepolice'],

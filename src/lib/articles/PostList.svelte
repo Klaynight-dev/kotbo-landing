@@ -40,7 +40,7 @@
           <span class="mt-2 max-w-3xl leading-relaxed text-fog">{text.description}</span>
           <span class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-fog">
             <!-- L'étiquette du sujet, comme celles des forums Discord. -->
-            <span class="inline-flex h-6 items-center rounded-full border border-[color-mix(in_srgb,var(--accent)_25%,transparent)] bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] px-2.5 text-xs font-semibold text-[color-mix(in_srgb,var(--accent)_65%,var(--color-ink))]">{text.name}</span>
+            <span class="inline-flex min-h-6 items-center rounded-full border border-[color-mix(in_srgb,var(--accent)_25%,transparent)] bg-[color-mix(in_srgb,var(--accent)_12%,transparent)] px-2.5 py-0.5 text-xs font-semibold text-[color-mix(in_srgb,var(--accent)_65%,var(--color-ink))]">{text.name}</span>
             <span>{t.minutes(text.minutes)}</span>
           </span>
         </span>

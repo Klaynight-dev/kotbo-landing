@@ -42,7 +42,7 @@
     lead: string;
     tldr?: string;
     sections: ArticleSection[];
-    faq?: ReadonlyArray<{ q: string; a: string }>;
+    faq?: ReadonlyArray<{ q: string, a: string }>;
     final?: { title: string; body: string };
     /** Emplacements des deux invitations, repris dans la mesure. */
     invite: { hero: string; final: string };
@@ -66,7 +66,6 @@
       author: 'Kotbo',
       minutes: (n: number) => `${n} min de lecture`,
       demo: 'Fouiller la démo du dashboard',
-      offer: `Kotbo est gratuit pour démarrer, sans carte bancaire et sans limite de durée`,
       tldr: 'En bref',
       toc: 'Sur cette page',
       coverAlt: 'Aperçu de l’interface Kotbo :',
@@ -80,7 +79,6 @@
       author: 'Kotbo',
       minutes: (n: number) => `${n} min read`,
       demo: 'Dig through the dashboard demo',
-      offer: `Kotbo is free to start, with no credit card and no time limit`,
       tldr: 'In short',
       toc: 'On this page',
       coverAlt: 'Kotbo interface preview:',
@@ -187,7 +185,6 @@
             <a href={source.href} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">{source.label}</a>
           {/if}
         </div>
-        <p class="mt-4 text-sm text-fog">{t.offer}</p>
       </div>
     </header>
 

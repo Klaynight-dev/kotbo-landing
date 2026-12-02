@@ -18,7 +18,7 @@ import { STAFF_FAQ } from '$lib/seo/faq.js';
 import { STAFF_ARTICLE, type ArticleSection } from './staff';
 import { RELEASES, type Release } from './releases.js';
 import { BLOG, blogSlug } from './blog.js';
-import { ACCENTS, accentOf } from './accents.js';
+import { ACCENTS, THEME_LABELS, accentOf, themeOf } from './accents.js';
 
 export interface Post {
 	key: string;
@@ -103,13 +103,15 @@ export const RELEASE_POSTS: Post[] = RELEASES.map((release) => releasePost(relea
 
 /** Les billets du blog, du plus récent au plus ancien. */
 export const BLOG_POSTS: Post[] = BLOG.map((b) => {
+	const accent = accentOf(b.modules, blogSlug(b, 'fr'));
+	const theme = themeOf(accent);
 	const text = (locale: Locale) => {
 		const t = b.text[locale];
-		return { name: t.h1, h1: t.h1, description: t.description, minutes: readingMinutes(t.lead, t.sections, t.faq ?? []) };
+		return { name: THEME_LABELS[locale][theme], h1: t.h1, description: t.description, minutes: readingMinutes(t.lead, t.sections, t.faq ?? []) };
 	};
 	return {
 		key: `blog-${blogSlug(b, 'fr')}`,
-		accent: accentOf(b.modules, blogSlug(b, 'fr')),
+		accent,
 		path: { fr: blogPath(blogSlug(b, 'fr'), 'fr'), en: blogPath(blogSlug(b, 'en'), 'en') },
 		icon: b.modules?.length ? featureIcon(b.modules[0]) : 'msg',
 		pinned: false,
