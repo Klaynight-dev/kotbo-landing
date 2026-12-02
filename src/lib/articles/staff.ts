@@ -26,6 +26,12 @@ export interface ArticleItem {
 	link?: { feature: string; label: string };
 }
 
+export interface ArticleTable {
+	caption?: string;
+	headers: string[];
+	rows: string[][];
+}
+
 export interface ArticleSection {
 	h2: string;
 	body: string;
@@ -37,6 +43,8 @@ export interface ArticleSection {
 	steps?: ArticleItem[];
 	/** Commandes slash du bot, telles qu'on les tape, et ce qu'elles font. */
 	commands?: { name: string; body: string }[];
+	/** Tableau récapitulatif HTML structuré. */
+	table?: ArticleTable;
 	/** L'écran du dashboard qui suit le texte. */
 	figure?: { screen: 'staff' | 'sanctions' | 'tickets' | 'members'; caption: string };
 }

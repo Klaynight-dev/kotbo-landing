@@ -40,6 +40,7 @@
     cover?: string;
     h1: string;
     lead: string;
+    tldr?: string;
     sections: ArticleSection[];
     faq?: ReadonlyArray<{ q: string; a: string }>;
     final?: { title: string; body: string };
@@ -50,13 +51,15 @@
     forum?: Forum & { all: string };
     /** Date de publication, `AAAA-MM-JJ`. */
     date?: string;
+    /** Date de mise à jour, `AAAA-MM-JJ`. */
+    updated?: string;
     /** Le texte d'origine, ailleurs. */
     source?: { href: string; label: string };
     /** Signature d'un billet du blog ; Kotbo par défaut. */
     author?: string;
   }
 
-  const { postKey, seo, cover, h1, lead, sections, faq = [], final, invite, figure, forum, date, source, author }: Props = $props();
+  const { postKey, seo, cover, h1, lead, tldr, sections, faq = [], final, invite, figure, forum, date, updated, source, author }: Props = $props();
 
   const TEXT = {
     fr: {
@@ -64,6 +67,7 @@
       minutes: (n: number) => `${n} min de lecture`,
       demo: 'Fouiller la démo du dashboard',
       offer: `Kotbo est gratuit pour démarrer, sans carte bancaire et sans limite de durée`,
+      tldr: 'En bref',
       toc: 'Sur cette page',
       coverAlt: 'Aperçu de l’interface Kotbo :',
       faq: 'Questions fréquentes',
@@ -77,6 +81,7 @@
       minutes: (n: number) => `${n} min read`,
       demo: 'Dig through the dashboard demo',
       offer: `Kotbo is free to start, with no credit card and no time limit`,
+      tldr: 'In short',
       toc: 'On this page',
       coverAlt: 'Kotbo interface preview:',
       faq: 'Frequently asked questions',
@@ -146,7 +151,17 @@
   }
 </script>
 
-<Seo title={seo.title} description={seo.description} path={seo.path} jsonLd={seo.jsonLd} image={coverPath} />
+<Seo
+  title={seo.title}
+  description={seo.description}
+  path={seo.path}
+  ogType="article"
+  publishedTime={date}
+  modifiedTime={updated ?? date}
+  author={author ?? t.author}
+  jsonLd={seo.jsonLd}
+  image={coverPath}
+/>
 
 <Shell>
 <div class="tafac-ui">
@@ -205,6 +220,12 @@
 
     <div class="mx-auto grid max-w-7xl gap-12 px-4 pb-20 pt-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-20 lg:pb-28 lg:pt-24">
       <div class="min-w-0 max-w-3xl space-y-20">
+        {#if tldr}
+          <aside aria-label={t.tldr} class="rounded-2xl border border-line-2 bg-night-2 p-5 sm:p-6">
+            <p class="text-xs font-semibold uppercase tracking-wider text-glow">{t.tldr}</p>
+            <p class="mt-2 leading-relaxed text-ink">{tldr}</p>
+          </aside>
+        {/if}
         {#each sections as section, i (section.h2)}
           <section id="section-{i + 1}" aria-labelledby="section-{i + 1}-title" class="scroll-mt-24">
             <span aria-hidden="true" class="mb-4 block h-1 w-12 rounded-full bg-[var(--accent)]"></span>
@@ -259,6 +280,36 @@
                   </div>
                 {/each}
               </dl>
+            {/if}
+
+            {#if section.table}
+              <div class="mt-8 overflow-x-auto rounded-2xl border border-line-2 bg-night-2">
+                <table class="w-full min-w-[28rem] border-collapse text-left text-sm">
+                  {#if section.table.caption}
+                    <caption class="sr-only">{section.table.caption}</caption>
+                  {/if}
+                  <thead>
+                    <tr class="border-b border-line-2 text-xs font-semibold uppercase tracking-wider text-fog">
+                      {#each section.table.headers as header (header)}
+                        <th scope="col" class="px-4 py-3">{header}</th>
+                      {/each}
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-line">
+                    {#each section.table.rows as row, rIdx (rIdx)}
+                      <tr>
+                        {#each row as cell, cIdx (cIdx)}
+                          {#if cIdx === 0}
+                            <th scope="row" class="px-4 py-3 font-semibold text-ink">{cell}</th>
+                          {:else}
+                            <td class="px-4 py-3 text-mist">{cell}</td>
+                          {/if}
+                        {/each}
+                      </tr>
+                    {/each}
+                  </tbody>
+                </table>
+              </div>
             {/if}
 
             {#if section.figure && figure}

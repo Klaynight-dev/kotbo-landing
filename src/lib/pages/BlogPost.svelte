@@ -42,11 +42,13 @@
   seo={{ title: text.title ? `${text.title} | Kotbo` : t.title(text.h1), description: text.description, path: blogPath(slug, locale), jsonLd: blogPostJsonLd(slug, locale) }}
   h1={text.h1}
   lead={text.lead}
+  tldr={text.tldr}
   sections={text.sections}
   faq={text.faq}
   invite={{ hero: key, final: `${key}-final` }}
   forum={{ name: t.forum, href: `${base}${BLOG_ROUTE[locale]}`, topic: t.topic, all: t.all }}
   date={post.date}
+  updated={post.updated}
   author={post.author}
 >
   {#snippet figure(screen)}

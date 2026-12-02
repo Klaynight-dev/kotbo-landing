@@ -145,13 +145,28 @@ export const ALL_POSTS: Post[] = [...BLOG_POSTS, ...POSTS, ...RELEASE_POSTS]
 	.map((post) => ({ ...post, pinned: false }));
 
 /**
- * Trois autres articles, ceux qui suivent dans l'ordre de la liste (en
- * reprenant au début) : chaque article en lie d'autres, et tous finissent
- * liés, sans aligner tout l'index sous chacun. Une note de version mène aux
- * versions d'avant.
+ * Trois autres articles liés par modules partagés puis par thème (`accent`),
+ * avec l'ordre de la liste pour départager : chaque article renforce son cocon
+ * sémantique sans répéter tout l'index.
  */
 export function relatedTo(key: string, count = 3, posts: Post[] = POSTS): Post[] {
 	const index = posts.findIndex((p) => p.key === key);
-	const others = index < 0 ? posts : [...posts.slice(index + 1), ...posts.slice(0, index)];
-	return others.slice(0, count);
+	const current = index >= 0 ? posts[index] : undefined;
+	const rotated = index < 0 ? posts : [...posts.slice(index + 1), ...posts.slice(0, index)];
+	if (!current) return rotated.slice(0, count);
+
+	const curModules = new Set(current.modules ?? []);
+	return rotated
+		.map((post, order) => {
+			let score = 0;
+			for (const mod of post.modules ?? []) {
+				if (curModules.has(mod) || mod === current.key) score += 3;
+			}
+			if (curModules.has(post.key)) score += 3;
+			if (post.accent === current.accent) score += 2;
+			return { post, score, order };
+		})
+		.sort((a, b) => b.score - a.score || a.order - b.order)
+		.slice(0, count)
+		.map((entry) => entry.post);
 }
