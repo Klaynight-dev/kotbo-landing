@@ -10,10 +10,10 @@
    */
   import { base } from '$app/paths';
   import { getLocale } from '$lib/i18n/state.svelte';
-  import { FEATURES_ROUTE, homeOf } from '$lib/i18n/routes';
-  import { HUB } from '$lib/data/features';
+  import { COMPARE_ROUTE, FEATURES_ROUTE, STAFF_ROUTE, TOOLS_ROUTE, featurePath, homeOf } from '$lib/i18n/routes';
+  import { FEATURES, HUB, featureOfModule } from '$lib/data/features';
   import { hubJsonLd } from '$lib/seo/jsonld.js';
-  import { MODULE_COUNT } from '$lib/v3/modules';
+  import { CATALOG, MODULE_COUNT } from '$lib/v3/modules';
   import Seo from '$lib/seo/Seo.svelte';
   import Shell from '$lib/v3/Shell.svelte';
   import AddButton from '$lib/v3/AddButton.svelte';
@@ -27,20 +27,33 @@
       demo: 'Fouiller la démo du dashboard',
       list: 'Les articles',
       count: (n: number) => `${n} articles`,
-      catalog: `Voir les ${MODULE_COUNT} modules du catalogue`,
+      catalogTitle: `Les ${MODULE_COUNT} modules du catalogue`,
+      catalogLead: 'Tous activables à la carte depuis le dashboard. Ceux en bleu mènent à leur guide complet.',
+      catalog: `Voir l’aperçu interactif sur l’accueil`,
+      compare: 'Comparer Kotbo aux autres bots',
+      tools: 'Outils Discord gratuits',
       faq: 'Questions fréquentes',
     },
     en: {
       demo: 'Dig through the dashboard demo',
       list: 'Articles',
       count: (n: number) => `${n} articles`,
-      catalog: `See all ${MODULE_COUNT} modules in the catalog`,
+      catalogTitle: `All ${MODULE_COUNT} modules in the catalog`,
+      catalogLead: 'Toggle each module independently in the dashboard. Highlighted modules open their dedicated guide.',
+      catalog: `See interactive previews on the home page`,
+      compare: 'Compare Kotbo with other bots',
+      tools: 'Free Discord tools',
       faq: 'Frequently asked questions',
     },
   };
   const locale = $derived(getLocale());
   const t = $derived(TEXT[locale]);
   const hub = $derived(HUB[locale]);
+
+  function moduleHref(key: string, frName: string): string | null {
+    const byKey = FEATURES.find((f) => f.key === key) ?? featureOfModule(frName);
+    return byKey ? `${base}${featurePath(byKey.slug, locale)}` : null;
+  }
 </script>
 
 <Seo title={hub.title} description={hub.description} path={FEATURES_ROUTE[locale]} jsonLd={hubJsonLd(locale)} />
@@ -81,7 +94,46 @@
             {/each}
           </ul>
         {/if}
-        <a href="{base}{homeOf(locale)}#modules" class="mt-8 inline-flex min-h-11 items-center font-semibold text-glow underline decoration-glow/30 underline-offset-4 hover:decoration-glow">{t.catalog}</a>
+        <div class="mt-8 flex flex-wrap gap-6">
+          <a href="{base}{homeOf(locale)}#modules" class="inline-flex min-h-11 items-center font-semibold text-glow underline decoration-glow/30 underline-offset-4 hover:decoration-glow">{t.catalog}</a>
+          <a href="{base}{COMPARE_ROUTE[locale]}" class="inline-flex min-h-11 items-center font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">{t.compare}</a>
+          <a href="{base}{TOOLS_ROUTE[locale]}" class="inline-flex min-h-11 items-center font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">{t.tools}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="catalog-title" class="border-t border-line py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <h2 id="catalog-title" class="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{t.catalogTitle}</h2>
+        <p class="mt-3 text-lg text-mist">{t.catalogLead}</p>
+      </div>
+      <div class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {#each CATALOG as cat (cat.key)}
+          <div class="tf-card p-6">
+            <h3 class="font-display text-xl font-extrabold text-ink">
+              {#if cat.key === 'staff'}
+                <a href="{base}{STAFF_ROUTE[locale]}" class="text-glow underline decoration-glow/30 underline-offset-4 hover:decoration-glow">{cat.label[locale]}</a>
+              {:else}
+                {cat.label[locale]}
+              {/if}
+              <span class="ml-2 text-sm font-normal tabular-nums text-fog">{cat.modules.length}</span>
+            </h3>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              {#each cat.modules as mod (mod.key)}
+                {@const href = moduleHref(mod.key, mod.name.fr)}
+                <li>
+                  {#if href}
+                    <a {href} class="inline-block rounded-lg border border-glow/40 px-2.5 py-1 text-sm font-medium text-glow transition-colors hover:border-glow hover:bg-glow/10">{mod.name[locale]}</a>
+                  {:else}
+                    <span class="inline-block rounded-lg border border-line-2 px-2.5 py-1 text-sm text-mist">{mod.name[locale]}</span>
+                  {/if}
+                </li>
+              {/each}
+            </ul>
+          </div>
+        {/each}
       </div>
     </div>
   </section>
