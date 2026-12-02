@@ -18,7 +18,7 @@
 </script>
 
 <script lang="ts">
-  import { tick } from 'svelte';
+  import { tick, untrack } from 'svelte';
   import Papicon from '$lib/dash/Papicon.svelte';
 
   const {
@@ -38,14 +38,21 @@
 
   const uid = $props.id();
   let list = $state<HTMLDivElement>();
+  let lastActive = untrack(() => active);
+
+  $effect(() => {
+    const current = active;
+    if (current === lastActive) return;
+    lastActive = current;
+    void tick().then(() => {
+      list?.querySelector<HTMLElement>(`[data-tab="${CSS.escape(current)}"]`)
+        ?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+    });
+  });
 
   async function select(tab: TabItem) {
     if (tab.disabled || tab.id === active) return;
     onchange(tab.id);
-    await tick();
-    // Sur mobile la barre defile : garder l'onglet choisi a l'ecran.
-    list?.querySelector<HTMLElement>(`[data-tab="${CSS.escape(tab.id)}"]`)
-      ?.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
   }
 
   function onkeydown(event: KeyboardEvent) {

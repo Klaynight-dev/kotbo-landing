@@ -18,6 +18,7 @@
 <script lang="ts">
   import { tick, untrack, type Snippet } from 'svelte';
   import { Tabs, Button, Callout, SectionCard, EmptyState, Field, Modal } from '$lib/dash/ui';
+  import { swipe } from '$lib/swipe';
   import Papicon from '$lib/dash/Papicon.svelte';
   import { memberAvatarSrc } from '$lib/dash/media';
   import { CAST, castById, NOW } from '$lib/dash/cast';
@@ -935,6 +936,12 @@
     return { id: tab.id, label: tab.label, icon: tab.icon, badge: count && count > 0 ? count : undefined };
   }));
 
+  function stepCaseTab(delta: -1 | 1) {
+    const idx = visibleTabs.findIndex((t) => t.id === activeTab);
+    const next = visibleTabs[idx + delta];
+    if (next) activeTab = next.id;
+  }
+
   const displayName = $derived(profile?.displayName || profile?.globalName || userName);
 
   // --- Formats ---
@@ -1170,7 +1177,7 @@
           </div>
 
           <!-- ── Contenu ────────────────────────────────────────── -->
-          <div class="mc-body">
+          <div class="mc-body touch-pan-y" use:swipe={{ onNext: () => stepCaseTab(1), onPrev: () => stepCaseTab(-1) }}>
             {#if !viewedId}
               {@render quietEmpty('user-x', t.userNotFound, t.userNotFoundDesc)}
             {:else if !caseData}
