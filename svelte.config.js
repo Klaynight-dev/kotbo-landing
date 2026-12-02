@@ -46,7 +46,7 @@ const config = {
 		csp: {
 			mode: 'hash',
 			directives: {
-				'default-src': ['self'],
+				'default-src': ['none'],
 				'script-src': ['self', themeBootHash, ...jsonLdHashes],
 				// Les transitions de Svelte posent des <style> en ligne.
 				'style-src': ['self', 'unsafe-inline'],
