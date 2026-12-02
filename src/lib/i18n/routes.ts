@@ -10,6 +10,8 @@ import type { Locale } from './state.svelte';
 import { FEATURES } from '$lib/data/features';
 import { RELEASES } from '$lib/articles/releases.js';
 import { BLOG, blogSlug } from '$lib/articles/blog.js';
+import { ALTERNATIVES } from '$lib/comparisons/data.js';
+import { TOOLS } from '$lib/tools/data.js';
 
 type Pair = Record<Locale, string>;
 
@@ -31,6 +33,15 @@ export const BLOG_ROUTE: Pair = { fr: '/blog', en: '/en/blog' };
 /** La page qui rassemble les articles (`pages/FeaturesHub.svelte`). */
 export const FEATURES_ROUTE: Pair = { fr: '/fonctionnalites', en: '/en/features' };
 
+/** Le hub comparatif (`pages/CompareHub.svelte`). */
+export const COMPARE_ROUTE: Pair = { fr: '/comparatif', en: '/en/compare' };
+
+/** Le hub des outils gratuits (`pages/ToolsHub.svelte`). */
+export const TOOLS_ROUTE: Pair = { fr: '/outils', en: '/en/tools' };
+
+/** La page À propos (`pages/AboutPage.svelte`). */
+export const ABOUT_ROUTE: Pair = { fr: '/a-propos', en: '/en/about' };
+
 /** Chemins sans `base` ni barre finale, comme SvelteKit les sert. */
 export const BILINGUAL: Pair[] = [
 	HOME_ROUTE,
@@ -38,9 +49,14 @@ export const BILINGUAL: Pair[] = [
 	UPDATES_ROUTE,
 	BLOG_ROUTE,
 	FEATURES_ROUTE,
+	COMPARE_ROUTE,
+	TOOLS_ROUTE,
+	ABOUT_ROUTE,
 	...FEATURES.map((f) => ({ fr: featurePath(f.slug, 'fr'), en: featurePath(f.slug, 'en') })),
 	...RELEASES.map((r) => ({ fr: releasePath(r.slug, 'fr'), en: releasePath(r.slug, 'en') })),
 	...BLOG.map((b) => ({ fr: blogPath(blogSlug(b, 'fr'), 'fr'), en: blogPath(blogSlug(b, 'en'), 'en') })),
+	...ALTERNATIVES.map((a) => ({ fr: alternativePath(a.slug, 'fr'), en: alternativePath(a.slug, 'en') })),
+	...TOOLS.map((t) => ({ fr: toolPath(t.slug, 'fr'), en: toolPath(t.slug, 'en') })),
 ];
 
 /**
@@ -86,4 +102,12 @@ export function releasePath(slug: string, locale: Locale): string {
 /** Un billet du blog, par son slug dans la langue (`blogSlug`). */
 export function blogPath(slug: string, locale: Locale): string {
 	return `${BLOG_ROUTE[locale]}/${slug}`;
+}
+
+export function alternativePath(slug: string, locale: Locale): string {
+	return locale === 'en' ? `/en/alternatives/${slug}` : `/alternatives/${slug}`;
+}
+
+export function toolPath(slug: Record<Locale, string>, locale: Locale): string {
+	return `${TOOLS_ROUTE[locale]}/${slug[locale]}`;
 }

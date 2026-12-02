@@ -18,6 +18,8 @@
 import { FREE_FAQ, HOME_FAQ, HUB_FAQ, STAFF_FAQ, UPDATES_FAQ } from './faq.js';
 import { RELEASES } from '../articles/releases.js';
 import { BLOG, blogSlug } from '../articles/blog.js';
+import { ALTERNATIVES, COMPARE_FAQ } from '../comparisons/data.js';
+import { TOOLS } from '../tools/data.js';
 // Les pages de la console, telles que `scripts/fetch-features.mjs` les écrit
 // avant le build : le JSON-LD de chaque article en sort.
 import featurePages from '../data/feature-pages.json' with { type: 'json' };
@@ -34,7 +36,18 @@ const PATHS = {
   updates: { fr: '/nouveautes', en: '/en/whats-new' },
   blog: { fr: '/blog', en: '/en/blog' },
   hub: { fr: '/fonctionnalites', en: '/en/features' },
+  compare: { fr: '/comparatif', en: '/en/compare' },
+  tools: { fr: '/outils', en: '/en/tools' },
+  about: { fr: '/a-propos', en: '/en/about' },
 };
+
+/** Comme `alternativePath` (`i18n/routes.ts`). */
+const alternativeUrl = (/** @type {string} */ slug, /** @type {'fr' | 'en'} */ locale) =>
+  `${SITE}${locale === 'en' ? `/en/alternatives/${slug}` : `/alternatives/${slug}`}`;
+
+/** Comme `toolPath` (`i18n/routes.ts`). */
+const toolUrl = (/** @type {{ fr: string, en: string }} */ slug, /** @type {'fr' | 'en'} */ locale) =>
+  `${SITE}${PATHS.tools[locale]}/${slug[locale]}`;
 
 /** Comme `featurePath` (`i18n/routes.ts`). */
 const featureUrl = (/** @type {{ fr: string, en: string }} */ slug, /** @type {'fr' | 'en'} */ locale) =>
@@ -89,6 +102,20 @@ const TEXT = {
     updatesName: 'Les notes de version de Kotbo',
     blog: 'Blog',
     blogName: 'Le blog de Kotbo',
+    compare: 'Comparatif',
+    compareName: 'Comparatif des bots Discord : Kotbo face aux autres',
+    tools: 'Outils gratuits',
+    toolsName: 'Outils Discord gratuits en ligne',
+    about: 'À propos',
+    aboutName: 'À propos de Kotbo, son équipe et son hébergement européen',
+    aboutDescription:
+      'Kotbo est conçu en France par Elouan Passereau (Klaynight) et Nathan Rontey, hébergé dans l’Union européenne, conforme au RGPD et sans aucun traceur.',
+    videoName: 'Kotbo en 20 secondes : bot Discord et dashboard',
+    videoDescription:
+      'Présentation vidéo du bot Discord français Kotbo et de son dashboard web : modération, tickets, niveaux, gestion du staff et serveur MCP.',
+    freeOffer: 'Offre gratuite sans limite de durée',
+    plusMonthlyOffer: 'Offre Plus mensuelle (HT, toutes tailles de serveur)',
+    plusYearlyOffer: 'Offre Plus annuelle (HT, soit 2,50 €/mois)',
   },
   en: {
     appDescription:
@@ -119,6 +146,20 @@ const TEXT = {
     updatesName: 'Kotbo release notes',
     blog: 'Blog',
     blogName: 'The Kotbo blog',
+    compare: 'Compare',
+    compareName: 'Discord bot comparison: Kotbo vs alternatives',
+    tools: 'Free tools',
+    toolsName: 'Free online Discord tools',
+    about: 'About',
+    aboutName: 'About Kotbo, the team and European hosting',
+    aboutDescription:
+      'Kotbo is built in France by Elouan Passereau (Klaynight) and Nathan Rontey, hosted in the European Union, GDPR compliant with zero site trackers.',
+    videoName: 'Kotbo in 20 seconds: Discord bot and web dashboard',
+    videoDescription:
+      'Short overview of the Kotbo Discord bot and web dashboard: moderation, tickets, levels, staff management and MCP server.',
+    freeOffer: 'Free plan with no time limit',
+    plusMonthlyOffer: 'Plus monthly plan (excl. VAT, all server sizes)',
+    plusYearlyOffer: 'Plus yearly plan (excl. VAT, €2.50/month)',
   },
 };
 
@@ -131,9 +172,17 @@ function organization(locale) {
     url: `${SITE}/`,
     logo: { '@type': 'ImageObject', url: `${SITE}/icon-512.png`, width: 512, height: 512 },
     email: 'contact@kotbo.fr',
-    areaServed: 'FR',
     knowsLanguage: [LANG.fr, LANG.en],
-    sameAs: ['https://top.gg/bot/1481651387317354598', 'https://kotbo.fr/docs/'],
+    founder: [
+      { '@type': 'Person', name: 'Elouan Passereau', alternateName: 'Klaynight', url: 'https://klaynight.fr/' },
+      { '@type': 'Person', name: 'Nathan Rontey', url: 'https://nathaan.me/' },
+    ],
+    sameAs: [
+      'https://top.gg/bot/1481651387317354598',
+      'https://github.com/Kotbo-Bot/Kotbo',
+      'https://github.com/Kotbo-Bot',
+      'https://aegisai.kotbo.fr',
+    ],
     alternateName: ALTERNATE_NAMES,
     inLanguage: LANG[locale],
   };
@@ -142,6 +191,7 @@ function organization(locale) {
 /** @param {'fr' | 'en'} locale */
 function software(locale) {
   const t = TEXT[locale];
+  const priceUrl = `${SITE}${PATHS.home[locale]}#prix`;
   return {
     '@type': 'SoftwareApplication',
     '@id': APP_ID,
@@ -154,16 +204,31 @@ function software(locale) {
     inLanguage: [LANG.fr, LANG.en],
     image: `${SITE}/og-image.png`,
     featureList: t.features,
-    // L'offre gratuite et l'offre Plus de `v3/Price.svelte`, prix mensuel
-    // hors taxes : les modifier ensemble.
-    offers: {
-      '@type': 'AggregateOffer',
-      priceCurrency: 'EUR',
-      lowPrice: '0',
-      highPrice: '5.00',
-      offerCount: 2,
-      url: `${SITE}${PATHS.home[locale]}#prix`,
-    },
+    softwareHelp: { '@type': 'CreativeWork', url: `${SITE}/docs/` },
+    releaseNotes: `${SITE}${PATHS.updates[locale]}`,
+    // L'offre gratuite et l'offre Plus de `v3/Price.svelte`, prix hors taxes :
+    // les modifier ensemble.
+    offers: [
+      { '@type': 'Offer', name: t.freeOffer, price: '0', priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url: priceUrl },
+      {
+        '@type': 'Offer',
+        name: t.plusMonthlyOffer,
+        price: '5.00',
+        priceCurrency: 'EUR',
+        priceSpecification: { '@type': 'UnitPriceSpecification', price: '5.00', priceCurrency: 'EUR', billingDuration: 1, unitCode: 'MON' },
+        availability: 'https://schema.org/InStock',
+        url: priceUrl,
+      },
+      {
+        '@type': 'Offer',
+        name: t.plusYearlyOffer,
+        price: '30.00',
+        priceCurrency: 'EUR',
+        priceSpecification: { '@type': 'UnitPriceSpecification', price: '30.00', priceCurrency: 'EUR', billingDuration: 1, unitCode: 'ANN' },
+        availability: 'https://schema.org/InStock',
+        url: priceUrl,
+      },
+    ],
     publisher: { '@id': ORG_ID },
     alternateName: ALTERNATE_NAMES,
   };
@@ -186,6 +251,7 @@ function faqPage(items, url, locale) {
 
 /** @param {'fr' | 'en'} locale */
 export function homeJsonLd(locale) {
+  const t = TEXT[locale];
   const url = `${SITE}${PATHS.home[locale]}`;
   return {
     '@context': 'https://schema.org',
@@ -200,6 +266,18 @@ export function homeJsonLd(locale) {
         publisher: { '@id': ORG_ID },
       },
       software(locale),
+      {
+        '@type': 'VideoObject',
+        '@id': `${url}#video`,
+        name: t.videoName,
+        description: t.videoDescription,
+        thumbnailUrl: `${SITE}/media/kotbo-film-${locale}-poster.jpg`,
+        embedUrl: 'https://player.vimeo.com/video/1235376117',
+        duration: 'PT20S',
+        uploadDate: '2026-10-14',
+        inLanguage: LANG[locale],
+        publisher: { '@id': ORG_ID },
+      },
       faqPage(HOME_FAQ[locale], url, locale),
     ],
   };
@@ -377,6 +455,16 @@ export function blogJsonLd(locale) {
   };
 }
 
+/** @param {string} author @param {'fr' | 'en'} locale */
+function blogAuthor(author, locale) {
+  if (author === 'Kotbo') return { '@id': ORG_ID };
+  const url = `${SITE}${PATHS.about[locale]}`;
+  if (author === 'Klaynight') {
+    return { '@type': 'Person', name: 'Elouan Passereau', alternateName: 'Klaynight', url, sameAs: ['https://klaynight.fr/'] };
+  }
+  return { '@type': 'Person', name: author, url };
+}
+
 /**
  * Un billet du blog, signé de son auteur et daté. Un guide signé « Kotbo »
  * l'est par l'organisation, pas par une personne.
@@ -389,6 +477,7 @@ export function blogPostJsonLd(slug, locale) {
   const text = post.text[locale];
   const url = blogUrl(post, locale);
   const hub = `${SITE}${PATHS.blog[locale]}`;
+  const stepSection = text.sections.find((s) => Array.isArray(s.steps) && s.steps.length > 0);
   return {
     '@context': 'https://schema.org',
     '@graph': [
@@ -398,7 +487,8 @@ export function blogPostJsonLd(slug, locale) {
         ...article(locale, { url, name: text.h1, headline: text.h1, description: text.description, image: `/blog/covers/${blogSlug(post, 'fr')}-${locale}.png` }),
         '@type': 'BlogPosting',
         datePublished: post.date,
-        author: post.author === 'Kotbo' ? { '@id': ORG_ID } : { '@type': 'Person', name: post.author, url: hub },
+        dateModified: post.updated ?? post.date,
+        author: blogAuthor(post.author, locale),
         isPartOf: { '@id': `${hub}#collection` },
         breadcrumb: {
           '@type': 'BreadcrumbList',
@@ -409,6 +499,23 @@ export function blogPostJsonLd(slug, locale) {
           ],
         },
       },
+      ...(stepSection
+        ? [
+            {
+              '@type': 'HowTo',
+              '@id': `${url}#howto`,
+              name: stepSection.h2,
+              description: stepSection.body,
+              inLanguage: LANG[locale],
+              step: (stepSection.steps ?? []).map((step, i) => ({
+                '@type': 'HowToStep',
+                position: i + 1,
+                name: step.title,
+                text: step.body,
+              })),
+            },
+          ]
+        : []),
       ...(text.faq?.length ? [faqPage(text.faq, url, locale)] : []),
     ],
   };
@@ -488,6 +595,197 @@ export function jsonLdString(/** @type {object} */ data) {
   return JSON.stringify(data).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
 }
 
+/**
+ * Hub comparatif (`/comparatif`, `/en/compare`).
+ * @param {'fr' | 'en'} locale
+ */
+export function compareHubJsonLd(locale) {
+  const t = TEXT[locale];
+  const url = `${SITE}${PATHS.compare[locale]}`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      organization(locale),
+      software(locale),
+      {
+        '@type': 'CollectionPage',
+        '@id': `${url}#collection`,
+        url,
+        name: t.compareName,
+        inLanguage: LANG[locale],
+        isPartOf: { '@id': SITE_ID },
+        about: { '@id': APP_ID },
+        breadcrumb: {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: t.home, item: `${SITE}${PATHS.home[locale]}` },
+            { '@type': 'ListItem', position: 2, name: t.compare, item: url },
+          ],
+        },
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: ALTERNATIVES.map((alt, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: `Kotbo vs ${alt.competitor}`,
+            url: alternativeUrl(alt.slug, locale),
+          })),
+        },
+      },
+      faqPage(COMPARE_FAQ[locale], url, locale),
+    ],
+  };
+}
+
+/**
+ * Page alternative (`/alternatives/<slug>`, `/en/alternatives/<slug>`).
+ * @param {string} slug @param {'fr' | 'en'} locale
+ */
+export function alternativeJsonLd(slug, locale) {
+  const alt = ALTERNATIVES.find((a) => a.slug === slug);
+  if (!alt) return undefined;
+  const t = TEXT[locale];
+  const text = alt.text[locale];
+  const url = alternativeUrl(slug, locale);
+  const hub = `${SITE}${PATHS.compare[locale]}`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      organization(locale),
+      software(locale),
+      {
+        ...article(locale, { url, name: `Kotbo vs ${alt.competitor}`, headline: text.h1, description: text.description }),
+        isPartOf: { '@id': `${hub}#collection` },
+        breadcrumb: {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: t.home, item: `${SITE}${PATHS.home[locale]}` },
+            { '@type': 'ListItem', position: 2, name: t.compare, item: hub },
+            { '@type': 'ListItem', position: 3, name: `Kotbo vs ${alt.competitor}`, item: url },
+          ],
+        },
+      },
+      ...(text.faq?.length ? [faqPage(text.faq, url, locale)] : []),
+    ],
+  };
+}
+
+/**
+ * Hub des outils gratuits (`/outils`, `/en/tools`).
+ * @param {'fr' | 'en'} locale
+ */
+export function toolsHubJsonLd(locale) {
+  const t = TEXT[locale];
+  const url = `${SITE}${PATHS.tools[locale]}`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      organization(locale),
+      software(locale),
+      {
+        '@type': 'CollectionPage',
+        '@id': `${url}#collection`,
+        url,
+        name: t.toolsName,
+        inLanguage: LANG[locale],
+        isPartOf: { '@id': SITE_ID },
+        about: { '@id': APP_ID },
+        breadcrumb: {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: t.home, item: `${SITE}${PATHS.home[locale]}` },
+            { '@type': 'ListItem', position: 2, name: t.tools, item: url },
+          ],
+        },
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: TOOLS.map((tool, i) => ({
+            '@type': 'ListItem',
+            position: i + 1,
+            name: tool.text[locale].name,
+            url: toolUrl(tool.slug, locale),
+          })),
+        },
+      },
+    ],
+  };
+}
+
+/**
+ * Un outil gratuit Discord (`/outils/<slug>`, `/en/tools/<slug>`).
+ * @param {string} slug @param {'fr' | 'en'} locale
+ */
+export function toolJsonLd(slug, locale) {
+  const tool = TOOLS.find((item) => item.slug[locale] === slug);
+  if (!tool) return undefined;
+  const t = TEXT[locale];
+  const text = tool.text[locale];
+  const url = toolUrl(tool.slug, locale);
+  const hub = `${SITE}${PATHS.tools[locale]}`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      organization(locale),
+      {
+        '@type': 'WebApplication',
+        '@id': `${url}#app`,
+        name: text.name,
+        url,
+        description: text.description,
+        applicationCategory: 'UtilitiesApplication',
+        operatingSystem: 'Any',
+        browserRequirements: 'Requires JavaScript',
+        inLanguage: LANG[locale],
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+        publisher: { '@id': ORG_ID },
+        breadcrumb: {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: t.home, item: `${SITE}${PATHS.home[locale]}` },
+            { '@type': 'ListItem', position: 2, name: t.tools, item: hub },
+            { '@type': 'ListItem', position: 3, name: text.name, item: url },
+          ],
+        },
+      },
+      ...(text.faq?.length ? [faqPage(text.faq, url, locale)] : []),
+    ],
+  };
+}
+
+/**
+ * Page À propos (`/a-propos`, `/en/about`).
+ * @param {'fr' | 'en'} locale
+ */
+export function aboutJsonLd(locale) {
+  const t = TEXT[locale];
+  const url = `${SITE}${PATHS.about[locale]}`;
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      organization(locale),
+      software(locale),
+      {
+        '@type': 'AboutPage',
+        '@id': `${url}#about`,
+        url,
+        name: t.aboutName,
+        description: t.aboutDescription,
+        inLanguage: LANG[locale],
+        isPartOf: { '@id': SITE_ID },
+        mainEntity: { '@id': ORG_ID },
+        breadcrumb: {
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: t.home, item: `${SITE}${PATHS.home[locale]}` },
+            { '@type': 'ListItem', position: 2, name: t.about, item: url },
+          ],
+        },
+      },
+    ],
+  };
+}
+
 /** Tous les JSON-LD que le site peut servir, pour la CSP. */
 export function allJsonLd() {
   return /** @type {const} */ (['fr', 'en']).flatMap((locale) => [
@@ -499,5 +797,10 @@ export function allJsonLd() {
     ...BLOG.map((b) => /** @type {object} */ (blogPostJsonLd(blogSlug(b, locale), locale))),
     hubJsonLd(locale),
     ...FEATURE_PAGES.map((p) => /** @type {object} */ (featureJsonLd(p.key, locale))),
+    compareHubJsonLd(locale),
+    ...ALTERNATIVES.map((a) => /** @type {object} */ (alternativeJsonLd(a.slug, locale))),
+    toolsHubJsonLd(locale),
+    ...TOOLS.map((item) => /** @type {object} */ (toolJsonLd(item.slug[locale], locale))),
+    aboutJsonLd(locale),
   ]);
 }
