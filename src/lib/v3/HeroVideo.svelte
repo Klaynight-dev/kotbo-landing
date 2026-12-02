@@ -27,7 +27,8 @@
     fr: { title: 'Kotbo en 20 secondes', pause: 'Mettre le film en pause', play: 'Lancer le film', mute: 'Couper le son', unmute: 'Activer le son', volume: 'Volume' },
     en: { title: 'Kotbo in 20 seconds', pause: 'Pause the film', play: 'Play the film', mute: 'Mute', unmute: 'Turn sound on', volume: 'Volume' },
   };
-  const t = $derived(TEXT[getLocale()]);
+  const locale = $derived(getLocale());
+  const t = $derived(TEXT[locale]);
 
   let frame = $state<HTMLIFrameElement | null>(null);
   let ready = $state(false);
@@ -105,8 +106,15 @@
 
 <figure class="group relative overflow-hidden rounded-2xl border border-line-2 bg-night-2 shadow-[0_30px_80px_-30px_rgba(0,0,0,0.8)]">
   <div class="relative aspect-video">
-    <div aria-hidden="true" class="absolute inset-0 grid place-items-center transition-opacity duration-500 {ready ? 'opacity-0' : 'opacity-100'}">
-      <img src="{base}/favicon.svg" alt="" width="56" height="56" class="h-14 w-14 rounded-2xl opacity-60" />
+    <div aria-hidden="true" class="absolute inset-0 transition-opacity duration-500 {ready ? 'opacity-0' : 'opacity-100'}">
+      <img
+        src="{base}/media/kotbo-film-{locale}-poster.jpg"
+        alt={t.title}
+        width="1280"
+        height="720"
+        fetchpriority="high"
+        class="h-full w-full object-cover"
+      />
     </div>
     <iframe
       bind:this={frame}

@@ -5,9 +5,10 @@
 	"type": "module",
 	"scripts": {
 		"dev": "vite dev",
-		"build": "node scripts/fetch-features.mjs && vite build",
+		"build": "node scripts/fetch-features.mjs && node scripts/fetch-stats.mjs && vite build",
 		"build:offline": "FEATURE_PAGES_OFFLINE=1 vite build",
 		"fetch-features": "node scripts/fetch-features.mjs",
+		"fetch-stats": "node scripts/fetch-stats.mjs",
 		"render:covers": "node scripts/render-covers.mjs",
 		"preview": "vite preview",
 		"prepare": "svelte-kit sync || echo ''",

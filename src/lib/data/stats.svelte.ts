@@ -12,6 +12,7 @@
 import { browser } from '$app/environment';
 import { base } from '$app/paths';
 import { STATS_ENDPOINT } from '$lib/product';
+import snapshot from './stats-snapshot.json';
 
 export interface ServerStats {
   name: string;
@@ -39,8 +40,24 @@ export interface Stats {
   servers: ServerStats[];
 }
 
-let status = $state<'loading' | 'ready' | 'error'>('loading');
-let data = $state<Stats | null>(null);
+const rawSnapshot = snapshot as Stats;
+const hasSnapshot = Number(rawSnapshot?.totalGuilds) > 0;
+const initialData: Stats | null = hasSnapshot
+  ? {
+      totalGuilds: Number(rawSnapshot.totalGuilds),
+      totalUsers: Number(rawSnapshot.totalUsers) || 0,
+      bots: Array.isArray(rawSnapshot.bots) ? rawSnapshot.bots : [],
+      servers: Array.isArray(rawSnapshot.servers)
+        ? rawSnapshot.servers.map((s) => ({
+            ...s,
+            iconUrl: s.iconUrl.startsWith('/') ? `${base}${s.iconUrl}` : s.iconUrl,
+          }))
+        : [],
+    }
+  : null;
+
+let status = $state<'loading' | 'ready' | 'error'>(initialData ? 'ready' : 'loading');
+let data = $state<Stats | null>(initialData);
 let pending: Promise<void> | null = null;
 
 /**
@@ -92,8 +109,10 @@ async function fetchStats(): Promise<void> {
     data = next;
     status = 'ready';
   } catch {
-    data = null;
-    status = 'error';
+    if (!initialData) {
+      data = null;
+      status = 'error';
+    }
   }
 }
 

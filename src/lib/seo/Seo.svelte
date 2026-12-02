@@ -26,13 +26,31 @@
     /** Chemin de la page, `/` pour l'accueil. Sert à l'URL canonique. */
     path: string;
     robots?: string;
+    /** Type Open Graph : `article` pour billets, guides et notes de version. */
+    ogType?: 'website' | 'article';
+    publishedTime?: string;
+    modifiedTime?: string;
+    author?: string;
+    themeColor?: string;
     /** Données structurées de la page, construites par `jsonld.js`. */
     jsonLd?: object;
     /** Chemin d'une image 1200 × 630 propre à la page (`/blog/covers/…`) ; l'image du site par défaut. */
     image?: string;
   }
 
-  let { title, description, path, robots = 'index, follow, max-image-preview:large', jsonLd, image }: Props = $props();
+  let {
+    title,
+    description,
+    path,
+    robots = 'index, follow, max-image-preview:large',
+    ogType = 'website',
+    publishedTime,
+    modifiedTime,
+    author,
+    themeColor = '#4f46e5',
+    jsonLd,
+    image,
+  }: Props = $props();
 
   const TEXT = {
     fr: {
@@ -47,8 +65,6 @@
     },
   };
 
-  /** Indigo de Kotbo (DESIGN.md) : la barre latérale de l'embed Discord. */
-  const THEME_COLOR = '#4f46e5';
   const IMAGE = $derived(`${SITE_URL}${image ?? '/og-image.png'}`);
 
   const t = $derived(TEXT[getLocale()]);
@@ -72,10 +88,19 @@
   {/if}
   <link rel="alternate" type="application/rss+xml" title={t.rssBlog} href="{SITE_URL}{BLOG_RSS_ROUTE[getLocale()]}" />
   <link rel="alternate" type="application/rss+xml" title={t.rssUpdates} href="{SITE_URL}{UPDATES_RSS_ROUTE[getLocale()]}" />
-  <meta name="theme-color" content={THEME_COLOR} />
+  <meta name="theme-color" content={themeColor} />
 
   <meta property="og:site_name" content="Kotbo" />
-  <meta property="og:type" content="website" />
+  <meta property="og:type" content={ogType} />
+  {#if ogType === 'article' && publishedTime}
+    <meta property="article:published_time" content={publishedTime} />
+  {/if}
+  {#if ogType === 'article' && (modifiedTime || publishedTime)}
+    <meta property="article:modified_time" content={modifiedTime ?? publishedTime} />
+  {/if}
+  {#if ogType === 'article' && author}
+    <meta property="article:author" content={author} />
+  {/if}
   <meta property="og:locale" content={ogLocale} />
   <meta property="og:locale:alternate" content={ogAlternate} />
   <meta property="og:url" content={url} />
