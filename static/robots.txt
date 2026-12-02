@@ -20,4 +20,6 @@ User-agent: meta-externalagent
 User-agent: CCBot
 Allow: /
 
+# Guides pour assistants IA : https://kotbo.fr/llms.txt et https://kotbo.fr/llms-full.txt
 Sitemap: https://kotbo.fr/sitemap.xml
+Sitemap: https://kotbo.fr/docs/sitemap-index.xml

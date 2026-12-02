@@ -63,6 +63,12 @@ jobs:
       - name: Merge docs into site
         run: mkdir -p build/docs && cp -r _docs/dist/. build/docs/
 
+      - name: Prepare IndexNow key file
+        if: env.INDEXNOW_KEY != ''
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: printf '%s\n' "$INDEXNOW_KEY" > "build/${INDEXNOW_KEY}.txt"
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -78,3 +84,15 @@ jobs:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Notify IndexNow
+        if: env.INDEXNOW_KEY != ''
+        continue-on-error: true
+        env:
+          INDEXNOW_KEY: ${{ secrets.INDEXNOW_KEY }}
+        run: |
+          SITEMAP_URL="https://kotbo.fr/sitemap.xml"
+          URLS=$(curl -fsSL "$SITEMAP_URL" | grep -oE '<loc>[^<]+</loc>' | sed -E 's/<\/?loc>//g' | jq -R . | jq -s .)
+          curl -fsS -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            -d "{\"host\":\"kotbo.fr\",\"key\":\"${INDEXNOW_KEY}\",\"keyLocation\":\"https://kotbo.fr/${INDEXNOW_KEY}.txt\",\"urlList\":${URLS}}"
