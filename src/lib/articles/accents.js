@@ -51,7 +51,7 @@ export function themeOf(accent) {
 /** La famille de chaque module du registre. */
 const FAMILY = {
   security: ['automod', 'raid_protection', 'double_accounts', 'security_verification', 'sanctions', 'ban_appeals', 'logs', 'nickname_moderation', 'codepolice'],
-  community: ['giveaways', 'leveling', 'reputation', 'prestige', 'clans', 'seasons', 'drops', 'quests', 'fun', 'economy', 'marketplace', 'events', 'starboard', 'suggestions', 'daily_algo'],
+  community: ['giveaways', 'leveling', 'reputation', 'prestige', 'clans', 'seasons', 'drops', 'quests', 'fun', 'economy', 'marketplace', 'events', 'starboard', 'suggestions', 'daily_algo', 'birthdays'],
   welcome: ['welcome_goodbye', 'reaction_roles', 'regulation', 'custom_forms', 'auto_thread', 'bump_reminder'],
   staff: ['recruitment', 'tutoring', 'staff_roles', 'staff_server', 'polls', 'meetings', 'absences', 'evaluations', 'discipline', 'staff_directory'],
   tools: ['tickets', 'embed_builder', 'campaigns', 'news', 'social_networks', 'twitch', 'youtube', 'channel_links', 'site', 'site_wiki', 'site_blog', 'settings', 'analytics', 'channel_health', 'members', 'workflows'],

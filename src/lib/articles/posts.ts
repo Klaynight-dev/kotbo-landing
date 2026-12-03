@@ -32,6 +32,10 @@ export interface Post {
 	date?: string;
 	/** Pour un billet : les modules qu'il couvre, d'où la page fonctionnalité le propose en lecture. */
 	modules?: string[];
+	/** Clé de couverture dans `static/blog/covers/<cover>-<locale>.png`. */
+	cover?: string;
+	/** Dossier thématique auquel le billet appartient. */
+	series?: string;
 	text: Record<Locale, { name: string; h1: string; description: string; minutes: number }>;
 }
 
@@ -117,6 +121,8 @@ export const BLOG_POSTS: Post[] = BLOG.map((b) => {
 		pinned: false,
 		date: b.date,
 		modules: b.modules,
+		cover: blogSlug(b, 'fr'),
+		series: b.series,
 		text: { fr: text('fr'), en: text('en') },
 	};
 });
@@ -130,6 +136,7 @@ export const POSTS: Post[] = [
 		path: { fr: featurePath(f.slug, 'fr'), en: featurePath(f.slug, 'en') },
 		icon: featureIcon(f.key),
 		pinned: false,
+		cover: `feature-${f.key}`,
 		text: {
 			fr: { name: f.text.fr.name, h1: f.text.fr.h1, description: f.text.fr.description, minutes: readingMinutes(f.text.fr.lead, f.text.fr.sections, f.text.fr.faq) },
 			en: { name: f.text.en.name, h1: f.text.en.h1, description: f.text.en.description, minutes: readingMinutes(f.text.en.lead, f.text.en.sections, f.text.en.faq) },

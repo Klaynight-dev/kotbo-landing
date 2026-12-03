@@ -34,6 +34,7 @@ const ICONS: Record<string, string> = {
 	marketplace: 'rpg_shop',
 	quests: 'rpg_daily',
 	reputation: 'star',
+	birthdays: 'cal',
 	fun: 'fire',
 	daily_algo: 'fire',
 	tickets: 'ticket',

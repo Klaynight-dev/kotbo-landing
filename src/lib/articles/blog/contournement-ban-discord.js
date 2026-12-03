@@ -5,6 +5,7 @@ export default {
   author: 'Kotbo',
   /** Le module du registre que le billet couvre (clé de MODULE_REGISTRY), pour mémoire. */
   modules: ['double_accounts', 'sanctions', 'ban_appeals'],
+  series: 'alts',
   text: {
     fr: {
       title: 'Contournement de ban Discord : empêcher le retour',

@@ -45,6 +45,8 @@ export interface ArticleSection {
 	commands?: { name: string; body: string }[];
 	/** Tableau récapitulatif HTML structuré. */
 	table?: ArticleTable;
+	/** Liens internes affichés sous la section. */
+	links?: { href: string; label: string }[];
 	/** L'écran du dashboard qui suit le texte. */
 	figure?: { screen: 'staff' | 'sanctions' | 'tickets' | 'members'; caption: string };
 }
