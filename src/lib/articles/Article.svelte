@@ -29,6 +29,7 @@
   import ForumBar, { type Forum } from './ForumBar.svelte';
   import PostList from './PostList.svelte';
   import { BLOG_POSTS, POSTS, RELEASE_POSTS, relatedTo } from './posts';
+  import { SERIES } from './series.js';
   import type { ArticleSection } from './staff';
 
   type Screen = NonNullable<ArticleSection['figure']>['screen'];
@@ -68,6 +69,13 @@
       demo: 'Fouiller la démo du dashboard',
       tldr: 'En bref',
       toc: 'Sur cette page',
+      further: 'Pour aller plus loin',
+      copyLink: 'Copier le lien',
+      copied: 'Lien copié',
+      seriesPrefix: 'Dossier :',
+      prevPost: 'Billet précédent',
+      nextPost: 'Billet suivant',
+      postNav: 'Navigation entre les billets',
       coverAlt: 'Aperçu de l’interface Kotbo :',
       faq: 'Questions fréquentes',
       related: 'À lire aussi',
@@ -81,6 +89,13 @@
       demo: 'Dig through the dashboard demo',
       tldr: 'In short',
       toc: 'On this page',
+      further: 'Go further',
+      copyLink: 'Copy link',
+      copied: 'Link copied',
+      seriesPrefix: 'Series:',
+      prevPost: 'Previous post',
+      nextPost: 'Next post',
+      postNav: 'Post navigation',
       coverAlt: 'Kotbo interface preview:',
       faq: 'Frequently asked questions',
       related: 'Read next',
@@ -101,6 +116,57 @@
   const guides = $derived(pool === POSTS ? BLOG_POSTS.filter((p) => p.modules?.includes(postKey)) : []);
   const related = $derived([...guides, ...relatedTo(postKey, 3, pool)].slice(0, 3));
   const accent = $derived(post.accent);
+  const isBlog = $derived(BLOG_POSTS.some((p) => p.key === postKey));
+  const seriesMeta = $derived(isBlog && post.series ? SERIES[post.series as keyof typeof SERIES]?.[locale] : undefined);
+  const seriesPosts = $derived(
+    isBlog && post.series
+      ? BLOG_POSTS.filter((p) => p.series === post.series).sort((a, b) => (a.date ?? '').localeCompare(b.date ?? ''))
+      : [],
+  );
+  const datedBlogs = $derived(
+    isBlog ? [...BLOG_POSTS].filter((p) => p.date).sort((a, b) => (a.date ?? '').localeCompare(b.date ?? '')) : [],
+  );
+  const blogIndex = $derived(datedBlogs.findIndex((p) => p.key === postKey));
+  const prevBlog = $derived(blogIndex > 0 ? datedBlogs[blogIndex - 1] : undefined);
+  const nextBlog = $derived(blogIndex >= 0 && blogIndex < datedBlogs.length - 1 ? datedBlogs[blogIndex + 1] : undefined);
+
+  let copied = $state(false);
+  let copyTimer: ReturnType<typeof setTimeout> | undefined;
+  async function copyUrl() {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      copied = true;
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => (copied = false), 2500);
+    } catch {
+      /* Presse-papiers indisponible. */
+    }
+  }
+
+  let activeId = $state('section-1');
+  $effect(() => {
+    postKey;
+    sections;
+    activeId = sections.length ? 'section-1' : '';
+    if (typeof IntersectionObserver === 'undefined') return;
+    const ids = [...sections.map((_, i) => `section-${i + 1}`), ...(faq.length ? ['faq'] : [])];
+    const els = ids.map((id) => document.getElementById(id)).filter((el): el is HTMLElement => el !== null);
+    if (!els.length) return;
+    const visible = new Set<string>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target.id);
+          else visible.delete(entry.target.id);
+        }
+        const first = ids.find((id) => visible.has(id));
+        if (first) activeId = first;
+      },
+      { rootMargin: '-18% 0px -65% 0px', threshold: 0 },
+    );
+    for (const el of els) io.observe(el);
+    return () => io.disconnect();
+  });
 
   /**
    * Une étape s'allume quand elle arrive à l'écran (pastille remplie, texte
@@ -129,6 +195,7 @@
   const coverPath = $derived(cover ? `/blog/covers/${cover}-${locale}.png` : undefined);
   let coverMissing = $state(false);
   let coverPlaying = $state(false);
+  let coverImg = $state<HTMLImageElement>();
   let coverVideo = $state<HTMLVideoElement>();
   // L'animation ne se lance que si le visiteur n'a pas demandé moins de mouvement ; sans JS, l'image fixe reste.
   $effect(() => {
@@ -136,6 +203,17 @@
     coverPath;
     coverMissing = false;
     coverPlaying = false;
+  });
+  $effect(() => {
+    const el = coverImg;
+    if (!el) return;
+    if (el.complete && el.naturalWidth === 0) {
+      coverMissing = true;
+      return;
+    }
+    const onError = () => (coverMissing = true);
+    el.addEventListener('error', onError);
+    return () => el.removeEventListener('error', onError);
   });
   $effect(() => {
     if (!coverVideo || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -170,12 +248,21 @@
     <header class="mx-auto max-w-7xl px-4 pt-12 sm:px-6 lg:pt-16">
       <div class="max-w-4xl">
         <!-- La ligne d'auteur d'un message Discord. -->
-        <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-fog">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-fog">
           <img src="{base}/favicon.svg" alt="" width="28" height="28" class="h-7 w-7 rounded-full ring-2 ring-[var(--accent)]" />
           <span class="font-semibold text-ink">{author ?? t.author}</span>
           {#if published}<time datetime={date}>{published}</time>{/if}
           <span>{t.minutes(post.text[locale].minutes)}</span>
-        </p>
+          <button
+            type="button"
+            onclick={copyUrl}
+            class="tf-press inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line-2 bg-night-2 px-3.5 text-xs font-semibold text-mist transition-colors hover:border-ink/40 hover:text-ink"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" /><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" /></svg>
+            <span>{copied ? t.copied : t.copyLink}</span>
+          </button>
+          <span class="sr-only" aria-live="polite">{copied ? t.copied : ''}</span>
+        </div>
         <h1 id="article-title" class="mt-5 text-balance font-display text-4xl font-black leading-[1.02] tracking-[-0.02em] text-ink sm:text-5xl lg:text-6xl">{h1}</h1>
         <p class="mt-6 max-w-2xl text-lg leading-relaxed text-mist sm:text-xl">{lead}</p>
         <div class="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
@@ -193,7 +280,7 @@
       <!-- Une maquette de l'interface, dans le style des bannières de mise à jour. L'image fixe est la page de départ ; la vidéo la remplace une fois lancée. -->
       <div class="mx-auto max-w-7xl px-4 pt-12 sm:px-6">
         <div class="tf-card relative w-full max-w-4xl overflow-hidden">
-          <img src="{base}{coverPath}" alt="{t.coverAlt} {h1}" width="1200" height="630" fetchpriority="high" class="block h-auto w-full" onerror={() => (coverMissing = true)} />
+          <img bind:this={coverImg} src="{base}{coverPath}" alt="{t.coverAlt} {h1}" width="1200" height="630" fetchpriority="high" class="block h-auto w-full" />
           <video
             bind:this={coverVideo}
             muted
@@ -217,11 +304,35 @@
 
     <div class="mx-auto grid max-w-7xl gap-12 px-4 pb-20 pt-16 sm:px-6 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-20 lg:pb-28 lg:pt-24">
       <div class="min-w-0 max-w-3xl space-y-20">
-        {#if tldr}
-          <aside aria-label={t.tldr} class="rounded-2xl border border-line-2 bg-night-2 p-5 sm:p-6">
-            <p class="text-xs font-semibold uppercase tracking-wider text-glow">{t.tldr}</p>
-            <p class="mt-2 leading-relaxed text-ink">{tldr}</p>
-          </aside>
+        {#if tldr || sections.length > 1}
+          <div class="space-y-4">
+            {#if tldr}
+              <aside aria-label={t.tldr} class="rounded-2xl border border-line-2 bg-night-2 p-5 sm:p-6">
+                <p class="text-xs font-semibold uppercase tracking-wider text-glow">{t.tldr}</p>
+                <p class="mt-2 leading-relaxed text-ink">{tldr}</p>
+              </aside>
+            {/if}
+            {#if sections.length > 1}
+              <details class="mobile-toc rounded-2xl border border-line-2 bg-night-2 px-5 py-2 lg:hidden">
+                <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 font-display text-base font-bold text-ink">
+                  <span>{t.toc}</span>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" class="toc-chevron h-4 w-4 text-fog transition-transform" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6" /></svg>
+                </summary>
+                <ol class="mt-2 space-y-1 border-t border-line pb-2 pt-3 text-sm">
+                  {#each sections as section, i (section.h2)}
+                    <li>
+                      <a href="#section-{i + 1}" class="inline-flex min-h-10 items-center text-mist hover:text-ink">{section.h2}</a>
+                    </li>
+                  {/each}
+                  {#if faq.length}
+                    <li>
+                      <a href="#faq" class="inline-flex min-h-10 items-center text-mist hover:text-ink">{t.faq}</a>
+                    </li>
+                  {/if}
+                </ol>
+              </details>
+            {/if}
+          </div>
         {/if}
         {#each sections as section, i (section.h2)}
           <section id="section-{i + 1}" aria-labelledby="section-{i + 1}-title" class="scroll-mt-24">
@@ -315,6 +426,19 @@
                 {@render figure(section.figure.screen)}
               </figure>
             {/if}
+
+            {#if section.links?.length}
+              <aside aria-label={t.further} class="mt-8 border-t border-line pt-5">
+                <p class="text-sm font-semibold text-ink">{t.further}</p>
+                <ul class="mt-2 space-y-1">
+                  {#each section.links as link (link.href)}
+                    <li>
+                      <a href="{base}{link.href}" class="inline-flex min-h-11 items-center font-semibold text-glow underline decoration-glow/30 underline-offset-4 hover:decoration-glow">{link.label}</a>
+                    </li>
+                  {/each}
+                </ul>
+              </aside>
+            {/if}
           </section>
         {/each}
       </div>
@@ -325,15 +449,77 @@
           <p id="toc-title" class="text-sm font-semibold text-ink">{t.toc}</p>
           <ol class="mt-3 border-l border-line text-sm">
             {#each sections as section, i (section.h2)}
-              <li><a href="#section-{i + 1}" class="-ml-px block border-l border-transparent py-2 pl-4 leading-snug text-fog transition-colors hover:border-[var(--accent)] hover:text-ink">{section.h2}</a></li>
+              {@const id = `section-${i + 1}`}
+              {@const active = activeId === id}
+              <li>
+                <a
+                  href="#{id}"
+                  aria-current={active ? 'location' : undefined}
+                  class="-ml-px block border-l-2 py-2 pl-4 leading-snug transition-colors {active
+                    ? 'border-[color-mix(in_srgb,var(--accent)_75%,var(--color-ink))] font-semibold text-[color-mix(in_srgb,var(--accent)_50%,var(--color-ink))]'
+                    : 'border-transparent text-fog hover:border-[var(--accent)] hover:text-ink'}"
+                >{section.h2}</a>
+              </li>
             {/each}
             {#if faq.length}
-              <li><a href="#faq" class="-ml-px block border-l border-transparent py-2 pl-4 leading-snug text-fog transition-colors hover:border-ink hover:text-ink">{t.faq}</a></li>
+              {@const active = activeId === 'faq'}
+              <li>
+                <a
+                  href="#faq"
+                  aria-current={active ? 'location' : undefined}
+                  class="-ml-px block border-l-2 py-2 pl-4 leading-snug transition-colors {active
+                    ? 'border-[color-mix(in_srgb,var(--accent)_75%,var(--color-ink))] font-semibold text-[color-mix(in_srgb,var(--accent)_50%,var(--color-ink))]'
+                    : 'border-transparent text-fog hover:border-ink hover:text-ink'}"
+                >{t.faq}</a>
+              </li>
             {/if}
           </ol>
         </div>
       </nav>
     </div>
+
+    {#if seriesMeta && seriesPosts.length}
+      <div class="mx-auto max-w-7xl px-4 pb-12 sm:px-6">
+        <nav aria-labelledby="series-title" class="tf-card max-w-3xl p-6 sm:p-8">
+          <p id="series-title" class="font-display text-xl font-extrabold tracking-tight text-ink sm:text-2xl">{t.seriesPrefix} {seriesMeta.name}</p>
+          <p class="mt-2 text-fog">{seriesMeta.description}</p>
+          <ol class="mt-5 divide-y divide-line border-t border-line text-sm sm:text-base">
+            {#each seriesPosts as sp, idx (sp.key)}
+              {@const current = sp.key === postKey}
+              <li class="flex items-baseline gap-3 py-3">
+                <span class="w-6 shrink-0 font-mono text-xs text-fog">{String(idx + 1).padStart(2, '0')}</span>
+                {#if current}
+                  <span aria-current="page" class="font-semibold text-ink">{sp.text[locale].h1}</span>
+                {:else}
+                  <a href="{base}{sp.path[locale]}" class="font-medium text-mist underline decoration-line-2 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink">{sp.text[locale].h1}</a>
+                {/if}
+              </li>
+            {/each}
+          </ol>
+        </nav>
+      </div>
+    {/if}
+
+    {#if isBlog && (prevBlog || nextBlog)}
+      <nav aria-label={t.postNav} class="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:pb-20">
+        <div class="grid max-w-3xl gap-4 sm:grid-cols-2">
+          {#if prevBlog}
+            <a href="{base}{prevBlog.path[locale]}" class="tf-card group flex flex-col p-5 hover:border-line-2">
+              <span class="text-xs font-semibold text-fog">← {t.prevPost}</span>
+              <span class="mt-1.5 font-display text-base font-bold leading-snug text-ink group-hover:underline">{prevBlog.text[locale].h1}</span>
+            </a>
+          {:else}
+            <div></div>
+          {/if}
+          {#if nextBlog}
+            <a href="{base}{nextBlog.path[locale]}" class="tf-card group flex flex-col p-5 text-left hover:border-line-2 sm:text-right">
+              <span class="text-xs font-semibold text-fog">{t.nextPost} →</span>
+              <span class="mt-1.5 font-display text-base font-bold leading-snug text-ink group-hover:underline">{nextBlog.text[locale].h1}</span>
+            </a>
+          {/if}
+        </div>
+      </nav>
+    {/if}
   </article>
 
   {#if faq.length}
@@ -353,7 +539,7 @@
         <h2 id="related-title" class="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{t.related}</h2>
         <a href={forum?.href ?? `${base}${FEATURES_ROUTE[locale]}`} class="inline-flex min-h-11 items-center font-semibold text-ink underline decoration-ink/30 underline-offset-4 hover:decoration-ink">{forum?.all ?? t.all}</a>
       </div>
-      <div class="mt-8"><PostList posts={related} /></div>
+      <div class="mt-8"><PostList posts={related} covers /></div>
     </div>
   </nav>
 
@@ -387,5 +573,11 @@
   .step:global([data-in]) .num {
     background-color: var(--accent);
     color: #0b0a1c;
+  }
+  .mobile-toc[open] .toc-chevron {
+    transform: rotate(180deg);
+  }
+  .mobile-toc summary::-webkit-details-marker {
+    display: none;
   }
 </style>

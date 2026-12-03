@@ -76,12 +76,8 @@
     </div>
   </header>
 
-  <section aria-labelledby="list-title" class="mx-auto max-w-7xl px-4 pb-20 pt-16 sm:px-6 lg:pb-28 lg:pt-24">
-    <div class="flex flex-wrap items-baseline justify-between gap-2">
-      <h2 id="list-title" class="font-display text-3xl font-extrabold tracking-tight text-ink sm:text-4xl">{t.list}</h2>
-      <p class="text-sm text-fog">{t.count(ALL_POSTS.length)}</p>
-    </div>
-    <div class="mt-8"><BlogList posts={ALL_POSTS} /></div>
-  </section>
+  <div class="mx-auto max-w-7xl px-4 pb-20 sm:px-6 lg:pb-28">
+    <BlogList posts={ALL_POSTS} />
+  </div>
  </div>
 </Shell>
