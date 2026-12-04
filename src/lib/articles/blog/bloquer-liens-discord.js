@@ -4,6 +4,7 @@ export default {
   date: '2027-02-21',
   author: 'Kotbo',
   modules: ['automod'],
+  series: 'security',
   text: {
     fr: {
       title: 'Bloquer les liens sur Discord : invitations et liste blanche',

@@ -4,6 +4,7 @@ export default {
   date: '2027-03-02',
   author: 'Kotbo',
   modules: ['automod'],
+  series: 'security',
   text: {
     fr: {
       title: 'Spam de mentions Discord : stopper @everyone et pings',

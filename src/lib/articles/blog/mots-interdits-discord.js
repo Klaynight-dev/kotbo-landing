@@ -4,6 +4,7 @@ export default {
   date: '2027-02-25',
   author: 'Kotbo',
   modules: ['automod'],
+  series: 'security',
   text: {
     fr: {
       title: 'Mots interdits sur Discord : liste propre et filtre IA',

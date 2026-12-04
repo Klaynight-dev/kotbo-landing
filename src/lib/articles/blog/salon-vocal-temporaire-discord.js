@@ -5,6 +5,7 @@ export default {
   author: 'Kotbo',
   /** Le module du registre que le billet couvre (clé de MODULE_REGISTRY), pour mémoire. */
   modules: ['auto_thread'],
+  series: 'community',
   text: {
     fr: {
       title: 'Salon vocal temporaire Discord : le join to create',

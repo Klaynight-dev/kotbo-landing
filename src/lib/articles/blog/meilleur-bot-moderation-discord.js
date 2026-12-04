@@ -4,6 +4,7 @@ export default {
   date: '2027-02-14',
   author: 'Kotbo',
   modules: ['automod'],
+  series: 'growth',
   text: {
     fr: {
       title: 'Meilleur bot de modération Discord : comparatif 2027',

@@ -4,6 +4,7 @@ export default {
   date: '2027-03-10',
   author: 'Kotbo',
   modules: ['analytics'],
+  series: 'growth',
   text: {
     fr: {
       title: 'Analyser les stats d’un serveur Discord : les courbes',

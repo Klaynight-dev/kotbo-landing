@@ -5,6 +5,7 @@ export default {
   author: 'Kotbo',
   /** Le module du registre que le billet couvre (clé de MODULE_REGISTRY), pour mémoire. */
   modules: ['leveling'],
+  series: 'community',
   text: {
     fr: {
       title: 'Système de niveaux Discord : XP, rôles récompenses et classement',

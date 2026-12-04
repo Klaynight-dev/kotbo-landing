@@ -4,6 +4,7 @@ export default {
   date: '2027-03-08',
   author: 'Kotbo',
   modules: ['sanctions'],
+  series: 'security',
   text: {
     fr: {
       title: 'Modérer un salon vocal Discord : mute, soundboard et logs',

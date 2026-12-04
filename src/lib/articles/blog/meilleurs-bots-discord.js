@@ -4,6 +4,7 @@ export default {
   date: '2027-01-24',
   author: 'Kotbo',
   modules: ['settings'],
+  series: 'growth',
   text: {
     fr: {
       title: 'Meilleurs bots Discord : comparatif honnête par besoin',

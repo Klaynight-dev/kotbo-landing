@@ -4,6 +4,7 @@ export default {
   date: '2027-03-12',
   author: 'Kotbo',
   modules: ['staff_roles'],
+  series: 'staff',
   text: {
     fr: {
       title: 'Promotion staff Discord : critères et grades',

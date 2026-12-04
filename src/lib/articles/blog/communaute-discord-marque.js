@@ -4,6 +4,7 @@ export default {
   date: '2027-04-03',
   author: 'Kotbo',
   modules: ['tickets', 'site', 'site_wiki', 'news'],
+  series: 'community',
   text: {
     fr: {
       title: 'Discord de marque, SaaS ou jeu indé : support et site',

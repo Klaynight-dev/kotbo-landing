@@ -4,6 +4,7 @@ export default {
   date: '2027-01-05',
   author: 'Kotbo',
   modules: ['analytics', 'automod', 'tickets', 'leveling'],
+  series: 'growth',
   text: {
     fr: {
       title: 'Bot Discord tout-en-un : remplacer cinq bots',

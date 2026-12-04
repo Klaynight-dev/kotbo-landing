@@ -4,6 +4,7 @@ export default {
   date: '2026-12-04',
   author: 'Kotbo',
   modules: ['giveaways'],
+  series: 'community',
   text: {
     fr: {
       title: 'Giveaway Discord sans triche : les conditions',

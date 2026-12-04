@@ -4,6 +4,7 @@ export default {
   date: '2027-01-09',
   author: 'Kotbo',
   modules: ['staff_roles'],
+  series: 'staff',
   text: {
     fr: {
       title: 'Rôles staff Discord : organiser grades et permissions',

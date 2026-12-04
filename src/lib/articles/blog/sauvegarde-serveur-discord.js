@@ -5,6 +5,7 @@ export default {
   author: 'Kotbo',
   /** Pas de module dans le registre : la sauvegarde est une page de l'outil (Sauvegardes) et la commande /backup. */
   modules: [],
+  series: 'security',
   text: {
     fr: {
       title: 'Sauvegarde de serveur Discord : sauvegarder et restaurer',

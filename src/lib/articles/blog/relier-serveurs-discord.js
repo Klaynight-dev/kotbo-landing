@@ -5,6 +5,7 @@ export default {
   author: 'Kotbo',
   /** Le module du registre que le billet couvre (clé de MODULE_REGISTRY), pour mémoire. */
   modules: ['channel_links', 'staff_server'],
+  series: 'staff',
   text: {
     fr: {
       title: 'Relier deux serveurs Discord : salon commun et staff',

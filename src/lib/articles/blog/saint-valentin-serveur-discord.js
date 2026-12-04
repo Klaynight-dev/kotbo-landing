@@ -4,6 +4,7 @@ export default {
   date: '2027-02-03',
   author: 'Kotbo',
   modules: ['events', 'giveaways'],
+  series: 'community',
   text: {
     fr: {
       title: 'Saint-Valentin sur Discord : idées d’animations',

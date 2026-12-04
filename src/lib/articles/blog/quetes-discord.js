@@ -4,6 +4,7 @@ export default {
   date: '2027-02-26',
   author: 'Kotbo',
   modules: ['quests'],
+  series: 'community',
   text: {
     fr: {
       title: 'Quêtes Discord : missions de serveur vs Discord Quests',

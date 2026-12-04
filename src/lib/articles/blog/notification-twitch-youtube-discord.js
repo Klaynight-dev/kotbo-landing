@@ -5,6 +5,7 @@ export default {
   author: 'Kotbo',
   /** Le module du registre que le billet couvre (clé de MODULE_REGISTRY), pour mémoire. */
   modules: ['social_networks', 'twitch', 'youtube'],
+  series: 'growth',
   text: {
     fr: {
       title: 'Notification Twitch et YouTube sur Discord',

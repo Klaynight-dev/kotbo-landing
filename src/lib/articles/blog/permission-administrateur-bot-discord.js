@@ -4,6 +4,7 @@ export default {
   date: '2027-02-17',
   author: 'Kotbo',
   modules: ['security_verification'],
+  series: 'security',
   text: {
     fr: {
       title: 'Permission Administrateur bot Discord : risques et audit',

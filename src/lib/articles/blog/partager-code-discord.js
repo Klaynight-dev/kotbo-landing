@@ -4,6 +4,7 @@ export default {
   date: '2027-04-05',
   author: 'Kotbo',
   modules: ['codepolice'],
+  series: 'community',
   text: {
     fr: {
       title: 'Partager du code sur Discord : blocs, couleurs et bot',

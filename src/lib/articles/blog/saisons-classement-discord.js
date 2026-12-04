@@ -4,6 +4,7 @@ export default {
   date: '2027-02-22',
   author: 'Kotbo',
   modules: ['seasons'],
+  series: 'community',
   text: {
     fr: {
       title: 'Saisons de classement Discord : remise à zéro et prix',

@@ -4,6 +4,7 @@ export default {
   date: '2027-02-13',
   author: 'Kotbo',
   modules: ['events'],
+  series: 'community',
   text: {
     fr: {
       title: 'Idées d’événements Discord sans épuiser le staff',

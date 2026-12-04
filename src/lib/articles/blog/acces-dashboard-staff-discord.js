@@ -4,6 +4,7 @@ export default {
   date: '2027-03-18',
   author: 'Kotbo',
   modules: ['settings'],
+  series: 'staff',
   text: {
     fr: {
       title: 'Accès dashboard staff Discord : déléguer par module',

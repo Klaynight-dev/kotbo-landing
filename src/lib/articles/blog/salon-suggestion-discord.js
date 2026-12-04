@@ -5,6 +5,7 @@ export default {
   author: 'Kotbo',
   /** Le module du registre que le billet couvre (clé de MODULE_REGISTRY), pour mémoire. */
   modules: ['suggestions', 'starboard'],
+  series: 'growth',
   text: {
     fr: {
       title: 'Salon suggestion Discord : votes et réponses du staff',

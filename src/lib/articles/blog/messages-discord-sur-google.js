@@ -4,6 +4,7 @@ export default {
   date: '2026-11-30',
   author: 'Kotbo',
   modules: ['site'],
+  series: 'growth',
   text: {
     fr: {
       title: 'Messages Discord sur Google : comment les retirer',

@@ -4,6 +4,7 @@ export default {
   date: '2027-01-17',
   author: 'Kotbo',
   modules: ['staff_roles', 'sanctions'],
+  series: 'staff',
   text: {
     fr: {
       title: 'Charte et guide modérateur Discord à copier (barème inclus)',

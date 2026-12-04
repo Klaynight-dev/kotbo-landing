@@ -4,6 +4,7 @@ export default {
   date: '2027-02-02',
   author: 'Kotbo',
   modules: ['absences'],
+  series: 'staff',
   text: {
     fr: {
       title: 'Absences staff Discord : gérer les congés avec /absent',

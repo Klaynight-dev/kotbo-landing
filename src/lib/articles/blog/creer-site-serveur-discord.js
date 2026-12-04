@@ -5,6 +5,7 @@ export default {
   author: 'Kotbo',
   /** Le module du registre que le billet couvre (clé de MODULE_REGISTRY), pour mémoire. */
   modules: ['site', 'site_wiki', 'site_blog'],
+  series: 'growth',
   text: {
     fr: {
       title: 'Créer un site pour son serveur Discord, sans coder',

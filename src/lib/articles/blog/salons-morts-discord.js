@@ -4,6 +4,7 @@ export default {
   date: '2027-03-16',
   author: 'Kotbo',
   modules: ['channel_health'],
+  series: 'growth',
   text: {
     fr: {
       title: 'Salons morts Discord : repérer et fusionner les canaux',

@@ -5,6 +5,7 @@ export default {
   author: 'Kotbo',
   /** Le module du registre que le billet couvre (clé de MODULE_REGISTRY), pour mémoire. */
   modules: ['analytics', 'channel_health'],
+  series: 'growth',
   text: {
     fr: {
       title: 'Statistiques serveur Discord : voir l’activité',

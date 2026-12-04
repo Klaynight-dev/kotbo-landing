@@ -4,6 +4,7 @@ export default {
   date: '2027-02-07',
   author: 'Kotbo',
   modules: ['leveling', 'economy'],
+  series: 'community',
   text: {
     fr: {
       title: 'Classement Discord : texte, vocal, XP et économie',

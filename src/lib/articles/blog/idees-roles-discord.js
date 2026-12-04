@@ -4,6 +4,7 @@ export default {
   date: '2027-01-31',
   author: 'Kotbo',
   modules: ['reaction_roles'],
+  series: 'discord',
   text: {
     fr: {
       title: 'Idées de rôles Discord utiles (sans noyer le serveur)',

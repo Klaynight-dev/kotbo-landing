@@ -4,6 +4,7 @@ export default {
   date: '2027-01-10',
   author: 'Kotbo',
   modules: ['birthdays'],
+  series: 'community',
   text: {
     fr: {
       title: 'Bot anniversaire Discord : rôle 24 h et calendrier',

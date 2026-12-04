@@ -4,6 +4,7 @@ export default {
   date: '2027-01-20',
   author: 'Kotbo',
   modules: ['raid_protection'],
+  series: 'security',
   text: {
     fr: {
       title: 'Token grabber Discord : comprendre et réagir en 5 min',

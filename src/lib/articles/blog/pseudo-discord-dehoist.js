@@ -4,6 +4,7 @@ export default {
   date: '2027-03-29',
   author: 'Kotbo',
   modules: ['nickname_moderation'],
+  series: 'growth',
   text: {
     fr: {
       title: 'Dehoist Discord : bloquer les pseudos avec ! ou symboles',

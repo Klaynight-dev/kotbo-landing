@@ -5,6 +5,7 @@ export default {
   author: 'Kotbo',
   /** Le module du registre que le billet couvre (clé de MODULE_REGISTRY), pour mémoire. Le serveur MCP n’a pas de clé de module : il vit dans Réglages. */
   modules: ['settings'],
+  series: 'growth',
   text: {
     fr: {
       title: 'Gérer son serveur Discord avec une IA (serveur MCP)',

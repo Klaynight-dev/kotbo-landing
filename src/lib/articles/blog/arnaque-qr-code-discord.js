@@ -4,6 +4,7 @@ export default {
   date: '2027-01-13',
   author: 'Kotbo',
   modules: ['automod', 'raid_protection'],
+  series: 'security',
   text: {
     fr: {
       title: 'Arnaque QR code Discord : comment la repérer et bloquer',

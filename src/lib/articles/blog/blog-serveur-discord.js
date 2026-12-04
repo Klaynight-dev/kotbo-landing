@@ -4,6 +4,7 @@ export default {
   date: '2027-04-02',
   author: 'Kotbo',
   modules: ['site_blog'],
+  series: 'growth',
   text: {
     fr: {
       title: 'Blog pour serveur Discord : annonces longues et flux RSS',

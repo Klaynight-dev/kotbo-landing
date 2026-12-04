@@ -4,6 +4,7 @@ export default {
   date: '2027-02-09',
   author: 'Kotbo',
   modules: ['security_verification', 'automod', 'raid_protection'],
+  series: 'security',
   text: {
     fr: {
       title: 'Protéger les mineurs sur Discord : NSFW, MP et filtre IA',

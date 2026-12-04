@@ -4,6 +4,7 @@ export default {
   date: '2027-01-29',
   author: 'Kotbo',
   modules: ['automod', 'raid_protection'],
+  series: 'security',
   text: {
     fr: {
       title: 'Faux modérateur Discord : déjouer l’arnaque au signalement',

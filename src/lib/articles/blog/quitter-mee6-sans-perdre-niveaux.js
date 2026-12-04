@@ -4,6 +4,7 @@ export default {
   date: '2026-12-11',
   author: 'Kotbo',
   modules: ['leveling'],
+  series: 'community',
   text: {
     fr: {
       title: 'Quitter MEE6 sans perdre les niveaux',

@@ -25,7 +25,7 @@ import { parisDay } from './paris-day.js';
  * @typedef {{ caption?: string, headers: string[], rows: string[][] }} BlogTable
  * @typedef {{ h2: string, body: string, points?: string[], items?: BlogItem[], steps?: BlogItem[], commands?: BlogCommand[], table?: BlogTable, links?: { href: string, label: string }[], figure?: { screen: 'tickets' | 'sanctions' | 'staff' | 'members', caption: string } }} BlogSection
  * @typedef {{ title?: string, h1: string, description: string, lead: string, tldr?: string, teaser?: string, sections: BlogSection[], faq?: { q: string, a: string }[] }} BlogText
- * @typedef {{ slug: string | { fr: string, en: string }, date: string, updated?: string, author: string, modules?: string[], series?: 'alts' | 'discord', text: { fr: BlogText, en: BlogText } }} BlogPost
+ * @typedef {{ slug: string | { fr: string, en: string }, date: string, updated?: string, author: string, modules?: string[], series?: 'alts' | 'discord' | 'community' | 'staff' | 'security' | 'growth', text: { fr: BlogText, en: BlogText } }} BlogPost
  */
 
 /**

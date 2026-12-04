@@ -5,6 +5,7 @@ export default {
   author: 'Kotbo',
   /** Le module du registre que le billet couvre (clé de MODULE_REGISTRY), pour mémoire. */
   modules: ['embed_builder', 'campaigns', 'news'],
+  series: 'growth',
   text: {
     fr: {
       title: 'Comment faire un embed Discord, sans coder',

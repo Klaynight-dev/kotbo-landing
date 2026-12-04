@@ -4,6 +4,7 @@ export default {
   date: '2027-03-22',
   author: 'Kotbo',
   modules: ['twitch', 'youtube'],
+  series: 'community',
   text: {
     fr: {
       title: 'Serveur Discord streamer : Twitch, subs et modération',

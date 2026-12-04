@@ -5,6 +5,7 @@ export default {
   author: 'Kotbo',
   /** Le module du registre que le billet couvre (clé de MODULE_REGISTRY), pour mémoire. */
   modules: ['regulation'],
+  series: 'community',
   text: {
     fr: {
       title: 'Règlement Discord : écrire, publier et faire accepter les règles',

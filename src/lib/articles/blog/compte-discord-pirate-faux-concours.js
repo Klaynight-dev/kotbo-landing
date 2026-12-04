@@ -4,6 +4,7 @@ export default {
   date: '2026-11-30',
   author: 'Kotbo',
   modules: ['raid_protection'],
+  series: 'security',
   text: {
     fr: {
       title: 'Compte Discord piraté : le faux concours MrBeast',

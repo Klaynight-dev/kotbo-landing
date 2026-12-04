@@ -4,6 +4,7 @@ export default {
   date: '2027-03-31',
   author: 'Kotbo',
   modules: ['analytics'],
+  series: 'staff',
   text: {
     fr: {
       title: 'Suivi d’activité staff Discord : mesurer sans quotas',

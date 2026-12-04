@@ -4,6 +4,7 @@ export default {
   date: '2027-03-07',
   author: 'Kotbo',
   modules: ['marketplace', 'economy'],
+  series: 'community',
   text: {
     fr: {
       title: 'Boutique Discord et marché entre membres : guide complet',

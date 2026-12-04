@@ -4,6 +4,7 @@ export default {
   date: '2027-02-06',
   author: 'Kotbo',
   modules: ['automod', 'raid_protection'],
+  series: 'security',
   text: {
     fr: {
       title: 'Arnaque « teste mon jeu » Discord : vol de session et parade',

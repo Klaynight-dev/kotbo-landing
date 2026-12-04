@@ -4,6 +4,7 @@ export default {
   date: '2027-02-05',
   author: 'Kotbo',
   modules: ['sanctions'],
+  series: 'security',
   text: {
     fr: {
       title: 'Historique des sanctions Discord : casier et notes staff',

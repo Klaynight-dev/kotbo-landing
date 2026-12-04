@@ -4,6 +4,7 @@ export default {
   date: '2027-03-21',
   author: 'Kotbo',
   modules: ['logs'],
+  series: 'security',
   text: {
     fr: {
       title: 'Restaurer un salon supprimé sur Discord : vérité et backup',

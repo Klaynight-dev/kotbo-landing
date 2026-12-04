@@ -4,6 +4,7 @@ export default {
   date: '2027-04-01',
   author: 'Kotbo',
   modules: ['custom_forms', 'auto_thread', 'economy'],
+  series: 'community',
   text: {
     fr: {
       title: 'Monter un serveur Discord RP : fiches, fils et économie',

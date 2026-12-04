@@ -4,6 +4,7 @@ export default {
   date: '2026-12-29',
   author: 'Kotbo',
   modules: ['security_verification'],
+  series: 'security',
   text: {
     fr: {
       title: 'Vérification d’âge Discord : le guide des admins',

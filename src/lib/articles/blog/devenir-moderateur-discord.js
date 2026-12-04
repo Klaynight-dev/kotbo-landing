@@ -4,6 +4,7 @@ export default {
   date: '2027-01-26',
   author: 'Kotbo',
   modules: ['recruitment'],
+  series: 'staff',
   text: {
     fr: {
       title: 'Devenir modérateur Discord : ce que regarde un fondateur',

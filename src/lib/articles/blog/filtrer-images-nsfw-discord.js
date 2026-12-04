@@ -4,6 +4,7 @@ export default {
   date: '2027-03-14',
   author: 'Kotbo',
   modules: ['automod'],
+  series: 'security',
   text: {
     fr: {
       title: 'Filtrer les images NSFW sur Discord : filtres et bot',

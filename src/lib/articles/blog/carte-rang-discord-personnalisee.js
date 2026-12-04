@@ -4,6 +4,7 @@ export default {
   date: '2027-01-16',
   author: 'Kotbo',
   modules: ['leveling'],
+  series: 'community',
   text: {
     fr: {
       title: 'Carte de rang Discord personnalisée : guide complet',

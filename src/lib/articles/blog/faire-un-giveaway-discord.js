@@ -5,6 +5,7 @@ export default {
   author: 'Kotbo',
   /** Le module du registre que le billet couvre (clé de MODULE_REGISTRY), pour mémoire. */
   modules: ['giveaways'],
+  series: 'community',
   text: {
     fr: {
       title: 'Comment faire un giveaway sur Discord (avec un bot)',

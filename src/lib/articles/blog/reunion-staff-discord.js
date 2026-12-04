@@ -4,6 +4,7 @@ export default {
   date: '2027-02-19',
   author: 'Kotbo',
   modules: ['meetings'],
+  series: 'staff',
   text: {
     fr: {
       title: 'Réunion staff Discord : ordre du jour et suivi',

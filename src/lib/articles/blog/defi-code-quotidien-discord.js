@@ -4,6 +4,7 @@ export default {
   date: '2027-04-04',
   author: 'Kotbo',
   modules: ['events', 'auto_thread', 'workflows'],
+  series: 'community',
   text: {
     fr: {
       title: 'Défi de code quotidien sur Discord : guide d’animation',

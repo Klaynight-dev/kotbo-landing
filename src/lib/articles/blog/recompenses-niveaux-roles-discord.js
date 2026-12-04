@@ -4,6 +4,7 @@ export default {
   date: '2027-01-23',
   author: 'Kotbo',
   modules: ['leveling'],
+  series: 'community',
   text: {
     fr: {
       title: 'Rôles par niveau Discord : éviter d’en empiler 30',

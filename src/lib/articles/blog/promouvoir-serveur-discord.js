@@ -4,6 +4,7 @@ export default {
   date: '2027-02-28',
   author: 'Kotbo',
   modules: ['bump_reminder'],
+  series: 'growth',
   text: {
     fr: {
       title: 'Promouvoir son serveur Discord sans spammer',

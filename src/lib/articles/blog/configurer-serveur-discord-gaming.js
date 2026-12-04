@@ -4,6 +4,7 @@ export default {
   date: '2027-03-30',
   author: 'Kotbo',
   modules: ['clans', 'auto_thread', 'raid_protection'],
+  series: 'community',
   text: {
     fr: {
       title: 'Configurer un serveur Discord gaming propre et actif',

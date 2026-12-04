@@ -4,6 +4,7 @@ export default {
   date: '2027-03-23',
   author: 'Kotbo',
   modules: ['workflows'],
+  series: 'growth',
   text: {
     fr: {
       title: 'Automatisation Discord sans code : déclencheurs Kotbo',

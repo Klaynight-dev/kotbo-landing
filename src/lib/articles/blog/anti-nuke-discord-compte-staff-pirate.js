@@ -4,6 +4,7 @@ export default {
   date: '2026-12-08',
   author: 'Kotbo',
   modules: ['raid_protection'],
+  series: 'security',
   text: {
     fr: {
       title: 'Anti-nuke Discord : stopper un compte staff piraté',

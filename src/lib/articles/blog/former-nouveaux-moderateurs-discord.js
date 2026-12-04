@@ -4,6 +4,7 @@ export default {
   date: '2027-02-24',
   author: 'Kotbo',
   modules: ['tutoring'],
+  series: 'staff',
   text: {
     fr: {
       title: 'Former de nouveaux modérateurs Discord : tutorat',

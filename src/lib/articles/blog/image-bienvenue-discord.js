@@ -4,6 +4,7 @@ export default {
   date: '2027-01-30',
   author: 'Kotbo',
   modules: ['welcome_goodbye'],
+  series: 'community',
   text: {
     fr: {
       title: 'Image de bienvenue Discord lisible et rapide',

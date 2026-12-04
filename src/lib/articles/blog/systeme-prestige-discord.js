@@ -4,6 +4,7 @@ export default {
   date: '2027-02-18',
   author: 'Kotbo',
   modules: ['prestige'],
+  series: 'community',
   text: {
     fr: {
       title: 'Système de prestige Discord : relancer les anciens',

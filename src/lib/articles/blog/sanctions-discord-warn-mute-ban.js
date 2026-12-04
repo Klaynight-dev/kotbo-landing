@@ -5,6 +5,7 @@ export default {
   author: 'Kotbo',
   /** Le module du registre que le billet couvre (clé de MODULE_REGISTRY), pour mémoire. */
   modules: ['sanctions'],
+  series: 'security',
   text: {
     fr: {
       title: 'Comment warn quelqu’un sur Discord : warn, mute et ban',

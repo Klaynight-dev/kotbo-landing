@@ -4,6 +4,7 @@ export default {
   date: '2027-03-19',
   author: 'Kotbo',
   modules: ['reaction_roles', 'welcome_goodbye'],
+  series: 'community',
   text: {
     fr: {
       title: 'Boost serveur Discord : paliers et récompenses équilibrées',

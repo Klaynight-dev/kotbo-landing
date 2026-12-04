@@ -4,6 +4,7 @@ export default {
   date: '2027-03-11',
   author: 'Kotbo',
   modules: ['economy'],
+  series: 'community',
   text: {
     fr: {
       title: 'Récompense quotidienne Discord (/daily) : séries sans spam',

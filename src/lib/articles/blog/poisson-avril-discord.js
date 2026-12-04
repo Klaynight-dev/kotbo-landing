@@ -4,6 +4,7 @@ export default {
   date: '2027-03-25',
   author: 'Kotbo',
   modules: ['fun'],
+  series: 'community',
   text: {
     fr: {
       title: 'Poisson d’avril Discord : idées drôles et sans risque',

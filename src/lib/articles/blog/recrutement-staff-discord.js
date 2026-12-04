@@ -5,6 +5,7 @@ export default {
   author: 'Kotbo',
   /** Le module du registre que le billet couvre (clé de MODULE_REGISTRY), pour mémoire. */
   modules: ['recruitment', 'tutoring', 'staff_roles'],
+  series: 'staff',
   text: {
     fr: {
       title: 'Recrutement staff Discord : recruter ses modérateurs',

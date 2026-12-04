@@ -4,6 +4,7 @@ export default {
   date: '2027-03-06',
   author: 'Kotbo',
   modules: ['discipline'],
+  series: 'staff',
   text: {
     fr: {
       title: 'Discipline staff Discord : avertir sans drame',

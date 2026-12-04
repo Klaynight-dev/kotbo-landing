@@ -4,6 +4,7 @@ export default {
   date: '2027-03-26',
   author: 'Kotbo',
   modules: ['automod'],
+  series: 'staff',
   text: {
     fr: {
       title: 'Modération Discord et fuseaux horaires : couvrir la nuit',

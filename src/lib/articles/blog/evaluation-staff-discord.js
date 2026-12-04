@@ -4,6 +4,7 @@ export default {
   date: '2027-02-11',
   author: 'Kotbo',
   modules: ['evaluations'],
+  series: 'staff',
   text: {
     fr: {
       title: 'Évaluation staff Discord : bilans justes sans quotas',

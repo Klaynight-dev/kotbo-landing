@@ -4,6 +4,7 @@ export default {
   date: '2027-03-04',
   author: 'Kotbo',
   modules: ['drops'],
+  series: 'community',
   text: {
     fr: {
       title: 'Drops Discord : animer tes salons avec XP et pièces',

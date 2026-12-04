@@ -5,6 +5,7 @@ export default {
   author: 'Kotbo',
   /** Le module du registre que le billet couvre (clé de MODULE_REGISTRY), pour mémoire. */
   modules: ['custom_forms'],
+  series: 'growth',
   text: {
     fr: {
       title: 'Formulaire Discord : candidature, inscription et sondage en ligne',

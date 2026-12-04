@@ -4,6 +4,7 @@ export default {
   date: '2027-03-28',
   author: 'Kotbo',
   modules: ['site_wiki'],
+  series: 'growth',
   text: {
     fr: {
       title: 'Wiki pour serveur Discord : doc indexée et commande /wiki',

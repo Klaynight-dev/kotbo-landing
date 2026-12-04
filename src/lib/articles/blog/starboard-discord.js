@@ -5,6 +5,7 @@ export default {
   author: 'Kotbo',
   /** Le module du registre que le billet couvre (clé de MODULE_REGISTRY), pour mémoire. */
   modules: ['starboard'],
+  series: 'community',
   text: {
     fr: {
       title: 'Starboard Discord : mettre en avant les meilleurs messages',

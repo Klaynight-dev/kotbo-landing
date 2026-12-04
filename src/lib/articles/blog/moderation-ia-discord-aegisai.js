@@ -5,6 +5,7 @@ export default {
   author: 'Kotbo',
   /** Le module du registre que le billet couvre (clé de MODULE_REGISTRY), pour mémoire. */
   modules: ['automod'],
+  series: 'security',
   text: {
     fr: {
       title: 'Modération IA Discord : filtrer toxicité et émotions avec AegisAI',

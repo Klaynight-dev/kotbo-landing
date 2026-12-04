@@ -4,6 +4,7 @@ export default {
   date: '2027-03-27',
   author: 'Kotbo',
   modules: ['social_networks'],
+  series: 'community',
   text: {
     fr: {
       title: 'Notifications réseaux sociaux Discord sans spam',

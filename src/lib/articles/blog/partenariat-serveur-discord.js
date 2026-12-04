@@ -5,6 +5,7 @@ export default {
   author: 'Kotbo',
   /** Le module du registre que le billet couvre (clé de MODULE_REGISTRY), pour mémoire. */
   modules: ['members', 'channel_links', 'embed_builder', 'site'],
+  series: 'growth',
   text: {
     fr: {
       title: 'Partenariat Discord : comment le faire et le suivre',

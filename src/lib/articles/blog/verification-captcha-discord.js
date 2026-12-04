@@ -5,6 +5,7 @@ export default {
   author: 'Kotbo',
   /** Le module du registre que le billet couvre (clé de MODULE_REGISTRY), pour mémoire. */
   modules: ['raid_protection', 'security_verification', 'regulation'],
+  series: 'security',
   text: {
     fr: {
       title: 'Vérification Discord et captcha : filtrer les arrivants',

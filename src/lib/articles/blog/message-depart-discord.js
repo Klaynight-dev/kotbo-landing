@@ -4,6 +4,7 @@ export default {
   date: '2027-03-15',
   author: 'Kotbo',
   modules: ['welcome_goodbye'],
+  series: 'community',
   text: {
     fr: {
       title: 'Message de départ Discord : public ou en salon logs ?',

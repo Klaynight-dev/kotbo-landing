@@ -4,6 +4,7 @@ export default {
   date: '2026-12-15',
   author: 'Kotbo',
   modules: ['analytics'],
+  series: 'growth',
   text: {
     fr: {
       title: 'Bilan annuel d’un serveur Discord',

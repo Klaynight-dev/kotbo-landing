@@ -4,6 +4,7 @@ export default {
   date: '2027-03-01',
   author: 'Kotbo',
   modules: ['staff_server'],
+  series: 'staff',
   text: {
     fr: {
       title: 'Serveur staff Discord : créer et synchroniser',

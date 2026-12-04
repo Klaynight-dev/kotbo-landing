@@ -5,6 +5,7 @@ export default {
   author: 'Kotbo',
   /** Le module du registre que le billet couvre (clé de MODULE_REGISTRY), pour mémoire. */
   modules: ['tickets'],
+  series: 'growth',
   text: {
     fr: {
       title: 'Bot ticket Discord : créer un système de tickets de support',

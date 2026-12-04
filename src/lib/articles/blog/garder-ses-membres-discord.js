@@ -4,6 +4,7 @@ export default {
   date: '2026-12-18',
   author: 'Kotbo',
   modules: ['welcome_goodbye', 'analytics', 'leveling'],
+  series: 'community',
   text: {
     fr: {
       title: 'Garder ses membres sur Discord : la rétention',

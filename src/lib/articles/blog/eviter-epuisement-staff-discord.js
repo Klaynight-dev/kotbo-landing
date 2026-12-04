@@ -4,6 +4,7 @@ export default {
   date: '2026-12-22',
   author: 'Kotbo',
   modules: ['absences', 'staff_directory'],
+  series: 'staff',
   text: {
     fr: {
       title: 'Éviter l’épuisement du staff Discord',
