@@ -13,6 +13,7 @@ export default {
       description:
         'Système de clans Discord : rôles, QG, points de clan, saisons et paris entre membres. Comment monter des clans sur ton serveur, pas à pas, avec Kotbo.',
       lead: 'Un système de clans répartit les membres en équipes qui gagnent des points ensemble et se disputent un classement, saison après saison. Discord fournit les rôles et les salons. Kotbo ajoute le score, les saisons, les paris et la répartition des membres',
+      tldr: 'Un système de clans sur Discord repose sur un rôle et un salon QG privé par équipe. Kotbo relie ces clans à ton module de niveaux, gère les saisons, le rééquilibrage et les paris de points avec /clan et /paris',
       sections: [
         {
           h2: 'Comment marche un clan sur Discord',
@@ -82,6 +83,10 @@ export default {
         {
           h2: 'Garder des clans équilibrés',
           body: 'Un clan qui écrase les autres tue la compétition. Quand tu crées de nouveaux clans, le rééquilibrage déplace des membres des clans les plus peuplés vers eux, selon le critère choisi : les moins actifs, au hasard ou les plus actifs d’abord. L’activité se mesure en points par jour de présence, pour ne pas pénaliser les derniers arrivés. Les chefs et les membres engagés dans un pari ne bougent jamais, et chacun emporte ses points de la saison en cours',
+          links: [
+            { href: '/blog/systeme-niveaux-xp-discord', label: 'Régler le système de niveaux qui alimente les clans' },
+            { href: '/blog/bot-economie-discord', label: 'Ajouter économie, boutique et quêtes à ton serveur' },
+          ],
         },
       ],
       faq: [
@@ -117,6 +122,7 @@ export default {
       description:
         'Discord clan bot: roles, HQ channels, clan points, seasons and member bets. How to build a clan system on your server, step by step, with Kotbo.',
       lead: 'A clan system splits members into teams that earn points together and compete on a leaderboard, season after season. Discord provides the roles and channels. Kotbo adds the scoring, seasons, bets and member assignment',
+      tldr: 'A Discord clan system pairs one role and one private HQ channel per team. Kotbo connects those clans to your leveling module, automates seasons, balances rosters and handles point bets via /clan and /paris',
       sections: [
         {
           h2: 'How clans work on Discord',
@@ -186,6 +192,10 @@ export default {
         {
           h2: 'Keeping clans balanced',
           body: 'One clan crushing the others kills the competition. When you add new clans, rebalancing moves members from the biggest clans into them, by the rule you pick: least active first, at random or most active first. Activity is measured in points per day of presence, so late joiners are not penalized. Leaders and members with an open bet never move, and everyone takes their current season points along',
+          links: [
+            { href: '/en/blog/discord-leveling-system-bot', label: 'Set up the leveling system that feeds clan points' },
+            { href: '/en/blog/discord-economy-bot', label: 'Add an economy, shop and quests to your server' },
+          ],
         },
       ],
       faq: [

@@ -5,6 +5,9 @@
  * `apps/bot/src/commands` du dépôt produit, sous son nom dans chaque langue
  * (`apps/bot/messages/{fr,en}.json`).
  */
+import equilibrerClansDiscord from './equilibrer-clans-discord.js';
+import ideesNomsRolesClansDiscord from './idees-noms-roles-clans-discord.js';
+import guerreDeClansDiscord from './guerre-de-clans-discord.js';
 import partagerCodeDiscord from './partager-code-discord.js';
 import defiCodeQuotidienDiscord from './defi-code-quotidien-discord.js';
 import communauteDiscordMarque from './communaute-discord-marque.js';
@@ -151,6 +154,9 @@ import messagesDiscordSurGoogle from './messages-discord-sur-google.js';
 
 /** @type {import('../blog.js').BlogPost[]} */
 export const GUIDES = [
+  equilibrerClansDiscord,
+  ideesNomsRolesClansDiscord,
+  guerreDeClansDiscord,
   partagerCodeDiscord,
   defiCodeQuotidienDiscord,
   communauteDiscordMarque,

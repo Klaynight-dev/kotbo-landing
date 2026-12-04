@@ -489,6 +489,9 @@ export const GROUPS = {
 
 /** Le groupe de chaque billet, par son adresse française ; les pages de la console, par leur clé. */
 export const SCENE_OF = {
+  'equilibrer-clans-discord': 'clans',
+  'idees-noms-roles-clans-discord': 'clans',
+  'guerre-de-clans-discord': 'clans',
   'partager-code-discord': 'embed',
   'defi-code-quotidien-discord': 'quiz',
   'communaute-discord-marque': 'tickets',
