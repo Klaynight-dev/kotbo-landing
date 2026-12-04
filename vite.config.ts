@@ -63,5 +63,8 @@ export default defineConfig({
 	define: { __BUILD_DAY__: JSON.stringify(process.env.BLOG_TODAY ?? parisDay()) },
 	// `motion/` est le projet du film (Remotion), hors du site.
 	server: { proxy: apiProxy, watch: { ignored: ['**/motion/**'] } },
-	preview: { proxy: apiProxy }
+	preview: { proxy: apiProxy },
+	// `@arcscord/discord-ui-svelte` expose des fichiers `.svelte` directement ;
+	// le pré-bundling Vite échoue ou renvoie un module vide en dev.
+	optimizeDeps: { exclude: ['@arcscord/discord-ui-svelte'] }
 });

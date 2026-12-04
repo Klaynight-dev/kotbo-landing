@@ -103,6 +103,15 @@ function classifyReferrer(referrer: string | null | undefined): Referrer {
 /** Point de collecte, côté bot. */
 const ENDPOINT = 'https://api.kotbo.fr/api/public/funnel';
 
+/**
+ * En local, l'appel passe par le proxy de `vite.config.ts` : l'API refuse un
+ * appel direct venu de `localhost` (CORS / Sec-Fetch-Site).
+ */
+function funnelEndpoint(): string {
+  const local = ['localhost', '127.0.0.1'].includes(location.hostname);
+  return local ? ENDPOINT.replace('https://api.kotbo.fr', '/__kotbo-api') : ENDPOINT;
+}
+
 /** Identifiant de visite. `sessionStorage` : il meurt avec l'onglet. */
 const VISITOR_KEY = 'kotbo:vid';
 /** Attribution d'arrivée mémorisée pour la session. */
@@ -279,16 +288,17 @@ export function track(step: FunnelStep, options: TrackOptions = {}): void {
     }
 
     const body = JSON.stringify(payload);
+    const target = funnelEndpoint();
 
     // `sendBeacon` d'abord : il survit à la fermeture de l'onglet, ce qui est
     // exactement le cas d'un clic sortant vers Discord. `fetch` en repli, avec
     // `keepalive` pour la même raison.
     if (typeof navigator.sendBeacon === 'function') {
-      navigator.sendBeacon(ENDPOINT, new Blob([body], { type: 'application/json' }));
+      navigator.sendBeacon(target, new Blob([body], { type: 'application/json' }));
       return;
     }
 
-    void fetch(ENDPOINT, {
+    void fetch(target, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body,
