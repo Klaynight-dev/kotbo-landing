@@ -140,6 +140,7 @@ import choisirBotDetectionDoublesComptesDiscord from './choisir-bot-detection-do
 import securiserServeurDiscordChecklist from './securiser-serveur-discord-checklist.js';
 import moderationIaDiscordAegisai from './moderation-ia-discord-aegisai.js';
 import apiModerationIaBotDiscord from './api-moderation-ia-bot-discord.js';
+import modelesAegisaiKotoxi from './modeles-aegisai-kotoxi.js';
 
 import unSeulBotDiscordToutEnUn from './un-seul-bot-discord-tout-en-un.js';
 import verificationAgeDiscordAdmins from './verification-age-discord-admins.js';
@@ -263,6 +264,7 @@ export const GUIDES = [
   automodDiscordAntiSpam,
   moderationIaDiscordAegisai,
   apiModerationIaBotDiscord,
+  modelesAegisaiKotoxi,
   messageBienvenueDiscord,
   protegerServeurDiscordRaid,
   securiserServeurDiscordChecklist,

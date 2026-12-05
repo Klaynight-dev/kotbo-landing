@@ -475,6 +475,16 @@ export const GROUPS = {
     ],
     stat: [L('Offre actuelle', 'Current plan'), 'Bêta', C.green],
   },
+  aegisModels: {
+    type: 'code',
+    title: L('Cascade AegisAI', 'AegisAI cascade'),
+    lines: [
+      ['you', L('Message à analyser', 'Message to analyse')],
+      ['ok', L('Kotoxi Fast (n-gram) · ~5 µs', 'Kotoxi Fast (n-gram) · ~5 µs')],
+      ['tool', L('Un doute ?', 'In doubt?')],
+      ['ok', L('Kotoxi (NLP, ONNX)', 'Kotoxi (NLP, ONNX)')],
+    ],
+  },
   aegisApi: {
     type: 'code',
     title: L('POST aegisai.kotbo.fr/scan', 'POST aegisai.kotbo.fr/scan'),
@@ -598,6 +608,7 @@ export const SCENE_OF = {
   'automod-discord-anti-spam': 'automod',
   'moderation-ia-discord-aegisai': 'toxicity',
   'api-moderation-ia-bot-discord': 'aegisApi',
+  'modeles-aegisai-kotoxi': 'aegisModels',
   'message-bienvenue-discord': 'welcome',
   'proteger-serveur-discord-raid': 'raid',
   'securiser-serveur-discord-checklist': 'checklist',
